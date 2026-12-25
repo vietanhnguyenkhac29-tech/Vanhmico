@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f0">
+  <meta name="description" content="Bảng giao tiếp chạm AAC với thẻ màu pastel lớn, thanh ghép câu có giọng đọc và chế độ Người đồng hành thêm ảnh thật.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Bảng giao tiếp AAC — VANHMICO</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/aac-board.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến bảng thẻ giao tiếp</a>
+
+  <header class="topbar">
+    <div class="app-shell topbar__inner">
+      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span class="back-btn__text">Trang chủ</span>
+      </a>
+
+      <h1 class="topbar__title">Bảng giao tiếp</h1>
+
+      <div class="topbar__actions">
+        <button
+          type="button"
+          id="companionLockBtn"
+          class="companion-lock"
+          aria-pressed="false"
+          aria-label="Chế độ Người đồng hành. Nhấn giữ 3 giây để mở khóa.">
+          <span class="companion-lock__progress" aria-hidden="true"></span>
+          <span class="companion-lock__content">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
+              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
+            </svg>
+            <span id="companionLockText" class="companion-lock__text">Giữ 3s</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell aac-main">
+    <!-- Thanh ghép câu -->
+    <section class="sentence-bar" aria-label="Thanh ghép câu">
+      <div id="sentenceStrip" class="sentence-strip" aria-live="polite">
+        <span class="sentence-placeholder">Chạm vào thẻ hình bên dưới để ghép câu...</span>
+      </div>
+
+      <div class="sentence-actions">
+        <button type="button" id="speakSentenceBtn" class="big-btn big-btn--primary" disabled>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+            <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            <path d="M18.5 5.5a9 9 0 0 1 0 13"></path>
+          </svg>
+          <span>Đọc cả câu</span>
+        </button>
+
+        <button type="button" id="undoCardBtn" class="big-btn" disabled>
+          <span>Lùi 1</span>
+        </button>
+
+        <button type="button" id="clearSentenceBtn" class="big-btn" disabled>
+          <span>Xóa hết</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Thanh công cụ Chế độ Người đồng hành -->
+    <section id="companionToolbar" class="companion-toolbar" hidden aria-label="Quản lý thẻ giao tiếp">
+      <span class="companion-toolbar__info">Đang mở Chế độ Người đồng hành</span>
+      <div class="companion-toolbar__actions">
+        <button type="button" id="openAddCardBtn" class="big-btn big-btn--compact big-btn--primary">+ Thêm thẻ ảnh thật</button>
+        <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact">Khóa lại</button>
+      </div>
+    </section>
+
+    <!-- Lọc nhóm pastel -->
+    <div id="aacFilters" class="aac-filters" role="group" aria-label="Lọc nhóm thẻ giao tiếp"></div>
+
+    <!-- Lưới thẻ giao tiếp lớn -->
+    <section aria-label="Các thẻ giao tiếp">
+      <div id="aacGrid" class="aac-grid"></div>
+    </section>
+
+    <p class="medical-note">
+      <strong>Lưu ý chuyên môn:</strong> Bảng giao tiếp AAC hỗ trợ diễn đạt nhu cầu hằng ngày tại nhà, không thay thế tư vấn của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Thẻ ảnh thật người nhà tự thêm chỉ được lưu cục bộ ngay trong trình duyệt (IndexedDB).
+    </p>
+  </main>
+
+  <!-- Modal thêm thẻ ảnh thật -->
+  <div id="addCardModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="addCardTitle">
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <h2 id="addCardTitle" class="modal-card__title">Thêm thẻ ảnh thật</h2>
+        <button type="button" id="closeAddCardModal" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+
+      <form id="addCardForm" class="settings-group">
+        <div class="field">
+          <label for="cardLabelInput">Tên thẻ (ngắn gọn, dễ hiểu)</label>
+          <input id="cardLabelInput" type="text" maxlength="24" required placeholder="Ví dụ: Nước cam, Cô Lan, Gối ôm">
+        </div>
+
+        <div class="field">
+          <label for="cardCategoryInput">Nhóm màu pastel</label>
+          <select id="cardCategoryInput">
+            <option value="nhu-cau">Nhu cầu (Vàng ấm)</option>
+            <option value="cam-xuc">Cảm xúc (Hồng đào)</option>
+            <option value="suc-khoe">Sức khỏe (San hô)</option>
+            <option value="nguoi-than">Người thân (Tím dịu)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="cardEmojiInput">Biểu tượng dự phòng (nếu chưa có ảnh)</label>
+          <input id="cardEmojiInput" type="text" maxlength="6" value="⭐" placeholder="Ví dụ: 🍊">
+        </div>
+
+        <div class="field">
+          <label for="cardPhotoInput">Chụp hoặc chọn ảnh thật từ máy</label>
+          <input id="cardPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" capture="environment">
+          <span class="field__hint">Ảnh được tự thu nhỏ và lưu cục bộ trong IndexedDB, không tải lên mạng.</span>
+        </div>
+
+        <div id="photoPreviewBox" class="preview-box" hidden>
+          <img id="photoPreviewImg" alt="Xem trước ảnh thẻ mới">
+        </div>
+
+        <p id="formMessage" class="field__hint" role="alert"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="cancelAddCardBtn" class="big-btn big-btn--compact">Hủy</button>
+          <button type="submit" id="saveCardBtn" class="big-btn big-btn--primary big-btn--compact">Lưu thẻ mới</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal xác nhận xóa thẻ nhẹ nhàng (không dùng confirm() thô) -->
+  <div id="deleteConfirmModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
+    <div class="modal-card">
+      <div class="modal-card__header">
+        <h2 id="deleteConfirmTitle" class="modal-card__title">Xóa thẻ tự thêm?</h2>
+        <button type="button" id="closeDeleteModal" class="modal-close" aria-label="Đóng">&times;</button>
+      </div>
+      <p id="deleteConfirmText">Bạn muốn xóa thẻ này khỏi bảng giao tiếp?</p>
+      <div class="modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="big-btn big-btn--compact">Giữ lại</button>
+        <button type="button" id="confirmDeleteBtn" class="big-btn big-btn--record big-btn--compact">Xóa thẻ</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/pages/aac-board.js"></script>
+</body>
+</html>

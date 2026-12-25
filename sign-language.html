@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#faf7f0">
+  <meta name="description" content="36 ký hiệu tay sinh hoạt thiết yếu với chế độ chạy chậm tự lặp lại và gương soi camera trước.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg">
+  <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+  <title>Ký hiệu tay — VANHMICO</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/sign-language.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Chuyển đến bài tập ký hiệu tay</a>
+
+  <header class="topbar">
+    <div class="app-shell topbar__inner">
+      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span class="back-btn__text">Trang chủ</span>
+      </a>
+
+      <h1 class="topbar__title">Ký hiệu tay</h1>
+
+      <div class="topbar__actions">
+        <button
+          type="button"
+          id="mirrorToggleBtn"
+          class="big-btn big-btn--compact"
+          aria-pressed="false"
+          aria-label="Bật hoặc tắt Gương soi">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="14" height="12" rx="2.5"></rect>
+            <path d="M17 10l4-2.5v9L17 14"></path>
+          </svg>
+          <span>Gương soi</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="app-shell sign-main">
+    <div id="groupChips" class="group-chips" role="group" aria-label="Lọc theo nhóm ký hiệu"></div>
+
+    <div class="control-strip">
+      <div class="speed-toggle" role="group" aria-label="Chọn tốc độ lặp ký hiệu">
+        <button type="button" class="speed-toggle__btn" data-speed="0.5" aria-pressed="false">0.5x</button>
+        <button type="button" class="speed-toggle__btn" data-speed="0.75" aria-pressed="true">0.75x</button>
+        <button type="button" class="speed-toggle__btn" data-speed="1.0" aria-pressed="false">1.0x</button>
+      </div>
+
+      <span id="signProgress" class="progress-pill">1 / 36</span>
+    </div>
+
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden></div>
+
+    <section id="signStage" class="sign-stage" aria-label="Khu vực luyện ký hiệu tay">
+      <article class="sign-card">
+        <div class="sign-card__top">
+          <span id="signGroupBadge" class="sign-card__group">Chào hỏi - Cảm ơn</span>
+          <span class="field__hint">Tự lặp lại (loop)</span>
+        </div>
+
+        <h2 id="signTitle" class="sign-card__title">Xin chào</h2>
+
+        <div id="signDemoFrame" class="sign-demo-frame"></div>
+
+        <ol id="signSteps" class="sign-steps" aria-label="Các bước thực hiện ký hiệu"></ol>
+
+        <p id="signTip" class="sign-tip"></p>
+
+        <div class="sign-actions">
+          <button type="button" id="speakSignBtn" class="big-btn big-btn--soft-green">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 5L6 9H3v6h3l5 4V5z"></path>
+              <path d="M15.5 8.5a5 5 0 0 1 0 7"></path>
+            </svg>
+            <span>Nghe từ</span>
+          </button>
+
+          <button type="button" id="pauseLoopBtn" class="big-btn" aria-pressed="false">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="6" y="5" width="4" height="14" rx="1"></rect>
+              <rect x="14" y="5" width="4" height="14" rx="1"></rect>
+            </svg>
+            <span id="pauseLoopLabel">Tạm dừng</span>
+          </button>
+        </div>
+      </article>
+
+      <aside id="mirrorPanel" class="mirror-panel" hidden aria-label="Gương soi tập tay">
+        <div class="mirror-panel__header">
+          <h2 class="mirror-panel__label">Gương soi của bạn</h2>
+          <button type="button" id="closeMirrorBtn" class="big-btn big-btn--compact">Tắt gương</button>
+        </div>
+        <div class="mirror-stage">
+          <video id="mirrorVideo" autoplay playsinline muted hidden></video>
+          <div id="mirrorPlaceholder" class="mirror-stage__placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"></path>
+            </svg>
+            <p>Hình ảnh camera chỉ hiện trực tiếp trên thiết bị, không lưu trữ.</p>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="nav-pair" aria-label="Chuyển ký hiệu">
+      <button type="button" id="prevSignBtn" class="big-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+        <span>Ký hiệu trước</span>
+      </button>
+      <button type="button" id="nextSignBtn" class="big-btn big-btn--primary">
+        <span>Ký hiệu tiếp</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 18l6-6-6-6"></path>
+        </svg>
+      </button>
+    </div>
+
+    <section class="sign-list-section" aria-label="Danh sách ký hiệu">
+      <h2 class="sign-list-section__title">Chọn nhanh ký hiệu</h2>
+      <div id="signGrid" class="sign-grid"></div>
+    </section>
+
+    <p class="medical-note">
+      <strong>Lưu ý chuyên môn:</strong> Bộ ký hiệu sinh hoạt mang tính hỗ trợ giao tiếp gia đình tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia ngôn ngữ ký hiệu.
+    </p>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="js/pages/sign-language.js"></script>
+</body>
+</html>

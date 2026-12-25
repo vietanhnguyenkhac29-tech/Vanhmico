@@ -1,0 +1,127 @@
+/**
+ * VANHMICO - Theme Design Tokens
+ * Hệ màu pastel dịu mắt, tương phản cao (đạt chuẩn WCAG AA/AAA)
+ * và kích thước vùng chạm lớn cho người chậm nói, hội chứng Down,
+ * bệnh nhân phục hồi chức năng.
+ */
+
+:root {
+  /* === Màu nền & bề mặt === */
+  --bg-page: #faf7f0;
+  --bg-surface: #ffffff;
+  --bg-surface-soft: #f3efe6;
+  --bg-overlay: rgba(23, 32, 42, 0.45);
+
+  /* === Màu chữ & viền (tương phản cao) === */
+  --text-primary: #1c2633;
+  --text-secondary: #435061;
+  --text-muted: #5f6d7e;
+  --text-on-dark: #ffffff;
+
+  --border-subtle: #dcd6c8;
+  --border-strong: #b6ae9d;
+
+  /* === Màu nhấn thương hiệu (dịu, ấm, đáng tin cậy) === */
+  --accent-primary: #1f648a;
+  --accent-primary-hover: #184f6e;
+  --accent-primary-bg: #e5f2f9;
+  --accent-primary-border: #6baad0;
+
+  /* === Màu 3 module trang chủ === */
+  --mod-pronounce-bg: #e7f3fb;
+  --mod-pronounce-border: #5e9ed1;
+  --mod-pronounce-text: #144d78;
+  --mod-pronounce-badge: #cce5f6;
+
+  --mod-sign-bg: #e6f6ee;
+  --mod-sign-border: #4ea57f;
+  --mod-sign-text: #14553b;
+  --mod-sign-badge: #c8ebd9;
+
+  --mod-aac-bg: #fff2e3;
+  --mod-aac-border: #df8f48;
+  --mod-aac-text: #7d3e0c;
+  --mod-aac-badge: #fde0bf;
+
+  /* === Màu 4 nhóm thẻ AAC === */
+  --cat-needs-bg: #fef6da;
+  --cat-needs-border: #d59d2f;
+  --cat-needs-text: #654307;
+
+  --cat-emotion-bg: #fdeaf1;
+  --cat-emotion-border: #d36a91;
+  --cat-emotion-text: #752041;
+
+  --cat-health-bg: #fceae6;
+  --cat-health-border: #cf6352;
+  --cat-health-text: #752216;
+
+  --cat-family-bg: #f0ebfb;
+  --cat-family-border: #8a70c5;
+  --cat-family-text: #3f2a74;
+
+  /* === Phản hồi nhẹ nhàng (không báo lỗi gắt) === */
+  --status-success-bg: #e4f6ec;
+  --status-success-border: #45a173;
+  --status-success-text: #145234;
+
+  --status-info-bg: #e6f2fb;
+  --status-info-border: #5a9ed4;
+  --status-info-text: #154b75;
+
+  --status-warn-bg: #fff4df;
+  --status-warn-border: #d99b32;
+  --status-warn-text: #6d4707;
+
+  --status-record-bg: #fdebe8;
+  --status-record-border: #d46b5c;
+  --status-record-text: #7a261a;
+
+  /* === Typography (ưu tiên font hệ thống đẹp tiếng Việt để chạy offline 100%) === */
+  --font-sans: "Be Vietnam Pro", "Nunito", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+
+  --text-xs: clamp(0.875rem, 0.84rem + 0.15vw, 0.95rem);
+  --text-sm: clamp(0.95rem, 0.9rem + 0.25vw, 1.05rem);
+  --text-base: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  --text-lg: clamp(1.2rem, 1.1rem + 0.45vw, 1.45rem);
+  --text-xl: clamp(1.45rem, 1.3rem + 0.7vw, 1.9rem);
+  --text-2xl: clamp(1.85rem, 1.55rem + 1.2vw, 2.6rem);
+  --text-hero: clamp(2.4rem, 1.9rem + 2.8vw, 4.5rem);
+
+  /* === Khoảng cách === */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  /* === Vùng chạm tối thiểu thân thiện tay yếu === */
+  --touch-min: 52px;
+  --touch-lg: 64px;
+  --touch-xl: 74px;
+
+  /* === Bo góc mềm === */
+  --radius-sm: 12px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+  --radius-xl: 30px;
+  --radius-pill: 999px;
+
+  /* === Bóng đổ dịu === */
+  --shadow-sm: 0 2px 6px rgba(28, 38, 51, 0.06);
+  --shadow-md: 0 6px 18px rgba(28, 38, 51, 0.08);
+  --shadow-lg: 0 12px 28px rgba(28, 38, 51, 0.12);
+
+  /* === Bố cục === */
+  --container-max: 1120px;
+  --topbar-height: 70px;
+  --focus-ring: 0 0 0 4px rgba(31, 100, 138, 0.35);
+
+  /* === Chuyển động nhẹ === */
+  --transition-fast: 150ms ease;
+  --transition-base: 240ms ease;
+}

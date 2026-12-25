@@ -1,0 +1,230 @@
+/**
+ * VANHMICO - Pronunciation Page Styles
+ * Bố cục một màn hình - một nhiệm vụ, chữ thật to, gương soi chia đôi,
+ * cụm 3 nút lớn ở đáy: Nghe mẫu / Thu âm / Nghe lại.
+ */
+
+.pronounce-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: calc(var(--space-8) + 12px);
+}
+
+/* Chọn 3 nấc bài tập */
+.level-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.level-tab {
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  border: 2.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.level-tab:hover {
+  border-color: var(--mod-pronounce-border);
+}
+
+.level-tab[aria-selected="true"] {
+  background: var(--mod-pronounce-bg);
+  border-color: var(--mod-pronounce-border);
+  color: var(--mod-pronounce-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Hàng điều khiển phụ: Tốc độ + Nút Gương soi */
+.control-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+/* Khung tập chính (chia đôi khi bật Gương soi trên tablet/desktop) */
+.practice-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.practice-stage.is-mirror-open {
+  grid-template-columns: 1fr;
+}
+
+.lesson-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--bg-surface);
+  border: 3px solid var(--mod-pronounce-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6) var(--space-5);
+  box-shadow: var(--shadow-md);
+  text-align: center;
+}
+
+.lesson-card__top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.lesson-card__level-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--mod-pronounce-bg);
+  color: var(--mod-pronounce-text);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.lesson-word {
+  font-size: var(--text-hero);
+  font-weight: 900;
+  color: var(--mod-pronounce-text);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  word-break: break-word;
+}
+
+.lesson-syllables {
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--text-secondary);
+}
+
+/* Khung minh họa + khẩu hình miệng */
+.lesson-visuals {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+  max-width: 500px;
+}
+
+.visual-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 148px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--mod-pronounce-bg);
+  border: 2px solid var(--mod-pronounce-badge);
+}
+
+.visual-box__emoji {
+  font-size: clamp(3.2rem, 6vw, 4.4rem);
+  line-height: 1;
+}
+
+.visual-box__img,
+.visual-box__video {
+  width: 100%;
+  max-height: 160px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.visual-box__caption {
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--mod-pronounce-text);
+}
+
+/* Khẩu hình miệng SVG minh họa nhẹ nhàng */
+.mouth-svg {
+  width: 112px;
+  height: 82px;
+}
+
+.mouth-svg.is-speaking .mouth-inner {
+  animation: mouth-talk 0.55s ease-in-out infinite alternate;
+  transform-origin: center;
+}
+
+@keyframes mouth-talk {
+  from {
+    transform: scaleY(0.85);
+  }
+  to {
+    transform: scaleY(1.16);
+  }
+}
+
+.lesson-cue {
+  width: 100%;
+  max-width: 560px;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-soft);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+/* Cụm 3 nút lớn ở đáy: Nghe mẫu / Thu âm / Nghe lại */
+.action-dock {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.action-dock .big-btn {
+  width: 100%;
+  min-height: var(--touch-xl);
+  font-size: var(--text-lg);
+}
+
+/* Tablet & màn lớn: Gương soi chia đôi trái-phải mượt mà */
+@media (min-width: 768px) {
+  .practice-stage.is-mirror-open {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .action-dock {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .level-tabs {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-visuals {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .visual-box {
+    min-height: 126px;
+  }
+
+  .mouth-svg {
+    width: 88px;
+    height: 66px;
+  }
+}

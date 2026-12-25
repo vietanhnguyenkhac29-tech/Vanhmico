@@ -1,0 +1,300 @@
+/**
+ * VANHMICO - Sign Language Page Styles
+ * Tái sử dụng TopBar, SpeedToggle, MirrorPanel, BigButton từ components.css.
+ */
+
+.sign-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  padding-top: var(--space-4);
+  padding-bottom: calc(var(--space-8) + 12px);
+}
+
+/* Lọc nhóm ký hiệu */
+.group-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.group-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--touch-min);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  font-weight: 800;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.group-chip:hover {
+  border-color: var(--mod-sign-border);
+}
+
+.group-chip[aria-pressed="true"] {
+  background: var(--mod-sign-bg);
+  border-color: var(--mod-sign-border);
+  color: var(--mod-sign-text);
+  box-shadow: var(--shadow-sm);
+}
+
+/* Sân khấu hiển thị ký hiệu (chia đôi khi bật Gương soi) */
+.sign-stage {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.sign-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  background: var(--bg-surface);
+  border: 3px solid var(--mod-sign-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-5);
+  box-shadow: var(--shadow-md);
+}
+
+.sign-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sign-card__group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--mod-sign-bg);
+  color: var(--mod-sign-text);
+  font-size: var(--text-xs);
+  font-weight: 800;
+}
+
+.sign-card__title {
+  font-size: var(--text-2xl);
+  font-weight: 900;
+  color: var(--mod-sign-text);
+  text-align: center;
+  line-height: 1.15;
+}
+
+/* Khung video / mô phỏng động tác tự lặp */
+.sign-demo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 360px;
+  margin: 0 auto;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #effaf4 0%, #ddf1e7 100%);
+  border: 2.5px solid var(--mod-sign-badge);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  overflow: hidden;
+  padding: var(--space-4);
+}
+
+.sign-demo-frame video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+}
+
+.sign-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  transition: transform 420ms ease;
+}
+
+.sign-avatar__emoji {
+  font-size: clamp(4.2rem, 9vw, 6.2rem);
+  line-height: 1;
+  transition: transform 480ms ease;
+}
+
+.sign-avatar.is-step-0 .sign-avatar__emoji {
+  transform: translateY(-6px) scale(1.04) rotate(-5deg);
+}
+
+.sign-avatar.is-step-1 .sign-avatar__emoji {
+  transform: translateY(4px) scale(1.1) rotate(5deg);
+}
+
+.sign-avatar__loop-badge {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  border: 1.5px solid var(--mod-sign-border);
+  color: var(--mod-sign-text);
+  font-size: 0.78rem;
+  font-weight: 800;
+}
+
+.sign-avatar__beat-label {
+  padding: 6px 14px;
+  border-radius: var(--radius-pill);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--mod-sign-text);
+  font-size: var(--text-sm);
+  font-weight: 800;
+}
+
+/* Các bước thực hiện trực quan */
+.sign-steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sign-step {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface-soft);
+  transition: background-color var(--transition-base), border-color var(--transition-base), transform var(--transition-base);
+}
+
+.sign-step.is-active {
+  background: var(--mod-sign-bg);
+  border-color: var(--mod-sign-border);
+  transform: translateX(3px);
+}
+
+.sign-step__num {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--mod-sign-border);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.sign-tip {
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--status-warn-bg);
+  border: 1.5px solid var(--status-warn-border);
+  color: var(--status-warn-text);
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.sign-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+/* Lưới danh sách chọn nhanh ký hiệu */
+.sign-list-section {
+  margin-top: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sign-list-section__title {
+  font-size: var(--text-lg);
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.sign-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-3);
+}
+
+.sign-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 108px;
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  border: 2.5px solid var(--border-subtle);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  text-align: center;
+  font-weight: 800;
+  font-size: var(--text-sm);
+  box-shadow: var(--shadow-sm);
+  transition: transform var(--transition-fast), border-color var(--transition-fast), background-color var(--transition-fast);
+}
+
+.sign-tile:hover {
+  border-color: var(--mod-sign-border);
+  transform: translateY(-2px);
+}
+
+.sign-tile[aria-current="true"] {
+  background: var(--mod-sign-bg);
+  border-color: var(--mod-sign-border);
+  color: var(--mod-sign-text);
+}
+
+.sign-tile__emoji {
+  font-size: 2.2rem;
+  line-height: 1;
+}
+
+@media (min-width: 640px) {
+  .sign-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .sign-stage.is-mirror-open {
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+  }
+
+  .sign-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+@media (min-width: 1120px) {
+  .sign-grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+@media (max-width: 420px) {
+  .sign-actions {
+    grid-template-columns: 1fr;
+  }
+}

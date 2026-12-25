@@ -1,0 +1,171 @@
+================================================================
+DỰ ÁN: VANHMICO (Phiên bản HTML, CSS, JavaScript thuần)
+Mục tiêu: Web App tối giản hỗ trợ luyện phát âm, ngôn ngữ ký hiệu
+và giao tiếp cơ bản cho người chậm nói, người mắc hội chứng Down,
+bệnh nhân phục hồi chức năng và người gặp khó khăn giao tiếp.
+================================================================
+
+1. ĐỊNH HƯỚNG SẢN PHẨM (CORE PRINCIPLES)
+----------------------------------------------------------------
+- Tối giản tuyệt đối: Không làm web đồ sộ, bỏ các tính năng thừa
+  (bảng xếp hạng, mạng xã hội, chatbot phức tạp, bắt đăng nhập).
+- Kiến trúc Phương án A (Multi-page HTML thuần):
+  + Không cần React, Vite hay bước build phức tạp.
+  + Trang chủ (index.html) chỉ hiển thị 3 ô lớn để chọn chức năng.
+  + Bấm vào ô nào sẽ mở thẳng trang HTML riêng của chức năng đó:
+    * pronunciation.html  (Luyện phát âm)
+    * sign-language.html  (Ký hiệu tay)
+    * aac-board.html      (Bảng giao tiếp chạm AAC)
+  + Lợi ích: Tách biệt tuyệt đối (sửa 1 trang không ảnh hưởng trang
+    khác), xin quyền camera/micro trực tiếp trên trình duyệt cực kỳ
+    ổn định (không vướng iframe/CORS), nút Back vật lý của điện thoại
+    hoạt động tự nhiên.
+- Một màn hình - Một nhiệm vụ: Khi vào bài tập, ẩn thanh điều hướng
+  thừa, chỉ giữ nội dung chính và nút Quay lại (về index.html) thật rõ.
+- Thân thiện thao tác tay: Nút bấm lớn (tối thiểu 48px-56px), bo góc
+  mềm, khoảng cách rộng để người yếu tay hoặc vận động tinh kém không
+  bấm nhầm.
+- Thẩm mỹ dịu mắt: Nền pastel sáng ít chói, chữ và viền có độ tương
+  phản cao, phản hồi nhẹ nhàng (không báo lỗi gắt).
+- Không cần mạng / Không cần đăng nhập ở bản đầu: Chạy dạng PWA
+  (manifest.json + sw.js) cài ra màn hình chính điện thoại/tablet,
+  lưu dữ liệu cục bộ trên trình duyệt (LocalStorage / IndexedDB).
+- Tách nhẹ "Chế độ Người đồng hành": Nút khóa ở góc màn hình, phải
+  nhấn giữ 3 giây mới mở để người tập không bấm nhầm.
+
+Lưu ý chuyên môn: Ghi chú rõ trên giao diện đây là công cụ hỗ trợ
+luyện tập và giao tiếp tại nhà, không thay thế phác đồ của bác sĩ
+hoặc chuyên gia âm ngữ trị liệu.
+
+
+2. TECH STACK CHỐT (NHẸ & KHÔNG CẦN BUILD)
+----------------------------------------------------------------
+- Ngôn ngữ cốt lõi: HTML5 + CSS3 thuần + JavaScript (ES6 Modules)
+- Triển khai: PWA (manifest.json + sw.js), responsive 320px -> 2560px
+- Lưu trữ cục bộ:
+  + LocalStorage (lưu cài đặt nhỏ: tốc độ mặc định...)
+  + IndexedDB (lưu thẻ ảnh thật người nhà tự thêm ở Bảng AAC)
+- Media & Thiết bị:
+  + File thu âm giọng người thật (.mp3) ưu tiên số 1
+  + Web Speech API (dự phòng giọng đọc tiếng Việt vi-VN)
+  + MediaRecorder API (thu âm và nghe lại giọng người tập)
+  + getUserMedia (bật camera trước làm gương soi khẩu hình / tay)
+- Giai đoạn nâng cao (tùy chọn sau): MediaPipe Hands nhận diện ký hiệu.
+
+
+3. THỨ TỰ TRIỂN KHAI & CHỨC NĂNG CỐT LÕI
+----------------------------------------------------------------
+Thứ tự làm: [1] Luyện phát âm -> [2] Ký hiệu tay -> [3] Bảng giao tiếp
+
+[GIAI ĐOẠN 1] MODULE LUYỆN PHÁT ÂM (pronunciation.html - Làm trước)
+- 3 nấc bài tập:
+  1. Âm đơn & Nguyên âm (A, O, Ô, U, M, B, P...)
+  2. Từ quen thuộc 1-2 âm tiết (Nước, Ăn, Mẹ, Ba, Đau, Ngủ...)
+  3. Câu ngắn 2-3 từ (Uống nước, Đói bụng, Cảm ơn, Giúp tôi...)
+- Bố cục màn hình tập:
+  + Chữ thật to + hình minh họa + video/GIF cận cảnh khẩu hình miệng
+  + Chế độ "Gương soi": chia đôi màn hình (mẫu bên trái, camera trước
+    lật ngang bên phải)
+  + Gạt tốc độ: Chậm (0.6x) / Thường (1.0x)
+  + Cụm 3 nút lớn ở đáy: Nghe mẫu / Thu âm / Nghe lại
+- Dữ liệu: lưu trong file JSON cục bộ (data/pronunciation.json)
+
+[GIAI ĐOẠN 2] MODULE KÝ HIỆU TAY SINH HOẠT (sign-language.html)
+- Tập trung 30-50 ký hiệu sinh hoạt thiết yếu: Chào hỏi - Cảm ơn,
+  Ăn uống, Cảm xúc, Đau ốm - Khẩn cấp.
+- Tái sử dụng CSS/JS dùng chung (gương soi, thanh tốc độ, thanh trên).
+- Video quay trực diện nửa thân trên, tự lặp lại (loop), mặc định
+  chạy chậm 0.75x.
+- Dữ liệu: lưu trong data/sign-language.json
+
+[GIAI ĐOẠN 3] MODULE BẢNG GIAO TIẾP CHẠM (aac-board.html)
+- Lưới thẻ hình ảnh lớn: 2x2 (điện thoại), 3x3 hoặc 4x3 (tablet).
+- Phân màu pastel theo nhóm: Nhu cầu, Cảm xúc, Sức khỏe, Người thân.
+- Thanh ghép câu đơn giản: chạm thẻ -> phát âm + xếp lên thanh ngang
+  (VD: [Tôi] + [Đau] + [Đầu]) + nút Loa đọc cả câu.
+- Chế độ Người đồng hành: cho phép người nhà chụp/tải ảnh thật tạo
+  thẻ mới, lưu thẳng vào IndexedDB.
+- Dữ liệu mặc định: lưu trong data/aac-cards.json
+
+
+4. CẤU TRÚC THƯ MỤC DỰ ÁN (HTML / CSS / JS THUẦN)
+----------------------------------------------------------------
+vanhmico/
+├── index.html                    # Trang chủ: chỉ có 3 ô lớn để chọn chức năng
+├── pronunciation.html            # [GĐ 1] Trang Luyện phát âm
+├── sign-language.html            # [GĐ 2] Trang Ký hiệu tay sinh hoạt
+├── aac-board.html                # [GĐ 3] Trang Bảng giao tiếp chạm (AAC)
+│
+├── manifest.json                 # Cấu hình PWA (cài ra màn hình chính)
+├── sw.js                         # Service Worker hỗ trợ chạy offline
+│
+├── css/
+│   ├── theme.css                 # Biến màu pastel, cỡ chữ, kích thước nút lớn
+│   ├── base.css                  # Reset, font dễ đọc, khung responsive 320px-2560px
+│   ├── components.css            # CSS dùng chung (TopBar, BigButton, Gương soi...)
+│   ├── home.css                  # Bố cục 3 ô lớn cho index.html
+│   ├── pronunciation.css         # Bố cục riêng cho pronunciation.html
+│   ├── sign-language.css         # Bố cục riêng cho sign-language.html
+│   └── aac-board.css             # Lưới thẻ & thanh ghép câu cho aac-board.html
+│
+├── js/
+│   ├── shared/                   # Logic dùng chung cho cả 3 trang
+│   │   ├── audio.js              # Phát file mp3 mẫu / dự phòng giọng máy vi-VN
+│   │   ├── mirror.js             # Bật/tắt camera trước làm gương soi
+│   │   ├── recorder.js           # Thu âm và phát lại giọng người tập
+│   │   ├── storage.js            # Đọc/ghi LocalStorage
+│   │   └── long-press.js         # Nhấn giữ 3 giây mở chế độ Người đồng hành
+│   │
+│   └── pages/                    # JS điều khiển riêng từng trang HTML
+│       ├── pronunciation.js      # Logic trang pronunciation.html
+│       ├── sign-language.js      # Logic trang sign-language.html
+│       ├── aac-board.js          # Logic trang aac-board.html
+│       └── aac-db.js             # Lưu thẻ ảnh thật người nhà thêm (IndexedDB)
+│
+├── data/
+│   ├── pronunciation.json        # Danh sách âm đơn, từ quen thuộc, câu ngắn
+│   ├── sign-language.json        # 30-50 ký hiệu sinh hoạt thiết yếu
+│   └── aac-cards.json            # Bộ thẻ giao tiếp mặc định
+│
+└── assets/
+    ├── icons/                    # Logo app PWA (192x192, 512x512)
+    └── media/
+        ├── pronunciation/        # [GĐ 1] Phát âm
+        │   ├── images/           # Ảnh minh họa (vd: nuoc.webp)
+        │   ├── videos/           # Video/GIF khẩu hình (vd: nuoc.mp4)
+        │   └── audio/            # Giọng đọc người thật (vd: nuoc.mp3)
+        ├── sign-language/        # [GĐ 2] Ký hiệu tay
+        │   ├── videos/           # Video nửa thân trên (vd: chao.mp4)
+        │   └── thumbnails/       # Ảnh bìa nhỏ cho danh sách
+        └── aac-board/            # [GĐ 3] Bảng giao tiếp mặc định
+            ├── images/           # Ảnh thẻ nhu cầu cơ bản
+            └── audio/            # Âm thanh phát khi chạm thẻ
+
+
+5. QUY ƯỚC KỸ THUẬT & LƯU Ý KHI CHẠY
+----------------------------------------------------------------
+- Đặt tên file media theo id bài học: viết thường, không dấu, nối
+  bằng gạch ngang (VD: id "uong-nuoc" -> uong-nuoc.webp / .mp4 / .mp3).
+- Responsive bắt buộc:
+  + Điện thoại (320px - 767px): toàn bộ nội dung gọn trong 1 cột,
+    nút bấm full width, chữ to dễ chạm.
+  + Tablet & màn lớn (768px - 2560px): căn giữa với max-width hợp lý,
+    chia đôi mượt khi bật Gương soi, lưới thẻ AAC mở rộng 3x3 / 4x3.
+- Khi chuyển trang hoặc đóng tab (sự kiện pagehide / beforeunload),
+  bắt buộc dừng mọi âm thanh và tắt luồng camera/micro đang mở.
+- Lưu ý test cục bộ: Fetch file JSON và mở Micro/Camera cần chạy qua
+  Live Server (http://localhost) hoặc https://, không mở trực tiếp
+  bằng đường dẫn file://.
+
+
+6. VIỆC CẦN LÀM TIẾP THEO (NEXT STEPS CHO ANTIGRAVITY)
+----------------------------------------------------------------
+1. Dựng bộ khung CSS dùng chung: css/theme.css, css/base.css,
+   css/components.css và trang chủ index.html + css/home.css.
+2. Tạo bộ dữ liệu mẫu data/pronunciation.json (đầy đủ 3 nấc).
+3. Hoàn thiện Giai đoạn 1: pronunciation.html, css/pronunciation.css,
+   js/pages/pronunciation.js cùng các file js/shared/.
+4. Tiếp tục Giai đoạn 2: sign-language.html (tái sử dụng js/shared/).
+5. Tiếp tục Giai đoạn 3: aac-board.html + js/pages/aac-db.js.
+6. Hoàn thiện manifest.json + sw.js để cài đặt dạng PWA chạy offline.
+================================================================
