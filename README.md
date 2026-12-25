@@ -1,119 +1,101 @@
-# VANHMICO — Đồng hành luyện phát âm, ký hiệu tay & giao tiếp AAC
+# VANHMICO — Gentle Speech, Sign Language & AAC Web App
 
-> **Một màn hình — Một nhiệm vụ — Dịu mắt — Không cần đăng nhập — Dùng được cả khi mất mạng.**
+> **One screen. One task. Calm pastel design. Works offline. No sign-in required.**
 
-**VANHMICO** là ứng dụng web tối giản, thân thiện và hoàn toàn miễn phí được thiết kế dành riêng cho **người chậm nói, người mắc hội chứng Down, bệnh nhân phục hồi chức năng sau tai biến/chấn thương và những ai gặp khó khăn trong giao tiếp hằng ngày**.
+**VANHMICO** is a lightweight, cross-platform Progressive Web App (PWA) designed to support **speech pronunciation practice, daily sign language, and Augmentative & Alternative Communication (AAC)** for people with speech delays, Down syndrome, rehabilitation patients, and anyone facing communication barriers.
 
----
-
-## Vì sao VANHMICO khác biệt?
-
-- **Siêu tối giản, không gây xao nhãng**: Không mạng xã hội, không bảng xếp hạng, không quảng cáo, không bắt buộc đăng nhập.
-- **Thân thiện thao tác tay**: Nút bấm lớn (tối thiểu 52px–74px), bo góc mềm, khoảng cách rộng giúp người yếu tay hoặc vận động tinh kém dễ chạm chính xác.
-- **Dịu mắt & tương phản cao**: Tông màu pastel ấm ít chói, chữ rõ nét, phản hồi nhẹ nhàng (không báo lỗi gắt).
-- **Bảo vệ tuyệt đối thao tác nhầm**: **Chế độ Người đồng hành** được khóa sau thao tác **nhấn giữ 3 giây**, tránh người tập vô tình bấm thay đổi cài đặt hoặc xóa thẻ.
-- **Chạy đa nền tảng & Offline (PWA)**: Hoạt động mượt trên điện thoại, máy tính bảng và máy tính (từ 320px đến 2560px). Có thể cài thẳng ra màn hình chính để dùng mọi lúc kể cả khi không có Internet.
-- **Ưu tiên quyền riêng tư**: Toàn bộ hình ảnh camera gương soi, bản thu âm luyện tập và thẻ ảnh thật trong bảng giao tiếp đều được **xử lý và lưu cục bộ trên thiết bị** — không gửi đi bất kỳ máy chủ bên ngoài nào.
+Built with **pure HTML5, CSS3, and ES6 JavaScript Modules** — no build step, no heavy frameworks, and **privacy-first** (camera frames, voice recordings, and custom AAC photos stay strictly on your device).
 
 ---
 
-## Ba chức năng cốt lõi
+## Key Features
 
-### 1. Luyện phát âm (`pronunciation.html`)
-- **3 nấc bài tập tăng dần theo trình tự tiếp thu tiếng Việt** (**60 bài**):
-  1. *Âm đơn & Nguyên âm* (**22 bài**): nguyên âm sớm (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → âm môi & mũi dễ quan sát (`M, B, P, N`) → âm đầu lưỡi & ngạc mềm (`T, Đ, TH, L, C/K, H`) → âm giai đoạn sau (`CH, X/S, NH`).
-  2. *Từ quen thuộc 1–2 âm tiết* (**20 bài**): ưu tiên thanh điệu cơ bản (ngang, huyền, sắc, nặng) trước thanh hỏi/ngã (`Mẹ, Ba, Bà, Bé, Cá, Đi, Ăn, Cơm, Nước, Uống, Ngủ, Đau, Ho...`).
-  3. *Câu ngắn chức năng 2–3 từ* (**18 bài**): dùng ngay trong sinh hoạt và phục hồi chức năng (`Xin chào, Cảm ơn, Có ạ, Không đâu, Uống nước, Giúp tôi, Đau đầu, Nghỉ ngơi, Đi vệ sinh...`).
-- Minh họa khẩu hình miệng trực quan + gợi ý đặt môi/lưỡi (*Knowledge of Performance*) và khung **Cơ sở khoa học** thu gọn.
-- Chế độ **Gương soi** chia đôi màn hình (mẫu bên trái, camera trước lật ngang bên phải).
-- Gạt tốc độ **Chậm (0.6x)** / **Thường (1.0x)**.
-- Cụm 3 nút lớn ở đáy: **Nghe mẫu** · **Thu âm** · **Nghe lại**.
+### 1. Pronunciation Practice (`pronunciation.html`) — 60 Structured Exercises
+- Organized across **3 evidence-based levels** following Vietnamese speech sound acquisition order:
+  1. **Single Sounds & Vowels (22 items):** early vowels (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → visible bilabials & nasals (`M, B, P, N`) → alveolars & velars (`T, Đ, TH, L, C/K, H`) → later-developing sounds (`CH, X/S, NH`).
+  2. **Familiar Words (20 items):** high-frequency 1–2 syllable words prioritizing early tones before complex contour tones.
+  3. **Short Functional Phrases (18 items):** practical 2–3 word daily needs and social expressions.
+- Interactive animated SVG mouth-shape guide + articulatory placement cues (*Knowledge of Performance*).
+- **Split-screen Mirror Mode** (front camera flipped horizontally, processed locally).
+- Speed toggle (**Slow `0.6x`** / **Normal `1.0x`**).
+- Large bottom action bar: **Listen** · **Record** · **Play back** (in-memory only, auto-cleaned on exit).
 
-### 2. Ký hiệu tay sinh hoạt (`sign-language.html`)
-- **48 ký hiệu sinh hoạt thiết yếu** chia 4 nhóm (mỗi nhóm 12 ký hiệu): *Chào hỏi - Giao tiếp*, *Ăn uống - Sinh hoạt*, *Cảm xúc*, *Đau ốm - Khẩn cấp*.
-- Áp dụng nguyên tắc **Ký hiệu từ khóa (Key Word Signing / Makaton)**: luôn nói từ thành tiếng đồng thời khi làm ký hiệu.
-- Hướng dẫn từng bước rõ ràng với chế độ mô phỏng **tự lặp lại (loop)**, mặc định chạy chậm **0.75x** (có thể chọn `0.5x` / `0.75x` / `1.0x`).
-- Kết hợp nút **Nghe từ**, **Gương soi** và chế độ **Nhận diện tay (AI MediaPipe Hands)** vẽ khung xương 21 khớp tay trực tiếp lên camera, hiển thị trạng thái 5 ngón tay và gợi ý mức độ khớp tư thế theo thời gian thực ngay trên trình duyệt (cần kết nối mạng lần đầu để tải mô hình, không gửi ảnh/video đi đâu).
+### 2. Daily Sign Language (`sign-language.html`) — 48 Essential Signs + Live AI Hand Tracking
+- **48 everyday signs** grouped into 4 categories (12 signs each): *Greetings & Basics*, *Eating & Daily Life*, *Emotions*, and *Health & Emergencies*.
+- Based on **Key Word Signing (KWS / Makaton)** principles: always pair the spoken word with the manual sign.
+- Looping step-by-step demonstration, defaulting to slow speed (**`0.75x`**, selectable `0.5x / 0.75x / 1.0x`).
+- **Real-time On-Device AI Hand Tracking** (powered by **MediaPipe HandLandmarker**):
+  - Draws a 21-point hand skeleton directly over the mirrored camera canvas.
+  - Shows live finger extension status (Thumb · Index · Middle · Ring · Pinky), gentle pose-matching feedback (`0%–100%`), and calm encouragement when holding a matching gesture.
+  - Runs 100% locally in the browser via WebAssembly/GPU — no video is uploaded. (Requires an internet connection on first activation to load the model.)
 
-### 3. Bảng giao tiếp chạm AAC (`aac-board.html`)
-- **48 thẻ giao tiếp mặc định** kết hợp **Từ vựng cốt lõi (Core Vocabulary)** và **Từ vựng sinh hoạt (Fringe Vocabulary)** chia 5 nhóm màu pastel:
-  - *Từ cốt lõi* (**12 thẻ**): `Tôi, Bạn, Có, Không, Muốn, Cần, Thêm nữa, Dừng lại, Xong rồi, Giúp tôi, Đi, Xem`
-  - *Nhu cầu* (**10 thẻ**) · *Cảm xúc* (**10 thẻ**) · *Sức khỏe* (**8 thẻ**) · *Người thân* (**8 thẻ**)
-- Lưới tự động thích nghi: **2 cột** (điện thoại), **3 cột** (máy tính bảng), **4 cột** (màn hình lớn), giữ cố định vị trí thẻ để hỗ trợ trí nhớ vận động (*Motor Planning*).
-- **Thanh ghép câu thông minh**: Chạm thẻ → phát âm ngay + xếp lên thanh ngang (ví dụ: `[Tôi] + [Muốn] + [Uống nước]`), bấm **Đọc cả câu** để máy đọc tuần tự và tô sáng từng thẻ.
-- **Chế độ Người đồng hành (nhấn giữ 3 giây)**: Cho phép người nhà chụp hoặc tải ảnh thật để tạo thẻ mới, tự nén ảnh nhẹ nhàng và lưu thẳng vào **IndexedDB** ngay trên thiết bị.
-
----
-
-## Cơ sở khoa học & Nguồn tham khảo
-
-Nội dung bài tập, thứ tự sắp xếp và gợi ý đồng hành trong VANHMICO được xây dựng dựa trên các nguyên tắc thực hành có bằng chứng (Evidence-Based Practice) trong âm ngữ trị liệu và giao tiếp hỗ trợ:
-
-1. **Thứ tự tiếp thu âm vị & thanh điệu tiếng Việt**: Nguyên âm và phụ âm môi dễ quan sát (`/m, p, b/`) ổn định sớm hơn âm xát phức tạp; thanh ngang, huyền, sắc, nặng dễ hơn thanh hỏi/ngã; luôn tôn trọng khác biệt phương ngữ Bắc / Trung / Nam.
-   - *Phạm, B., & McLeod, S. (2019).* Vietnamese-Speaking Children's Acquisition of Consonants, Semivowels, Vowels, and Tones in Northern Viet Nam. *Journal of Speech, Language, and Hearing Research*.
-   - *Crowe, K., & McLeod, S. (2020).* Children's English Consonant Acquisition in the United States: A Review. *American Journal of Speech-Language Pathology*.
-2. **Nguyên lý học vận động lời nói (Principles of Motor Learning)**: Chia buổi tập ngắn đều đặn (*distributed practice*), chờ **5–10 giây** (*wait time*) để não lập kế hoạch vận động, và phản hồi rõ cách đặt môi/lưỡi (*knowledge of performance*).
-   - *ASHA Practice Portal — Speech Sound Disorders & Principles of Motor Learning.*
-3. **Ký hiệu từ khóa (Key Word Signing / Makaton)**: Nghiên cứu cho thấy ký hiệu tay hỗ trợ **không làm chậm nói**, mà giúp giảm bức xúc giao tiếp và tận dụng thế mạnh xử lý hình ảnh để làm cầu nối sang lời nói.
-   - *Down Syndrome Education International (DSE)* — Speech, Language and Signing Guidelines.
-   - *Makaton Charity* — Multimodal Communication Framework (Sign + Symbol + Speech).
-4. **Từ vựng cốt lõi & Làm mẫu AAC (Core Vocabulary + Aided Language Stimulation)**: Giao tiếp hằng ngày dựa chủ yếu vào một nhóm nhỏ từ cốt lõi tần suất cao kết hợp từ vựng tình huống; người đồng hành vừa nói tự nhiên vừa chạm thẻ làm mẫu và giữ vị trí thẻ ổn định.
-   - *Banajee, M., DiCarlo, C., & Buras Stricklin, S. (2003).* Core Vocabulary Determination for Toddlers. *Augmentative and Alternative Communication*.
-   - *Beukelman, D., & Light, J. (2020).* *Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs*.
-   - *ASHA Practice Portal — Augmentative and Alternative Communication.*
+### 3. Touch Communication AAC Board (`aac-board.html`) — 48 Core & Fringe Cards
+- Combines high-frequency **Core Vocabulary (12 cards)** with **Fringe Vocabulary**: *Needs (10)*, *Emotions (10)*, *Health (8)*, and *People (8)*.
+- Color-coded pastel grid responsive to every screen: **2 columns** (phone), **3 columns** (tablet), **4 columns** (desktop), with stable positions to support *motor planning*.
+- **Sentence Strip Builder:** tap cards to speak immediately and queue them (e.g., `[Tôi] + [Muốn] + [Uống nước]`), then tap **Speak All** to read sequentially with live highlighting.
+- **Companion Mode (hold lock icon for 3 seconds):** safely add custom cards using real photos captured or uploaded from your device (auto-resized and stored locally in **IndexedDB**) and delete custom cards with a friendly confirmation dialog.
 
 ---
 
-## Công nghệ sử dụng
+## Accessibility, Multilingual Support & Free APIs
 
-- **HTML5 + CSS3 thuần + JavaScript (ES6 Modules)** — không cần build step, không phụ thuộc framework nặng.
-- **PWA** (`manifest.json` + `sw.js`) hỗ trợ cài đặt ra màn hình chính và hoạt động offline.
-- **Đa ngôn ngữ (`VI` / `EN` / `JA`) & Trợ năng**: Chuyển ngôn ngữ giao diện/học tập, cỡ chữ (`Vừa / Lớn / Rất lớn`), tương phản cao, giảm chuyển động, bật/tắt ảnh nền **Shenhe pastel** (có sẵn bộ ảnh riêng cho Avatar, PC và Điện thoại để tải về).
-- **LocalStorage** (lưu cài đặt & bộ nhớ đệm bản dịch) & **IndexedDB** (lưu thẻ ảnh thật ở Bảng AAC).
-- **Web Speech API (`vi-VN` / `en-US` / `ja-JP`)** + **MediaRecorder API** (thu âm/nghe lại) + **getUserMedia** (gương soi camera trước).
-- **API miễn phí tùy chọn (không cần API key)**:
-  - **MyMemory Translation API** — dịch từ/câu sang tiếng Anh & tiếng Nhật (tự cache cục bộ để dùng offline lần sau).
-  - **Free Dictionary API** — tra phiên âm IPA & phát âm tiếng Anh chuẩn (khi có mạng).
-
----
-
-## Cách chạy trên máy cục bộ
-
-> **Lưu ý**: Vì trình duyệt yêu cầu chạy qua `http://localhost` hoặc `https://` để tải dữ liệu JSON, bật Service Worker và xin quyền micro/camera, bạn không nên mở trực tiếp bằng đường dẫn `file://`.
-
-Bạn có thể mở bằng một trong các cách sau:
-
-1. **VS Code Live Server**: Mở thư mục dự án trong VS Code → chuột phải vào `index.html` → chọn **Open with Live Server**.
-2. **Python (nếu đã cài)**:
-   ```bash
-   python -m http.server 8000
-   ```
-   Sau đó mở `http://localhost:8000` trên trình duyệt.
-3. **Node.js**:
-   ```bash
-   npx serve .
-   ```
+Open **Settings & Companion Mode** by **holding the lock icon for 3 seconds**:
+- **Languages:** switch UI and learning audio between **Vietnamese (`vi`)**, **English (`en`)**, and **Japanese (`ja`)**.
+- **Display & Accessibility:** Font size (**Normal / Large / Extra Large**), **High Contrast**, **Reduce Motion**, **Auto-speak on AAC tap**, and **Background Theme toggle**.
+- **Optional Shenhe Pastel Theme Assets:** includes custom watercolor-inspired avatar, desktop wallpaper (`16:9`), and mobile wallpaper (`9:16`) available to view and download right inside Settings.
+- **Optional Keyless Free APIs** (cached locally in `localStorage` for offline reuse):
+  - **MyMemory Translation API** — translates practice words/phrases when learning in English or Japanese.
+  - **Free Dictionary API** — provides English IPA transcriptions and pronunciation audio when available.
 
 ---
 
-## Bổ sung giọng đọc & video thật
+## Evidence-Based References
 
-Bạn có thể dễ dàng thay giọng đọc tự động hoặc minh họa bằng file thu âm/video thật của người thân hoặc chuyên gia:
+VANHMICO's exercise sequencing and caregiver tips are grounded in peer-reviewed research and clinical practice guidelines:
 
-- **Quy ước đặt tên**: dùng đúng `id` của bài học trong file JSON (viết thường, không dấu, nối bằng gạch ngang, ví dụ `uong-nuoc.mp3`).
-- **Thư mục chứa media**:
-  - `assets/media/pronunciation/images/` — Ảnh minh họa khẩu hình/đồ vật (`.webp`, `.jpg`, `.png`)
-  - `assets/media/pronunciation/videos/` — Video/clip khẩu hình (`.mp4`)
-  - `assets/media/pronunciation/audio/` — Giọng đọc người thật (`.mp3`)
-  - `assets/media/sign-language/videos/` — Video ký hiệu tay nửa thân trên (`.mp4`)
-  - `assets/media/sign-language/thumbnails/` — Ảnh đại diện ký hiệu
-  - `assets/media/aac-board/images/` — Ảnh thẻ AAC mặc định
-  - `assets/media/aac-board/audio/` — Âm thanh phát khi chạm thẻ
-- Sau khi thêm file, điền đường dẫn tương đối tương ứng (ví dụ `"assets/media/pronunciation/audio/uong-nuoc.mp3"`) vào trường `audio`, `image` hoặc `video` trong file JSON ở thư mục `data/`.
+1. **Vietnamese Speech Sound & Tone Acquisition**
+   - Phạm, B., & McLeod, S. (2019). *Vietnamese-Speaking Children's Acquisition of Consonants, Semivowels, Vowels, and Tones in Northern Viet Nam.* Journal of Speech, Language, and Hearing Research.
+   - Crowe, K., & McLeod, S. (2020). *Children's English Consonant Acquisition in the United States: A Review.* American Journal of Speech-Language Pathology.
+2. **Principles of Motor Learning**
+   - American Speech-Language-Hearing Association (ASHA) Practice Portal — *Speech Sound Disorders & Principles of Motor Learning* (distributed practice, 5–10s wait time, knowledge of performance).
+3. **Key Word Signing / Multimodal Communication**
+   - Down Syndrome Education International (DSE) — *Speech, Language and Signing Guidelines*.
+   - Makaton Charity — *Multimodal Communication Framework (Sign + Symbol + Speech)*.
+4. **Core Vocabulary & Aided Language Stimulation (AAC)**
+   - Banajee, M., DiCarlo, C., & Buras Stricklin, S. (2003). *Core Vocabulary Determination for Toddlers.* Augmentative and Alternative Communication.
+   - Beukelman, D., & Light, J. (2020). *Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs.*
+   - ASHA Practice Portal — *Augmentative and Alternative Communication*.
 
 ---
 
-## Lưu ý chuyên môn & Quyền riêng tư
+## Running Locally
 
-- **Lưu ý chuyên môn**: VANHMICO là công cụ hỗ trợ luyện tập và giao tiếp tại nhà, **không thay thế phác đồ chẩn đoán hoặc điều trị** của bác sĩ và chuyên gia âm ngữ trị liệu.
-- **Quyền riêng tư**: Ứng dụng không thu thập dữ liệu người dùng, không tích hợp mã theo dõi, không gửi hình ảnh camera hay bản ghi âm ra bên ngoài. Dự án không chứa thông tin cá nhân, mật khẩu hoặc khóa bảo mật nào.
+Because browsers require `http://localhost` or `https://` for JSON fetching, Service Workers, camera, and microphone access, serve the folder with any local HTTP server (do not open via `file://`):
+
+```bash
+# Option 1: Node.js
+npx serve .
+
+# Option 2: Python
+python -m http.server 8000
+```
+
+Or open `index.html` with the **VS Code Live Server** extension.
+
+---
+
+## Adding Custom Real-Voice Audio & Video
+
+1. Name your media file after the lesson `id` (lowercase, ASCII, hyphen-separated, e.g. `uong-nuoc.mp3`).
+2. Place it under the corresponding folder in `assets/media/`:
+   - `pronunciation/audio/`, `pronunciation/images/`, `pronunciation/videos/`
+   - `sign-language/videos/`, `sign-language/thumbnails/`
+   - `aac-board/audio/`, `aac-board/images/`
+3. Set the relative path (e.g. `"assets/media/pronunciation/audio/uong-nuoc.mp3"`) in the corresponding JSON file inside `data/`.
+
+---
+
+## Privacy & Clinical Disclaimer
+
+- **Clinical Disclaimer:** VANHMICO is a home practice and communication support tool. It does **not** replace diagnosis or therapy plans from licensed doctors or speech-language pathologists.
+- **Privacy:** No accounts, no tracking, no analytics, and no secrets or API keys. Camera video, voice recordings, and custom AAC photos remain entirely on your device.
