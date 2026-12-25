@@ -50,7 +50,7 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-/* Lớp nền nghệ thuật Shenhe pastel dịu mắt (điện thoại dùng bản dọc, máy tính dùng bản ngang) */
+/* Lớp nền nghệ thuật Shenhe dịu mắt (cùng ảnh, tối ưu vị trí & độ mờ cho cả điện thoại và máy tính) */
 body::before {
   content: "";
   position: fixed;
@@ -58,9 +58,9 @@ body::before {
   z-index: -1;
   background-image: url("../assets/images/shenhe-mobile.jpg");
   background-size: cover;
-  background-position: center bottom;
+  background-position: center center;
   background-repeat: no-repeat;
-  opacity: 0.42;
+  opacity: 0.26;
   pointer-events: none;
   transition: opacity var(--transition-base);
 }
@@ -68,8 +68,8 @@ body::before {
 @media (min-width: 768px) {
   body::before {
     background-image: url("../assets/images/shenhe-desktop.jpg");
-    background-position: right center;
-    opacity: 0.48;
+    background-position: center 22%;
+    opacity: 0.28;
   }
 }
 
@@ -78,7 +78,7 @@ html[data-theme-bg="off"] body::before {
 }
 
 html[data-high-contrast="true"] body::before {
-  opacity: 0.16;
+  opacity: 0.12;
 }
 
 h1, h2, h3, h4, p, ul, ol, figure {
