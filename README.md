@@ -32,7 +32,7 @@
 ### 2. Ký hiệu tay sinh hoạt (`sign-language.html`)
 - **36 ký hiệu sinh hoạt thiết yếu** chia 4 nhóm: *Chào hỏi - Cảm ơn*, *Ăn uống*, *Cảm xúc*, *Đau ốm - Khẩn cấp*.
 - Hướng dẫn từng bước rõ ràng với chế độ mô phỏng **tự lặp lại (loop)**, mặc định chạy chậm **0.75x** (có thể chọn `0.5x` / `0.75x` / `1.0x`).
-- Kết hợp nút **Nghe từ** và **Gương soi** để luyện tay ngay trước màn hình.
+- Kết hợp nút **Nghe từ**, **Gương soi** và chế độ **Nhận diện tay (AI MediaPipe Hands)** vẽ khung xương 21 khớp tay trực tiếp lên camera, hiển thị trạng thái 5 ngón tay và gợi ý mức độ khớp tư thế theo thời gian thực ngay trên trình duyệt (cần kết nối mạng lần đầu để tải mô hình, không gửi ảnh/video đi đâu).
 
 ### 3. Bảng giao tiếp chạm AAC (`aac-board.html`)
 - **24 thẻ giao tiếp mặc định** phân màu pastel theo 4 nhóm: *Nhu cầu*, *Cảm xúc*, *Sức khỏe*, *Người thân*.

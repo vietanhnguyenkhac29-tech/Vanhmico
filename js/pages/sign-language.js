@@ -5,6 +5,7 @@
 
 import { playSample, stopAllAudio } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
+import { createHandTrackerController, evaluateHandPose } from '../shared/hand-tracker.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, showToast } from '../shared/dom.js';
 import { registerCleanup } from '../shared/cleanup.js';
@@ -30,9 +31,17 @@ const nextSignBtn = document.getElementById('nextSignBtn');
 
 const mirrorPanelEl = document.getElementById('mirrorPanel');
 const mirrorVideoEl = document.getElementById('mirrorVideo');
+const handCanvasEl = document.getElementById('handCanvas');
 const mirrorPlaceholderEl = document.getElementById('mirrorPlaceholder');
 const mirrorToggleBtn = document.getElementById('mirrorToggleBtn');
+const handTrackToggleBtn = document.getElementById('handTrackToggleBtn');
 const closeMirrorBtn = document.getElementById('closeMirrorBtn');
+const handFeedbackBoxEl = document.getElementById('handFeedbackBox');
+const handCountBadgeEl = document.getElementById('handCountBadge');
+const poseScoreTextEl = document.getElementById('poseScoreText');
+const poseMeterFillEl = document.getElementById('poseMeterFill');
+const handFeedbackHintEl = document.getElementById('handFeedbackHint');
+const fingerPillEls = Array.from(document.querySelectorAll('[data-finger]'));
 
 const settings = loadSettings();
 let groups = [];
@@ -46,6 +55,100 @@ let stepIndex = 0;
 let loopTimer = null;
 
 const mirror = createMirrorController(mirrorVideoEl, mirrorPlaceholderEl);
+let matchedHoldStart = 0;
+let celebratedItemId = null;
+
+function resetHandFeedback() {
+  handCountBadgeEl.textContent = 'Chưa thấy tay';
+  poseScoreTextEl.textContent = '0%';
+  poseMeterFillEl.style.width = '0%';
+  handFeedbackBoxEl.classList.remove('is-matched');
+  handFeedbackHintEl.textContent = 'Đưa bàn tay vào trước camera để hệ thống nhìn thấy tay bạn nhé.';
+  fingerPillEls.forEach((pill) => pill.classList.remove('is-open'));
+  matchedHoldStart = 0;
+}
+
+const handTracker = createHandTrackerController({
+  videoEl: mirrorVideoEl,
+  canvasEl: handCanvasEl,
+  onStatusChange: ({ state, message }) => {
+    if (state === 'loading') {
+      handFeedbackBoxEl.hidden = false;
+      handFeedbackHintEl.textContent = message;
+      handTrackToggleBtn.disabled = true;
+    } else if (state === 'running') {
+      handTrackToggleBtn.disabled = false;
+      handTrackToggleBtn.setAttribute('aria-pressed', 'true');
+      handTrackToggleBtn.classList.add('big-btn--active');
+      handTrackToggleBtn.textContent = 'Tắt nhận diện';
+      handCanvasEl.hidden = false;
+      handFeedbackBoxEl.hidden = false;
+      handFeedbackHintEl.textContent = message;
+    } else if (state === 'error') {
+      handTrackToggleBtn.disabled = false;
+      handTrackToggleBtn.setAttribute('aria-pressed', 'false');
+      handTrackToggleBtn.classList.remove('big-btn--active');
+      handTrackToggleBtn.textContent = 'Nhận diện tay';
+      handCanvasEl.hidden = true;
+      handFeedbackBoxEl.hidden = false;
+      handFeedbackHintEl.textContent = message;
+      showToast('Chưa tải được AI nhận diện tay. Gương soi vẫn dùng bình thường.');
+    }
+  },
+  onFrameResult: ({ handCount, analyzedHands, isWaving, stopped }) => {
+    if (stopped) {
+      resetHandFeedback();
+      return;
+    }
+
+    handCountBadgeEl.textContent = handCount === 0
+      ? 'Chưa thấy tay'
+      : handCount === 1
+        ? 'Đã thấy 1 tay'
+        : 'Đã thấy 2 tay';
+
+    const firstHand = analyzedHands[0] || null;
+    fingerPillEls.forEach((pill) => {
+      const key = pill.dataset.finger;
+      pill.classList.toggle('is-open', Boolean(firstHand && firstHand.fingers[key]));
+    });
+
+    const item = getCurrentItem();
+    const evaluation = evaluateHandPose(item?.handPose, analyzedHands, isWaving);
+    poseScoreTextEl.textContent = `${evaluation.score}%`;
+    poseMeterFillEl.style.width = `${evaluation.score}%`;
+    handFeedbackHintEl.textContent = evaluation.hint;
+    handFeedbackBoxEl.classList.toggle('is-matched', evaluation.matched);
+
+    if (evaluation.matched && item) {
+      const now = performance.now();
+      if (!matchedHoldStart) {
+        matchedHoldStart = now;
+      } else if (now - matchedHoldStart >= 750 && celebratedItemId !== item.id) {
+        celebratedItemId = item.id;
+        showToast(`Làm tốt lắm! Bạn đang giữ đúng tư thế "${item.label}"!`);
+        if (navigator.vibrate) {
+          try {
+            navigator.vibrate(35);
+          } catch {
+            // Bỏ qua
+          }
+        }
+      }
+    } else {
+      matchedHoldStart = 0;
+    }
+  }
+});
+
+function stopHandTrackingUi() {
+  handTracker.stop();
+  handCanvasEl.hidden = true;
+  handTrackToggleBtn.setAttribute('aria-pressed', 'false');
+  handTrackToggleBtn.classList.remove('big-btn--active');
+  handTrackToggleBtn.textContent = 'Nhận diện tay';
+  resetHandFeedback();
+}
 
 function setStatus(message, variant = 'info') {
   if (!message) {
@@ -184,6 +287,8 @@ function renderCurrentSign() {
   }
 
   stepIndex = 0;
+  matchedHoldStart = 0;
+  celebratedItemId = null;
   signGroupBadgeEl.textContent = getGroupTitle(item.group);
   signTitleEl.textContent = item.label;
   signProgressEl.textContent = `${currentIndex + 1} / ${filteredItems.length}`;
@@ -306,15 +411,47 @@ pauseLoopBtn.addEventListener('click', () => {
 mirrorToggleBtn.addEventListener('click', async () => {
   const res = await mirror.toggle();
   if (!res.ok) {
+    stopHandTrackingUi();
+    handFeedbackBoxEl.hidden = true;
     setMirrorUi(false);
     setStatus(res.message, 'warn');
     showToast(res.message);
     return;
   }
   setMirrorUi(res.active);
+  if (!res.active) {
+    stopHandTrackingUi();
+    handFeedbackBoxEl.hidden = true;
+  } else {
+    handFeedbackBoxEl.hidden = false;
+    resetHandFeedback();
+    handFeedbackHintEl.textContent = 'Bấm "Nhận diện tay" để vẽ khung xương và xem phản hồi trực tiếp nhé.';
+  }
+});
+
+handTrackToggleBtn.addEventListener('click', async () => {
+  if (!mirror.isActive()) {
+    const camRes = await mirror.start();
+    if (!camRes.ok) {
+      setStatus(camRes.message, 'warn');
+      showToast(camRes.message);
+      return;
+    }
+    setMirrorUi(true);
+  }
+
+  if (handTracker.isRunning()) {
+    stopHandTrackingUi();
+    handFeedbackHintEl.textContent = 'Đã tạm tắt nhận diện tay. Bạn vẫn có thể soi Gương bình thường.';
+    return;
+  }
+
+  await handTracker.start();
 });
 
 closeMirrorBtn.addEventListener('click', () => {
+  stopHandTrackingUi();
+  handFeedbackBoxEl.hidden = true;
   mirror.stop();
   setMirrorUi(false);
 });
@@ -335,7 +472,10 @@ nextSignBtn.addEventListener('click', () => {
   }
 });
 
-registerCleanup(stopLoopTimer);
+registerCleanup(() => {
+  stopLoopTimer();
+  handTracker.destroy();
+});
 
 async function init() {
   renderSpeedButtons();
