@@ -4,42 +4,43 @@
 
 # VANHMICO
 
-**One screen. One task. Calm pastel design. Works offline. No sign-in required.**
+**One screen. One task. Calm pastel design. Ready anytime, anywhere.**
 
 <p>
-  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
   <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-4ea57f?style=for-the-badge" alt="Release v1.0.0" /></a>
-  <img src="https://img.shields.io/badge/Exercises-156_Evidence--Based-df8f48?style=for-the-badge" alt="156 Evidence-Based Exercises" />
-  <img src="https://img.shields.io/badge/PWA-Offline_Ready-5e9ed1?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA Offline Ready" />
+  <img src="https://img.shields.io/badge/Practice_Library-156_Guided_Items-df8f48?style=for-the-badge" alt="156 Guided Items" />
 </p>
 
 <p>
   <img src="https://img.shields.io/badge/Languages-VI_%7C_EN_%7C_JA-2b6cb0?style=flat-square" alt="Languages VI EN JA" />
-  <img src="https://img.shields.io/badge/Build_Step-None_(Pure_HTML%2FCSS%2FJS)-14553b?style=flat-square" alt="Zero Build Step" />
-  <img src="https://img.shields.io/badge/AI-On--Device_MediaPipe-7d3e0c?style=flat-square" alt="On-Device MediaPipe" />
-  <img src="https://img.shields.io/badge/Privacy-100%25_Local--First-45a173?style=flat-square" alt="Privacy First" />
+  <img src="https://img.shields.io/badge/Experience-Offline_Capable-5e9ed1?style=flat-square" alt="Offline Capable" />
+  <img src="https://img.shields.io/badge/Privacy-No_Sign--In_Required-45a173?style=flat-square" alt="No Sign-In Required" />
+  <img src="https://img.shields.io/badge/Cross--Platform-Phone_%7C_Tablet_%7C_Desktop-7d3e0c?style=flat-square" alt="Cross-Platform" />
 </p>
 
 <p>
-  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
+  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Open Web App</strong></a> ·
+  <a href="#why-vanhmico">Why VANHMICO</a> ·
   <a href="#visual-showcase">Screenshots</a> ·
-  <a href="#core-modules">Modules</a> ·
-  <a href="#architecture--privacy">Architecture</a> ·
-  <a href="#evidence-based-foundation">Research</a> ·
-  <a href="#quick-start">Quick Start</a>
+  <a href="#what-you-can-do">Features</a> ·
+  <a href="#comfort--accessibility">Accessibility</a> ·
+  <a href="#roadmap">Roadmap</a>
 </p>
 
 </div>
 
 ---
 
-## At a Glance
+## Why VANHMICO?
 
-**VANHMICO** is a lightweight, cross-platform Progressive Web App (PWA) crafted for **people with speech delays, Down syndrome, rehabilitation patients, and anyone facing communication barriers** — built without clutter, logins, ads, or heavy frameworks.
+**VANHMICO** is a calm, welcoming communication companion created for **people with speech delays, Down syndrome, rehabilitation patients, and families supporting everyday communication at home**.
 
-| Minimal & Calm | Offline-First PWA | Live AI Hand Tracking | Privacy-First |
+Every detail is intentionally kept simple so users can focus on expressing themselves — with **no ads, no social clutter, and no account required**.
+
+| Focused & Simple | Friendly to Touch | Ready Everywhere | Respects Privacy |
 | :--- | :--- | :--- | :--- |
-| One focused task per screen with large `52px–74px` touch targets and soft high-contrast pastel colors. | Install directly to phone, tablet, or desktop home screens via `manifest.json` and `sw.js`. | Real-time 21-point hand skeleton overlay via MediaPipe Hands right inside the browser. | Camera frames, voice recordings, and custom AAC photos never leave your device. |
+| One clear task per screen with soothing pastel colors and high readability. | Oversized buttons, soft rounded corners, and generous spacing help prevent accidental taps. | Works seamlessly across phones, tablets, and desktops — installable straight to your home screen. | Use immediately without signing up or sharing personal information. |
 
 ---
 
@@ -48,197 +49,85 @@
 <table>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/showcase/preview-home.png" alt="VANHMICO Home Screen" width="100%" /><br />
-      <strong>Home Hub (Desktop)</strong><br />
-      <sub>Only 3 large pastel cards + 3-second Companion Lock</sub>
+      <img src="assets/showcase/preview-home.png" alt="VANHMICO Home Hub" width="100%" /><br />
+      <strong>Calm Home Hub</strong><br />
+      <sub>Three clear choices to start practicing in one tap</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/showcase/preview-pronunciation.png" alt="Pronunciation Practice Screen" width="100%" /><br />
-      <strong>Pronunciation Practice (60 Lessons)</strong><br />
-      <sub>Animated mouth-shape SVG, speed toggle &amp; record/playback bar</sub>
+      <img src="assets/showcase/preview-pronunciation.png" alt="VANHMICO Pronunciation Practice" width="100%" /><br />
+      <strong>Pronunciation Practice</strong><br />
+      <sub>Large words, visual mouth guide, slow mode &amp; voice replay</sub>
     </td>
   </tr>
   <tr>
     <td align="center" width="50%">
-      <img src="assets/showcase/preview-sign.png" alt="Daily Sign Language Screen" width="100%" /><br />
-      <strong>Daily Sign Language (48 Signs)</strong><br />
-      <sub>Looping step-by-step guide, 0.75x default speed &amp; optional AI mirror</sub>
+      <img src="assets/showcase/preview-sign.png" alt="VANHMICO Daily Sign Language" width="100%" /><br />
+      <strong>Daily Sign Language</strong><br />
+      <sub>Clear looping steps with gentle pacing and tips</sub>
     </td>
     <td align="center" width="50%">
-      <img src="assets/showcase/preview-aac.png" alt="AAC Communication Board Screen" width="100%" /><br />
-      <strong>Touch AAC Board (48 Cards)</strong><br />
-      <sub>Core + Fringe cards with live sentence strip builder</sub>
+      <img src="assets/showcase/preview-aac.png" alt="VANHMICO Touch AAC Board" width="100%" /><br />
+      <strong>Touch AAC Board</strong><br />
+      <sub>Color-coded picture cards to build and speak sentences</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Responsive View" width="280" /><br />
-  <sub><strong>Mobile Responsive (320px → 2560px)</strong> — Dedicated Shenhe vertical pastel wallpaper, single-column touch layout, zero horizontal overflow</sub>
+  <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Experience" width="280" /><br />
+  <sub><strong>Made for Every Screen</strong> — Clean, thumb-friendly experience on mobile, tablet, and desktop</sub>
 </p>
 
 ---
 
-## Core Modules
+## What You Can Do
 
-| Module | File | Content | Highlights |
-| :--- | :--- | :---: | :--- |
-| **Pronunciation Practice** | `pronunciation.html` | **60 exercises** | 3 acquisition levels, SVG mouth guide, front-camera Mirror Mode, `0.6x / 1.0x` speed, Listen · Record · Play back |
-| **Daily Sign Language** | `sign-language.html` | **48 signs** | 4 everyday groups, Key Word Signing (KWS) looping steps, `0.5x / 0.75x / 1.0x` speed, live MediaPipe AI Hand Tracking |
-| **Touch AAC Board** | `aac-board.html` | **48 cards** | 12 Core Vocabulary + 36 Fringe cards, `2 / 3 / 4`-column grid, sequential sentence playback, custom photo cards via IndexedDB |
-
-<details>
-<summary><strong>1. Pronunciation Practice — 60 Structured Exercises</strong></summary>
-
-- **Level 1 — Single Sounds & Vowels (22):** early vowels (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → visible bilabials & nasals (`M, B, P, N`) → alveolars & velars (`T, Đ, TH, L, C/K, H`) → later-developing sounds (`CH, X/S, NH`).
-- **Level 2 — Familiar Words (20):** high-frequency 1–2 syllable daily words prioritizing early tones before complex contour tones (`hỏi / ngã`).
-- **Level 3 — Short Functional Phrases (18):** practical 2–3 word daily needs and polite social expressions.
-- Articulatory placement cues (*Knowledge of Performance*), split-screen Mirror Mode, and in-memory `MediaRecorder` playback that automatically releases hardware on page exit.
-
-</details>
-
-<details>
-<summary><strong>2. Daily Sign Language — 48 Essential Signs + On-Device AI</strong></summary>
-
-- **4 balanced groups (12 signs each):** *Greetings & Basics*, *Eating & Daily Life*, *Emotions*, and *Health & Emergencies*.
-- Designed around **Key Word Signing (KWS / Makaton)** — always pair the spoken word with the manual sign.
-- **On-device MediaPipe HandLandmarker:** draws a 21-point hand skeleton directly over the mirrored `<canvas>`, tracks all 5 fingers (`Thumb · Index · Middle · Ring · Pinky`), and provides gentle pose-matching feedback (`0%–100%`) without harsh error alerts.
-- Works offline as a regular guide & mirror; only requires internet on first activation to load the MediaPipe model.
-
-</details>
-
-<details>
-<summary><strong>3. Touch AAC Board — 48 Core & Fringe Cards</strong></summary>
-
-- **Core Vocabulary (12):** `Tôi, Bạn, Có, Không, Muốn, Cần, Thêm nữa, Dừng lại, Xong rồi, Giúp tôi, Đi, Xem`.
-- **Fringe Vocabulary (36):** *Needs (10)* · *Emotions (10)* · *Health (8)* · *People (8)*.
-- **Stable layout** supports *motor planning*, with color-coded pastel categories and a sticky **Sentence Strip Builder** (`[Tôi] + [Muốn] + [Uống nước]`).
-- **Companion Mode (hold the lock icon for 3 seconds):** capture or upload real photos, auto-resize on `<canvas>`, save locally in **IndexedDB**, and delete custom cards with a friendly confirmation dialog.
-
-</details>
+| Experience | Library | Highlights |
+| :--- | :---: | :--- |
+| **Pronunciation Practice** | **60 guided exercises** | Progress from single sounds and familiar words to everyday short phrases, with clear mouth-shape guidance, slow/normal playback, a practice mirror, and self-replay. |
+| **Daily Sign Language** | **48 everyday signs** | Essential daily signs organized by life topic with step-by-step visual pacing, adjustable slow speed, spoken word pairing, and live hand-practice support. |
+| **Touch AAC Board** | **48 starter cards** | Express needs, feelings, health, and people effortlessly. Tap cards to build and speak full sentences, and personalize the board with familiar real photos in Companion Mode. |
 
 ---
 
-## Architecture & Privacy
+## Comfort & Accessibility
 
-```mermaid
-flowchart LR
-    U["User Device (320px → 2560px)"] --> PWA["Multi-Page PWA Shell<br/>(HTML5 + CSS3 + ES6)"]
-    PWA --> SW["Service Worker (sw.js)<br/>Offline Cache"]
-    PWA --> LS["LocalStorage<br/>Settings & Translation Cache"]
-    PWA --> IDB["IndexedDB<br/>Custom AAC Real-Photo Cards"]
-    PWA --> DEV["On-Device APIs<br/>Web Speech · MediaRecorder · getUserMedia"]
-    PWA --> AI["MediaPipe HandLandmarker<br/>Local WebAssembly / GPU"]
-    PWA -. "Optional (Keyless, Cached)" .-> EXT["Free External APIs<br/>MyMemory Translate · Free Dictionary IPA"]
-```
+A protected **Companion Mode** (hold the lock icon for 3 seconds) lets caregivers tailor the experience without risk of accidental changes:
 
-- **Strict per-page Content Security Policy (CSP):** MediaPipe origins are enabled *only* on `sign-language.html`.
-- **Automatic resource cleanup:** active audio, microphone recordings, camera tracks, and hand-tracking loops are released on `pagehide`, `beforeunload`, and `visibilitychange`.
-- **Zero-XSS DOM helpers:** dynamic content is rendered safely via `createElement` and `textContent`.
+- **Multilingual Learning:** switch comfortably between **Vietnamese**, **English**, and **Japanese** with optional word translation and pronunciation hints.
+- **Flexible Reading & Motion:** adjustable text sizes, high-contrast mode, reduced-motion option, and customizable playback speeds.
+- **Personal Calm Theme:** toggle the soft pastel **Shenhe** watercolor backdrop on or off anytime — and keep the matching avatar, desktop, and mobile wallpapers if you love the aesthetic.
+- **Gentle Feedback:** encouraging prompts designed to build confidence, never harsh error messages.
 
 ---
 
-## Settings, Languages & Optional Free APIs
+## Grounded in Good Practice
 
-Hold the **lock icon (`Giữ 3s`)** in the top-right corner to unlock **Settings & Companion Mode**:
-
-| Category | Options |
-| :--- | :--- |
-| **Languages** | Switch UI & speech synthesis between **Vietnamese (`vi`)**, **English (`en`)**, and **Japanese (`ja`)** |
-| **Default Speeds** | Pronunciation (`0.6x / 1.0x`), Sign Language (`0.5x / 0.75x / 1.0x`), AAC Board (`0.75x / 1.0x`) |
-| **Accessibility** | Font scale (`Normal / Large / Extra Large`), **High Contrast**, **Reduce Motion**, **Auto-speak on AAC tap** |
-| **Theme Assets** | Toggle the **Shenhe pastel watercolor background** on/off, plus download the **Avatar (`1:1`)**, **Desktop (`16:9`)**, and **Mobile (`9:16`)** wallpapers |
-| **Keyless Free APIs** | **MyMemory Translation API** (VI → EN / JA) & **Free Dictionary API** (English IPA & audio), cached locally for offline reuse |
-
----
-
-## Evidence-Based Foundation
-
-| Domain | Core Principle Applied | Reference |
-| :--- | :--- | :--- |
-| **Vietnamese Speech Acquisition** | Early vowels & visible bilabials (`/m, p, b/`) before complex fricatives; basic tones before contour tones; dialect respect. | Phạm & McLeod (2019), *JSLHR*; Crowe & McLeod (2020), *AJSLP* |
-| **Principles of Motor Learning** | Distributed short sessions, `5–10s` wait time, and *Knowledge of Performance* articulatory cues. | ASHA Practice Portal — *Speech Sound Disorders* |
-| **Key Word Signing** | Signing supports (never delays) spoken language and lowers communicative frustration via visual-auditory pairing. | Down Syndrome Education International (DSE); Makaton Charity |
-| **Core + Fringe AAC** | High-frequency core words (~80% of daily communication), *Aided Language Stimulation*, and consistent grid motor planning. | Banajee et al. (2003), *AAC*; Beukelman & Light (2020); ASHA |
-
----
-
-## Project Structure
-
-```text
-Vanhmico/
-├── index.html                  # Home hub (3 large cards + Companion Settings)
-├── pronunciation.html          # Module 1: Pronunciation Practice (60 lessons)
-├── sign-language.html          # Module 2: Daily Sign Language (48 signs + AI)
-├── aac-board.html              # Module 3: Touch AAC Board (48 cards + IndexedDB)
-├── manifest.json & sw.js       # PWA installability & offline caching
-├── .nojekyll                   # Clean static serving on GitHub Pages
-├── css/                        # Design tokens, base layout & per-page stylesheets
-├── js/
-│   ├── shared/                 # Audio, mirror, recorder, hand-tracker, i18n, free APIs, storage
-│   └── pages/                  # Page controllers & IndexedDB wrapper (aac-db.js)
-├── data/                       # Structured JSON datasets with scientific notes
-└── assets/
-    ├── icons/                  # PWA icons & Shenhe avatar
-    ├── images/                 # Shenhe desktop (16:9) & mobile (9:16) backgrounds
-    ├── showcase/               # README banner & live screenshots (excluded from SW cache)
-    └── media/                  # Drop-in folders for custom real-voice .mp3 / .mp4 / .webp
-```
-
----
-
-## Quick Start
-
-Serve the repository over HTTP (required for `fetch`, Service Worker, camera, and microphone APIs — avoid opening via `file://`):
-
-```bash
-# Option 1: Node.js
-npx serve .
-
-# Option 2: Python
-python -m http.server 8000
-```
-
-Or right-click `index.html` in VS Code and choose **Open with Live Server**.
-
-<details>
-<summary><strong>Adding custom real-voice audio, images, or videos</strong></summary>
-
-1. Name each file using the exact lesson `id` (lowercase, ASCII, hyphen-separated — e.g. `uong-nuoc.mp3`).
-2. Place it under `assets/media/`:
-   - `pronunciation/audio/`, `pronunciation/images/`, `pronunciation/videos/`
-   - `sign-language/videos/`, `sign-language/thumbnails/`
-   - `aac-board/audio/`, `aac-board/images/`
-3. Update the corresponding relative path (`audio`, `image`, or `video`) in `data/*.json`.
-
-</details>
+VANHMICO's learning flow is thoughtfully shaped around widely recognized principles in speech support and accessible communication — including gradual sound progression, short low-fatigue sessions, generous thinking time, pairing signs with spoken words, and combining high-frequency core words with everyday needs.
 
 ---
 
 ## Roadmap
 
-- [x] Multi-page pure HTML/CSS/JS PWA with offline caching (`v1.0.0`)
-- [x] 156 evidence-based items across Pronunciation, Sign Language & AAC
-- [x] Real-time on-device AI hand tracking (MediaPipe HandLandmarker)
-- [x] Multilingual support (`VI / EN / JA`), Accessibility Settings & Shenhe pastel theme
-- [ ] Optional recorded native Vietnamese voice pack (`.mp3`)
-- [ ] Temporal gesture recognition for dynamic two-step signs
-- [ ] Export / import custom AAC board backups (JSON)
+- [x] Three core communication modules with 156 guided items
+- [x] Cross-platform mobile, tablet & desktop experience with offline readiness
+- [x] Multilingual interface (`VI / EN / JA`) & customizable accessibility settings
+- [x] Live hand-tracking mirror option for sign-language practice
+- [ ] Real-voice studio audio packs for even warmer speech models
+- [ ] Expanded sign library for advanced everyday scenarios
+- [ ] Easy personal board backup & restore for caregivers
 
 > [!IMPORTANT]
-> **Clinical Disclaimer:** VANHMICO is a home practice and communication support tool. It does **not** replace medical diagnosis or therapy plans from licensed doctors or speech-language pathologists.
-
-> [!NOTE]
-> **Privacy Guarantee:** No user accounts, no tracking, no analytics, and no hardcoded secrets or API keys. Camera video, voice recordings, and custom AAC photos stay strictly on your device.
+> **Clinical Note:** VANHMICO is a supportive home practice and communication tool. It does **not** replace diagnosis, therapy, or personalized care plans from doctors or speech-language pathologists.
 
 ---
 
 <div align="center">
 
-<a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Live Web App</strong></a> ·
+<a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
 <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><strong>Release v1.0.0</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Report an Issue</strong></a>
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Feedback &amp; Issues</strong></a>
 
-<sub>Crafted with care for calm, accessible everyday communication.</sub>
+<sub>Designed with warmth for calm, accessible everyday communication.</sub>
 
 </div>
