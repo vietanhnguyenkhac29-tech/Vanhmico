@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
-  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-4ea57f?style=for-the-badge" alt="Release v1.0.0" /></a>
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1-4ea57f?style=for-the-badge" alt="Release v1.0.1" /></a>
   <img src="https://img.shields.io/badge/Practice_Library-156_Guided_Items-df8f48?style=for-the-badge" alt="156 Guided Items" />
 </p>
 
@@ -125,7 +125,7 @@ VANHMICO's learning flow is thoughtfully shaped around widely recognized princip
 <div align="center">
 
 <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><strong>Release v1.0.0</strong></a> ·
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.1"><strong>Release v1.0.1</strong></a> ·
 <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Feedback &amp; Issues</strong></a>
 
 <sub>Designed with warmth for calm, accessible everyday communication.</sub>
