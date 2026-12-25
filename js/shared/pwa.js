@@ -3,23 +3,29 @@
  */
 
 import { showToast } from './dom.js';
+import { t } from './i18n.js';
+import { loadSettings } from './storage.js';
 
 let deferredPrompt = null;
 
+function setOfflineStatus(statusEl, key) {
+  if (!statusEl) {
+    return;
+  }
+  statusEl.setAttribute('data-i18n', key);
+  statusEl.textContent = t(loadSettings().language, key);
+}
+
 export function registerServiceWorker(statusEl) {
   if (!('serviceWorker' in navigator)) {
-    if (statusEl) {
-      statusEl.textContent = 'Trình duyệt này chưa hỗ trợ lưu offline tự động.';
-    }
+    setOfflineStatus(statusEl, 'offlineUnsupported');
     return;
   }
 
   // Service Worker chỉ hoạt động trên http://localhost hoặc https://
   const isLocalhost = ['localhost', '127.0.0.1', '[::1]'].includes(window.location.hostname);
   if (window.location.protocol !== 'https:' && !isLocalhost) {
-    if (statusEl) {
-      statusEl.textContent = 'Hãy mở qua HTTPS hoặc localhost để bật chế độ offline.';
-    }
+    setOfflineStatus(statusEl, 'offlineNeedHttps');
     return;
   }
 
@@ -27,14 +33,10 @@ export function registerServiceWorker(statusEl) {
     navigator.serviceWorker
       .register('./sw.js', { scope: './' })
       .then(() => {
-        if (statusEl) {
-          statusEl.textContent = 'Sẵn sàng dùng offline! Các trang và dữ liệu mặc định đã được lưu tạm trên thiết bị.';
-        }
+        setOfflineStatus(statusEl, 'offlineReady');
       })
       .catch(() => {
-        if (statusEl) {
-          statusEl.textContent = 'Chưa bật được chế độ offline lúc này.';
-        }
+        setOfflineStatus(statusEl, 'offlineFailed');
       });
   });
 }
@@ -53,7 +55,7 @@ export function setupInstallPrompt(barEl, buttonEl) {
   window.addEventListener('appinstalled', () => {
     deferredPrompt = null;
     barEl.hidden = true;
-    showToast('Đã cài VANHMICO ra màn hình chính!');
+    showToast(t(loadSettings().language, 'toastInstalled'));
   });
 
   buttonEl.addEventListener('click', async () => {

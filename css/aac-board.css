@@ -14,7 +14,7 @@
 /* === Thanh ghép câu === */
 .sentence-bar {
   position: sticky;
-  top: calc(var(--topbar-height) + env(safe-area-inset-top, 0px));
+  top: calc(var(--topbar-height) + 2px + env(safe-area-inset-top, 0px));
   z-index: 30;
   background: var(--bg-surface);
   border: 3px solid var(--mod-aac-border);
@@ -31,12 +31,26 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-2) var(--space-3);
+  padding: var(--space-2) var(--space-3) var(--space-3);
   border-radius: var(--radius-lg);
   background: var(--bg-surface-soft);
   border: 2px dashed var(--border-strong);
   overflow-x: auto;
   scrollbar-width: thin;
+}
+
+/* Tránh toast che thanh ghép câu trên bảng AAC */
+.toast {
+  top: auto;
+  bottom: max(var(--space-4), env(safe-area-inset-bottom, 0px));
+  transform: translate(-50%, 12px);
+}
+
+/* Điện thoại xoay ngang / màn hình rất hẹp: bỏ sticky thanh câu để nhường chỗ cho lưới thẻ */
+@media (max-height: 520px), (max-width: 380px) {
+  .sentence-bar {
+    position: static;
+  }
 }
 
 .sentence-placeholder {
@@ -185,11 +199,13 @@
 
 .aac-card-wrap {
   position: relative;
+  min-width: 0;
 }
 
 .aac-card {
   width: 100%;
   height: 100%;
+  min-width: 0;
   min-height: 146px;
   display: flex;
   flex-direction: column;
@@ -202,6 +218,7 @@
   background: var(--bg-surface);
   color: var(--text-primary);
   text-align: center;
+  overflow-wrap: break-word;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -369,5 +386,22 @@
 
   .sentence-actions .big-btn--primary {
     grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 360px) {
+  .aac-card {
+    padding: var(--space-2);
+    min-height: 132px;
+  }
+
+  .aac-card__media {
+    width: 68px;
+    height: 68px;
+  }
+
+  .aac-card__label {
+    font-size: var(--text-base);
+    overflow-wrap: anywhere;
   }
 }

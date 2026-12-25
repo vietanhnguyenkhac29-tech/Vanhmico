@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.4.0';
+const CACHE_VERSION = 'vanhmico-cache-v1.4.1';
 
 const CORE_ASSETS = [
   './',
@@ -80,6 +80,10 @@ self.addEventListener('fetch', (event) => {
 
   const url = new URL(request.url);
   if (url.origin !== self.location.origin) {
+    return;
+  }
+
+  if (url.pathname.includes('/assets/showcase/')) {
     return;
   }
 

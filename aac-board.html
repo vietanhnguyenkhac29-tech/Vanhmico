@@ -53,7 +53,7 @@
     <!-- Thanh ghép câu -->
     <section class="sentence-bar" aria-label="Thanh ghép câu">
       <div id="sentenceStrip" class="sentence-strip" aria-live="polite">
-        <span class="sentence-placeholder">Chạm vào thẻ hình bên dưới để ghép câu...</span>
+        <span class="sentence-placeholder" data-i18n="sentencePlaceholder">Chạm vào thẻ hình bên dưới để ghép câu...</span>
       </div>
 
       <div class="sentence-actions">
@@ -104,36 +104,36 @@
   <div id="addCardModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="addCardTitle">
     <div class="modal-card">
       <div class="modal-card__header">
-        <h2 id="addCardTitle" class="modal-card__title">Thêm thẻ ảnh thật</h2>
+        <h2 id="addCardTitle" class="modal-card__title" data-i18n="addCardTitle">Thêm thẻ ảnh thật</h2>
         <button type="button" id="closeAddCardModal" class="modal-close" aria-label="Đóng">&times;</button>
       </div>
 
       <form id="addCardForm" class="settings-group">
         <div class="field">
-          <label for="cardLabelInput">Tên thẻ (ngắn gọn, dễ hiểu)</label>
-          <input id="cardLabelInput" type="text" maxlength="24" required placeholder="Ví dụ: Nước cam, Cô Lan, Gối ôm">
+          <label for="cardLabelInput" data-i18n="addCardLabelField">Tên thẻ (ngắn gọn, dễ hiểu)</label>
+          <input id="cardLabelInput" type="text" maxlength="24" required placeholder="Ví dụ: Nước cam, Cô Lan, Gối ôm" data-i18n-placeholder="addCardLabelPlaceholder">
         </div>
 
         <div class="field">
-          <label for="cardCategoryInput">Nhóm màu pastel</label>
+          <label for="cardCategoryInput" data-i18n="addCardCategoryField">Nhóm màu pastel</label>
           <select id="cardCategoryInput">
-            <option value="cot-loi">Từ cốt lõi (Xanh ngọc)</option>
-            <option value="nhu-cau">Nhu cầu (Vàng ấm)</option>
-            <option value="cam-xuc">Cảm xúc (Hồng đào)</option>
-            <option value="suc-khoe">Sức khỏe (San hô)</option>
-            <option value="nguoi-than">Người thân (Tím dịu)</option>
+            <option value="cot-loi" data-i18n="catOptCore">Từ cốt lõi (Xanh ngọc)</option>
+            <option value="nhu-cau" data-i18n="catOptNeeds">Nhu cầu (Vàng ấm)</option>
+            <option value="cam-xuc" data-i18n="catOptEmotion">Cảm xúc (Hồng đào)</option>
+            <option value="suc-khoe" data-i18n="catOptHealth">Sức khỏe (San hô)</option>
+            <option value="nguoi-than" data-i18n="catOptFamily">Người thân (Tím dịu)</option>
           </select>
         </div>
 
         <div class="field">
-          <label for="cardEmojiInput">Biểu tượng dự phòng (nếu chưa có ảnh)</label>
-          <input id="cardEmojiInput" type="text" maxlength="6" value="⭐" placeholder="Ví dụ: 🍊">
+          <label for="cardEmojiInput" data-i18n="addCardEmojiField">Biểu tượng dự phòng (nếu chưa có ảnh)</label>
+          <input id="cardEmojiInput" type="text" maxlength="6" value="⭐" placeholder="Ví dụ: 🍊" data-i18n-placeholder="addCardEmojiPlaceholder">
         </div>
 
         <div class="field">
-          <label for="cardPhotoInput">Chụp hoặc chọn ảnh thật từ máy</label>
+          <label for="cardPhotoInput" data-i18n="addCardPhotoField">Chụp hoặc chọn ảnh thật từ máy</label>
           <input id="cardPhotoInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" capture="environment">
-          <span class="field__hint">Ảnh được tự thu nhỏ và lưu cục bộ trong IndexedDB, không tải lên mạng.</span>
+          <span class="field__hint" data-i18n="addCardPhotoHint">Ảnh được tự thu nhỏ và lưu cục bộ trong IndexedDB, không tải lên mạng.</span>
         </div>
 
         <div id="photoPreviewBox" class="preview-box" hidden>
@@ -143,8 +143,8 @@
         <p id="formMessage" class="field__hint" role="alert"></p>
 
         <div class="modal-actions">
-          <button type="button" id="cancelAddCardBtn" class="big-btn big-btn--compact">Hủy</button>
-          <button type="submit" id="saveCardBtn" class="big-btn big-btn--primary big-btn--compact">Lưu thẻ mới</button>
+          <button type="button" id="cancelAddCardBtn" class="big-btn big-btn--compact" data-i18n="cancelBtn">Hủy</button>
+          <button type="submit" id="saveCardBtn" class="big-btn big-btn--primary big-btn--compact" data-i18n="saveCardBtn">Lưu thẻ mới</button>
         </div>
       </form>
     </div>
@@ -154,13 +154,13 @@
   <div id="deleteConfirmModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="deleteConfirmTitle">
     <div class="modal-card">
       <div class="modal-card__header">
-        <h2 id="deleteConfirmTitle" class="modal-card__title">Xóa thẻ tự thêm?</h2>
+        <h2 id="deleteConfirmTitle" class="modal-card__title" data-i18n="deleteConfirmTitle">Xóa thẻ tự thêm?</h2>
         <button type="button" id="closeDeleteModal" class="modal-close" aria-label="Đóng">&times;</button>
       </div>
-      <p id="deleteConfirmText">Bạn muốn xóa thẻ này khỏi bảng giao tiếp?</p>
+      <p id="deleteConfirmText" data-i18n="deleteConfirmDefault">Bạn muốn xóa thẻ này khỏi bảng giao tiếp?</p>
       <div class="modal-actions">
-        <button type="button" id="cancelDeleteBtn" class="big-btn big-btn--compact">Giữ lại</button>
-        <button type="button" id="confirmDeleteBtn" class="big-btn big-btn--record big-btn--compact">Xóa thẻ</button>
+        <button type="button" id="cancelDeleteBtn" class="big-btn big-btn--compact" data-i18n="keepCardBtn">Giữ lại</button>
+        <button type="button" id="confirmDeleteBtn" class="big-btn big-btn--record big-btn--compact" data-i18n="confirmDeleteBtn">Xóa thẻ</button>
       </div>
     </div>
   </div>

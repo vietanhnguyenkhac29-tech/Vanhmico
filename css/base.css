@@ -200,6 +200,18 @@ html[data-reduce-motion="true"] *::after {
   :root {
     --topbar-height: 58px;
   }
+
+  .topbar__inner {
+    padding-top: 4px;
+    padding-bottom: 4px;
+  }
+
+  .topbar .back-btn,
+  .topbar .companion-lock,
+  .topbar .big-btn--compact {
+    min-height: 44px;
+    min-width: 44px;
+  }
 }
 
 /* Màn hình rất lớn (1440px -> 2560px) */

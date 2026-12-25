@@ -13,6 +13,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
   let startTime = 0;
   let pressing = false;
   let completed = false;
+  let ignoreNextClick = false;
 
   function setProgress(ratio) {
     if (!progressEl) {
@@ -48,6 +49,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
     if (elapsed >= durationMs) {
       completed = true;
       pressing = false;
+      ignoreNextClick = true;
       rafId = null;
       setProgress(0);
       if (navigator.vibrate) {
@@ -71,9 +73,19 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
       return;
     }
     completed = false;
+    ignoreNextClick = false;
     pressing = true;
     startTime = performance.now();
     rafId = window.requestAnimationFrame(tick);
+  }
+
+  function handleClick(event) {
+    if (ignoreNextClick) {
+      ignoreNextClick = false;
+      event.preventDefault();
+      event.stopPropagation();
+      event.stopImmediatePropagation();
+    }
   }
 
   function handleKeyDown(event) {
@@ -104,6 +116,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
   element.addEventListener('keyup', handleKeyUp);
   element.addEventListener('blur', handleCancel);
   element.addEventListener('contextmenu', handleContextMenu);
+  element.addEventListener('click', handleClick, true);
 
   return () => {
     stop(false);
@@ -115,5 +128,6 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
     element.removeEventListener('keyup', handleKeyUp);
     element.removeEventListener('blur', handleCancel);
     element.removeEventListener('contextmenu', handleContextMenu);
+    element.removeEventListener('click', handleClick, true);
   };
 }

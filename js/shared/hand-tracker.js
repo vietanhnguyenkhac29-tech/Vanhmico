@@ -300,6 +300,7 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
   let rafId = null;
   let running = false;
   let loading = false;
+  let startGeneration = 0;
   let lastVideoTime = -1;
   let wristHistory = [];
   let unregisterCleanup = null;
@@ -479,9 +480,10 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
       return { ok: false, reason: 'no-elements' };
     }
 
+    const gen = ++startGeneration;
     const loaded = await ensureModelLoaded();
-    if (!loaded.ok) {
-      return loaded;
+    if (!loaded.ok || gen !== startGeneration) {
+      return loaded.ok ? { ok: false, reason: 'cancelled' } : loaded;
     }
 
     running = true;
@@ -498,6 +500,7 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
   }
 
   function stop() {
+    startGeneration += 1;
     running = false;
     if (rafId) {
       window.cancelAnimationFrame(rafId);

@@ -6,10 +6,10 @@
 const cleanupTasks = new Set();
 let listenersBound = false;
 
-function runAllCleanups() {
+function runAllCleanups(reason = 'unload') {
   for (const task of cleanupTasks) {
     try {
-      task();
+      task(reason);
     } catch {
       // Không để một lỗi cleanup chặn các cleanup khác
     }
@@ -25,11 +25,11 @@ export function registerCleanup(fn) {
 
   if (!listenersBound) {
     listenersBound = true;
-    window.addEventListener('pagehide', runAllCleanups);
-    window.addEventListener('beforeunload', runAllCleanups);
+    window.addEventListener('pagehide', () => runAllCleanups('unload'));
+    window.addEventListener('beforeunload', () => runAllCleanups('unload'));
     document.addEventListener('visibilitychange', () => {
       if (document.visibilityState === 'hidden') {
-        runAllCleanups();
+        runAllCleanups('hide');
       }
     });
   }

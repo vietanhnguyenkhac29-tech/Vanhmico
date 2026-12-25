@@ -30,6 +30,7 @@ export function createRecorderController({ onStateChange } = {}) {
   let chunks = [];
   let recordedUrl = null;
   let playbackAudio = null;
+  let resolvePlayback = null;
   let maxDurationTimer = null;
 
   function emit(state, extra = {}) {
@@ -61,13 +62,22 @@ export function createRecorderController({ onStateChange } = {}) {
 
   function stopPlayback() {
     if (playbackAudio) {
+      const audio = playbackAudio;
+      playbackAudio = null;
       try {
-        playbackAudio.pause();
-        playbackAudio.currentTime = 0;
+        audio.onended = null;
+        audio.onerror = null;
+        audio.pause();
+        audio.currentTime = 0;
       } catch {
         // Bỏ qua
       }
-      playbackAudio = null;
+      if (typeof resolvePlayback === 'function') {
+        const resolve = resolvePlayback;
+        resolvePlayback = null;
+        emit('recorded');
+        resolve({ ok: false, stopped: true });
+      }
     }
   }
 
@@ -201,11 +211,22 @@ export function createRecorderController({ onStateChange } = {}) {
     return new Promise((resolve) => {
       const audio = new Audio(recordedUrl);
       playbackAudio = audio;
+      resolvePlayback = resolve;
       emit('playing');
 
+      let settled = false;
       const finish = (ok) => {
+        if (settled) {
+          return;
+        }
+        settled = true;
+        audio.onended = null;
+        audio.onerror = null;
         if (playbackAudio === audio) {
           playbackAudio = null;
+        }
+        if (resolvePlayback === resolve) {
+          resolvePlayback = null;
         }
         emit('recorded');
         resolve({ ok });

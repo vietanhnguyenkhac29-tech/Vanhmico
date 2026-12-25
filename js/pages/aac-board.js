@@ -101,7 +101,7 @@ function renderSentence() {
       type: 'button',
       className: `sentence-chip cat-${card.category}`,
       dataset: { sentenceIdx: idx },
-      'aria-label': `Bỏ thẻ ${card.label}`
+      'aria-label': t(activeLang, 'ariaRemoveCard').replace('{label}', card.label)
     });
 
     if (card.image && isSafeLocalMediaUrl(card.image)) {
@@ -146,7 +146,7 @@ function renderFilters() {
 
 function handleTapCard(card) {
   if (sentence.length >= MAX_SENTENCE_ITEMS) {
-    showToast(`Thanh câu đã có ${MAX_SENTENCE_ITEMS} thẻ. Bấm "Xóa hết" để ghép câu mới nhé.`);
+    showToast(t(activeLang, 'toastSentenceFull').replace('{max}', String(MAX_SENTENCE_ITEMS)));
   } else {
     sentence.push(card);
     renderSentence();
@@ -164,7 +164,7 @@ function handleTapCard(card) {
 
 function openDeleteConfirm(card) {
   pendingDeleteCard = card;
-  deleteConfirmText.textContent = `Bạn muốn xóa thẻ "${card.label}" khỏi bảng giao tiếp?`;
+  deleteConfirmText.textContent = t(activeLang, 'deleteConfirmQuestion').replace('{label}', card.label);
   deleteConfirmModal.hidden = false;
   cancelDeleteBtn.focus();
 }
@@ -222,7 +222,7 @@ function renderGrid() {
       const delBtn = createEl('button', {
         type: 'button',
         className: 'aac-card-delete',
-        'aria-label': `Xóa thẻ ${card.label}`,
+        'aria-label': t(activeLang, 'ariaDeleteCard').replace('{label}', card.label),
         text: '×'
       });
       delBtn.addEventListener('click', (event) => {
@@ -261,15 +261,15 @@ attachLongPress(companionLockBtn, {
   onComplete: () => {
     if (companionUnlocked) {
       setCompanionMode(false);
-      showToast('Đã khóa Chế độ Người đồng hành');
+      showToast(t(activeLang, 'toastCompanionClosed'));
     } else {
       setCompanionMode(true);
-      showToast('Đã mở Chế độ Người đồng hành');
+      showToast(t(activeLang, 'toastCompanionOpen'));
     }
   },
   onCancel: () => {
     if (!companionUnlocked) {
-      showToast('Nhấn giữ nút khóa đủ 3 giây để mở nhé');
+      showToast(t(activeLang, 'toastHold3sUnlock'));
     }
   }
 });
@@ -277,13 +277,13 @@ attachLongPress(companionLockBtn, {
 companionLockBtn.addEventListener('click', () => {
   if (companionUnlocked) {
     setCompanionMode(false);
-    showToast('Đã khóa Chế độ Người đồng hành');
+    showToast(t(activeLang, 'toastCompanionClosed'));
   }
 });
 
 lockCompanionBtn.addEventListener('click', () => {
   setCompanionMode(false);
-  showToast('Đã khóa lại để tránh bấm nhầm');
+  showToast(t(activeLang, 'toastCompanionRelocked'));
 });
 
 openAddCardBtn.addEventListener('click', openAddModal);
@@ -315,9 +315,9 @@ confirmDeleteBtn.addEventListener('click', async () => {
     sentence = sentence.filter((c) => c.id !== target.id);
     renderSentence();
     renderGrid();
-    showToast(`Đã xóa thẻ "${target.label}"`);
+    showToast(t(activeLang, 'toastCardDeleted').replace('{label}', target.label));
   } catch {
-    showToast('Chưa xóa được thẻ lúc này.');
+    showToast(t(activeLang, 'toastCardDeleteError'));
   }
   closeDeleteConfirm();
 });
@@ -333,17 +333,17 @@ cardPhotoInput.addEventListener('change', async () => {
 
   try {
     saveCardBtn.disabled = true;
-    formMessage.textContent = 'Đang thu nhỏ ảnh nhẹ nhàng...';
+    formMessage.textContent = t(activeLang, 'formCompressingPhoto');
     const dataUrl = await compressImageFile(file, 512, 0.82);
     pendingImageDataUrl = dataUrl;
     photoPreviewImg.src = dataUrl;
     photoPreviewBox.hidden = false;
-    formMessage.textContent = 'Ảnh đã sẵn sàng để lưu cục bộ.';
+    formMessage.textContent = t(activeLang, 'formPhotoReady');
   } catch (err) {
     pendingImageDataUrl = null;
     photoPreviewBox.hidden = true;
     cardPhotoInput.value = '';
-    formMessage.textContent = err?.message || 'Chưa xử lý được tệp ảnh này.';
+    formMessage.textContent = (activeLang === 'vi' && err?.message) ? err.message : t(activeLang, 'formPhotoError');
   } finally {
     saveCardBtn.disabled = false;
   }
@@ -353,7 +353,7 @@ addCardForm.addEventListener('submit', async (event) => {
   event.preventDefault();
   const label = cardLabelInput.value.trim();
   if (!label) {
-    formMessage.textContent = 'Vui lòng nhập tên ngắn gọn cho thẻ.';
+    formMessage.textContent = t(activeLang, 'formLabelRequired');
     cardLabelInput.focus();
     return;
   }
@@ -380,9 +380,9 @@ addCardForm.addEventListener('submit', async (event) => {
     customCards.unshift(newCard);
     renderGrid();
     closeAddModal();
-    showToast(`Đã thêm thẻ "${newCard.label}" vào bảng!`);
+    showToast(t(activeLang, 'toastCardAdded').replace('{label}', newCard.label));
   } catch {
-    formMessage.textContent = 'Chưa lưu được thẻ mới (IndexedDB). Hãy thử lại nhé.';
+    formMessage.textContent = t(activeLang, 'formSaveError');
     saveCardBtn.disabled = false;
   }
 });
@@ -473,7 +473,7 @@ async function init() {
       sourcesHeading: t(activeLang, 'scienceSourcesHeading')
     });
   } catch {
-    showToast('Chưa tải được bộ thẻ mặc định. Hãy chạy qua máy chủ cục bộ.');
+    showToast(t(activeLang, 'aacLoadError'));
   }
 
   try {

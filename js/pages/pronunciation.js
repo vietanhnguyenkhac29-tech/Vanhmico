@@ -9,6 +9,7 @@ import { loadSettings, saveSettings } from '../shared/storage.js';
 import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
 import { lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
+import { registerCleanup } from '../shared/cleanup.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -110,7 +111,7 @@ function buildMouthSvg(shape = 'neutral') {
   svg.setAttribute('viewBox', '0 0 112 82');
   svg.setAttribute('class', 'mouth-svg');
   svg.setAttribute('role', 'img');
-  svg.setAttribute('aria-label', 'Minh họa khẩu hình miệng');
+  svg.setAttribute('aria-label', t(activeLang, 'mouthSvgAria'));
 
   const faceBg = document.createElementNS(SVG_NS, 'rect');
   faceBg.setAttribute('x', '4');
@@ -320,6 +321,7 @@ async function handleListen() {
   if (recorder.isRecording()) {
     recorder.stopRecording();
   }
+  recorder.stopPlayback();
 
   const svg = mouthVisualEl.querySelector('.mouth-svg');
   if (svg) {
@@ -384,7 +386,7 @@ async function handleToggleMirror() {
   }
   setMirrorUi(res.active);
   if (res.active) {
-    showToast('Đã bật Gương soi — Hình ảnh chỉ ở trên máy bạn');
+    showToast(t(activeLang, 'toastMirrorOn'));
   }
 }
 
@@ -398,7 +400,7 @@ speedButtons.forEach((btn) => {
     if (video) {
       video.playbackRate = currentSpeed;
     }
-    showToast(currentSpeed < 1 ? 'Chế độ đọc chậm (0.6x)' : 'Chế độ đọc thường (1.0x)');
+    showToast(currentSpeed < 1 ? t(activeLang, 'toastSpeedSlow') : t(activeLang, 'toastSpeedNormal'));
   });
 });
 
@@ -407,6 +409,10 @@ listenTranslatedBtn.addEventListener('click', async () => {
   if (!currentTranslation.text) {
     return;
   }
+  if (recorder.isRecording()) {
+    recorder.stopRecording();
+  }
+  recorder.stopPlayback();
   await playSample({
     text: currentTranslation.text,
     audioUrl: currentTranslation.audioUrl,
@@ -419,6 +425,10 @@ playbackBtn.addEventListener('click', handlePlayback);
 mirrorToggleBtn.addEventListener('click', handleToggleMirror);
 closeMirrorBtn.addEventListener('click', () => {
   mirror.stop();
+  setMirrorUi(false);
+});
+
+registerCleanup(() => {
   setMirrorUi(false);
 });
 
@@ -489,7 +499,7 @@ async function init() {
     renderLevelTabs();
     renderCurrentLesson();
   } catch {
-    setStatus('Chưa tải được dữ liệu bài tập. Hãy mở trang qua máy chủ cục bộ (Live Server / localhost).', 'warn');
+    setStatus(t(activeLang, 'pronounceLoadError'), 'warn');
   }
 }
 

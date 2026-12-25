@@ -27,12 +27,14 @@
 
 .topbar__title {
   flex: 1;
+  min-width: 0;
   text-align: center;
   font-size: var(--text-lg);
   font-weight: 800;
   letter-spacing: -0.01em;
   color: var(--text-primary);
   line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .topbar__actions {
@@ -82,6 +84,7 @@
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
+  min-width: 0;
   min-height: var(--touch-lg);
   padding: var(--space-3) var(--space-5);
   border-radius: var(--radius-lg);
@@ -92,6 +95,7 @@
   font-weight: 800;
   text-align: center;
   line-height: 1.2;
+  overflow-wrap: break-word;
   box-shadow: var(--shadow-sm);
   transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
 }
@@ -654,5 +658,28 @@
   .back-btn,
   .companion-lock {
     padding: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  #mirrorToggleBtn > span {
+    display: none;
+  }
+
+  #mirrorToggleBtn {
+    min-width: var(--touch-min);
+    padding: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .nav-pair .big-btn {
+    padding: var(--space-2) var(--space-3);
+    font-size: var(--text-sm);
+  }
+
+  .nav-pair .big-btn svg {
+    width: 20px;
+    height: 20px;
   }
 }

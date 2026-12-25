@@ -42,6 +42,7 @@ const handCanvasEl = document.getElementById('handCanvas');
 const mirrorPlaceholderEl = document.getElementById('mirrorPlaceholder');
 const mirrorToggleBtn = document.getElementById('mirrorToggleBtn');
 const handTrackToggleBtn = document.getElementById('handTrackToggleBtn');
+const handTrackLabel = handTrackToggleBtn.querySelector('span');
 const closeMirrorBtn = document.getElementById('closeMirrorBtn');
 const handFeedbackBoxEl = document.getElementById('handFeedbackBox');
 const handCountBadgeEl = document.getElementById('handCountBadge');
@@ -71,6 +72,19 @@ const mirror = createMirrorController(mirrorVideoEl, mirrorPlaceholderEl);
 let matchedHoldStart = 0;
 let celebratedItemId = null;
 
+function setHandTrackLabel(text) {
+  if (handTrackLabel) {
+    handTrackLabel.textContent = text;
+  } else {
+    handTrackToggleBtn.textContent = text;
+  }
+}
+
+function formatSpeedBadge(speed) {
+  const n = Number(speed);
+  return `↻ ${Number.isInteger(n) ? n.toFixed(1) : n}x`;
+}
+
 function resetHandFeedback() {
   handCountBadgeEl.textContent = t(activeLang, 'noHandDetected');
   poseScoreTextEl.textContent = '0%';
@@ -84,16 +98,16 @@ function resetHandFeedback() {
 const handTracker = createHandTrackerController({
   videoEl: mirrorVideoEl,
   canvasEl: handCanvasEl,
-  onStatusChange: ({ state, message }) => {
+  onStatusChange: ({ state }) => {
     if (state === 'loading') {
       handFeedbackBoxEl.hidden = false;
-      handFeedbackHintEl.textContent = message;
+      handFeedbackHintEl.textContent = t(activeLang, 'handLoadingMsg');
       handTrackToggleBtn.disabled = true;
     } else if (state === 'running') {
       handTrackToggleBtn.disabled = false;
       handTrackToggleBtn.setAttribute('aria-pressed', 'true');
       handTrackToggleBtn.classList.add('big-btn--active');
-      handTrackToggleBtn.textContent = t(activeLang, 'handTrackStopBtn');
+      setHandTrackLabel(t(activeLang, 'handTrackStopBtn'));
       handCanvasEl.hidden = false;
       handFeedbackBoxEl.hidden = false;
       handFeedbackHintEl.textContent = t(activeLang, 'handStartHint');
@@ -101,10 +115,10 @@ const handTracker = createHandTrackerController({
       handTrackToggleBtn.disabled = false;
       handTrackToggleBtn.setAttribute('aria-pressed', 'false');
       handTrackToggleBtn.classList.remove('big-btn--active');
-      handTrackToggleBtn.textContent = t(activeLang, 'handTrackBtn');
+      setHandTrackLabel(t(activeLang, 'handTrackBtn'));
       handCanvasEl.hidden = true;
       handFeedbackBoxEl.hidden = false;
-      handFeedbackHintEl.textContent = message;
+      handFeedbackHintEl.textContent = t(activeLang, 'handLoadErrorMsg');
     }
   },
   onFrameResult: ({ handCount, analyzedHands, isWaving, stopped }) => {
@@ -156,9 +170,10 @@ const handTracker = createHandTrackerController({
 function stopHandTrackingUi() {
   handTracker.stop();
   handCanvasEl.hidden = true;
+  handTrackToggleBtn.disabled = false;
   handTrackToggleBtn.setAttribute('aria-pressed', 'false');
   handTrackToggleBtn.classList.remove('big-btn--active');
-  handTrackToggleBtn.textContent = t(activeLang, 'handTrackBtn');
+  setHandTrackLabel(t(activeLang, 'handTrackBtn'));
   resetHandFeedback();
 }
 
@@ -280,7 +295,7 @@ function renderDemoFrame(item) {
 
   const badge = createEl('span', {
     className: 'sign-avatar__loop-badge',
-    text: `↻ ${currentSpeed}x`
+    text: formatSpeedBadge(currentSpeed)
   });
 
   const avatar = createEl('div', { className: 'sign-avatar is-step-0' }, [
@@ -407,10 +422,10 @@ speedButtons.forEach((btn) => {
 
     const badge = signDemoFrameEl.querySelector('.sign-avatar__loop-badge');
     if (badge) {
-      badge.textContent = `↻ ${currentSpeed}x`;
+      badge.textContent = formatSpeedBadge(currentSpeed);
     }
     startLoopTimer();
-    showToast(`Tốc độ lặp: ${currentSpeed}x`);
+    showToast(`${t(activeLang, 'toastSignSpeed')} ${formatSpeedBadge(currentSpeed).replace('↻ ', '')}`);
   });
 });
 
@@ -477,7 +492,7 @@ mirrorToggleBtn.addEventListener('click', async () => {
   } else {
     handFeedbackBoxEl.hidden = false;
     resetHandFeedback();
-    handFeedbackHintEl.textContent = 'Bấm "Nhận diện tay" để vẽ khung xương và xem phản hồi trực tiếp nhé.';
+    handFeedbackHintEl.textContent = t(activeLang, 'handStartHint');
   }
 });
 
@@ -494,7 +509,7 @@ handTrackToggleBtn.addEventListener('click', async () => {
 
   if (handTracker.isRunning()) {
     stopHandTrackingUi();
-    handFeedbackHintEl.textContent = 'Đã tạm tắt nhận diện tay. Bạn vẫn có thể soi Gương bình thường.';
+    handFeedbackHintEl.textContent = t(activeLang, 'handPausedHint');
     return;
   }
 
@@ -524,9 +539,20 @@ nextSignBtn.addEventListener('click', () => {
   }
 });
 
-registerCleanup(() => {
+registerCleanup((reason) => {
   stopLoopTimer();
-  handTracker.destroy();
+  stopHandTrackingUi();
+  handFeedbackBoxEl.hidden = true;
+  setMirrorUi(false);
+  if (reason === 'unload') {
+    handTracker.destroy();
+  }
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'visible' && !loopPaused && filteredItems.length > 0) {
+    startLoopTimer();
+  }
 });
 
 function applySignLocale(baseGroups, baseItems, baseMethodology, bundle) {
@@ -575,7 +601,7 @@ async function init() {
     }
     applyFilter();
   } catch {
-    setStatus('Chưa tải được dữ liệu ký hiệu tay. Hãy mở trang qua máy chủ cục bộ (Live Server / localhost).', 'warn');
+    setStatus(t(activeLang, 'signLoadError'), 'warn');
   }
 }
 

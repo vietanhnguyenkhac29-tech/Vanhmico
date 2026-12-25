@@ -14,7 +14,7 @@
   "icons": [
     {
       "src": "assets/icons/shenhe-avatar.jpg",
-      "sizes": "1024x1024",
+      "sizes": "928x928",
       "type": "image/jpeg",
       "purpose": "any"
     },

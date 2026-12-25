@@ -16,6 +16,7 @@
   display: flex;
   align-items: center;
   gap: var(--space-3);
+  min-width: 0;
 }
 
 .brand__logo {
@@ -33,6 +34,7 @@
 .brand__text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand__name {
@@ -41,12 +43,14 @@
   letter-spacing: 0.02em;
   color: var(--accent-primary);
   line-height: 1.1;
+  overflow-wrap: break-word;
 }
 
 .brand__tagline {
   font-size: var(--text-xs);
   font-weight: 600;
   color: var(--text-secondary);
+  overflow-wrap: break-word;
 }
 
 .home-main {
@@ -127,18 +131,21 @@
   flex-direction: column;
   gap: var(--space-1);
   flex: 1;
+  min-width: 0;
 }
 
 .module-card__title {
   font-size: var(--text-xl);
   font-weight: 900;
   line-height: 1.2;
+  overflow-wrap: break-word;
 }
 
 .module-card__desc {
   font-size: var(--text-sm);
   font-weight: 600;
   color: var(--text-secondary);
+  overflow-wrap: break-word;
 }
 
 .module-card--pronounce {
@@ -276,6 +283,44 @@
   }
 }
 
+@media (max-width: 360px) {
+  .home-header {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .brand__logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand__name {
+    font-size: var(--text-lg);
+  }
+
+  .module-card {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .module-card__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .module-card__icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .module-card__title {
+    font-size: var(--text-lg);
+  }
+}
+
 .home-footer {
   padding-bottom: var(--space-4);
 }
@@ -336,5 +381,43 @@
 
   .module-card__arrow {
     display: none;
+  }
+}
+
+@media (max-width: 360px) {
+  .home-header {
+    gap: var(--space-2);
+  }
+
+  .brand {
+    gap: var(--space-2);
+  }
+
+  .brand__logo {
+    width: 46px;
+    height: 46px;
+  }
+
+  .brand__name {
+    font-size: var(--text-lg);
+  }
+
+  .module-card {
+    padding: var(--space-3);
+    gap: var(--space-2);
+  }
+
+  .module-card__icon {
+    width: 52px;
+    height: 52px;
+  }
+
+  .module-card__icon svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .module-card__title {
+    font-size: var(--text-lg);
   }
 }

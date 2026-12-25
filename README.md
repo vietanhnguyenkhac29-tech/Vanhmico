@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
-  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.1"><img src="https://img.shields.io/badge/Release-v1.0.1-4ea57f?style=for-the-badge" alt="Release v1.0.1" /></a>
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/Release-v1.0.2-4ea57f?style=for-the-badge" alt="Release v1.0.2" /></a>
   <img src="https://img.shields.io/badge/Practice_Library-156_Guided_Items-df8f48?style=for-the-badge" alt="156 Guided Items" />
 </p>
 
@@ -94,9 +94,10 @@ Every detail is intentionally kept simple so users can focus on expressing thems
 
 A protected **Companion Mode** (hold the lock icon for 3 seconds) lets caregivers tailor the experience without risk of accidental changes:
 
-- **Multilingual Learning:** switch comfortably between **Vietnamese**, **English**, and **Japanese** with optional word translation and pronunciation hints.
+- **Multilingual Learning:** switch effortlessly between **Vietnamese**, **English**, and **Japanese** — every lesson, sign guide, AAC card, prompt, and modal updates in sync.
+- **Clear AI Voice:** smooth, natural **AI Voice** guidance across all three languages, with automatic fallback to your device's best available voice when offline.
 - **Flexible Reading & Motion:** adjustable text sizes, high-contrast mode, reduced-motion option, and customizable playback speeds.
-- **Personal Calm Theme:** toggle the soft pastel **Shenhe** watercolor backdrop on or off anytime — and keep the matching avatar, desktop, and mobile wallpapers if you love the aesthetic.
+- **Personal Calm Theme:** toggle the gentle chibi **Shenhe** backdrop on or off anytime — and keep the matching avatar, desktop, and mobile wallpapers if you love the aesthetic.
 - **Gentle Feedback:** encouraging prompts designed to build confidence, never harsh error messages.
 
 ---
@@ -125,7 +126,7 @@ VANHMICO's learning flow is thoughtfully shaped around widely recognized princip
 <div align="center">
 
 <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.1"><strong>Release v1.0.1</strong></a> ·
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.2"><strong>Release v1.0.2</strong></a> ·
 <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Feedback &amp; Issues</strong></a>
 
 <sub>Designed with warmth for calm, accessible everyday communication.</sub>

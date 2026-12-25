@@ -12,6 +12,7 @@ import { isSafeLocalMediaUrl } from './dom.js';
 import { loadSettings } from './storage.js';
 
 let activeAudio = null;
+let resolveActiveAudio = null;
 let cachedVoices = [];
 let voicesReady = false;
 let currentSpeakToken = 0;
@@ -119,13 +120,23 @@ export function stopAllAudio() {
   currentSpeakToken += 1;
 
   if (activeAudio) {
+    const audio = activeAudio;
+    activeAudio = null;
     try {
-      activeAudio.pause();
-      activeAudio.currentTime = 0;
+      audio.onended = null;
+      audio.onerror = null;
+      audio.onplaying = null;
+      audio.pause();
+      audio.currentTime = 0;
     } catch {
       // Bỏ qua
     }
-    activeAudio = null;
+  }
+
+  if (typeof resolveActiveAudio === 'function') {
+    const resolve = resolveActiveAudio;
+    resolveActiveAudio = null;
+    resolve({ source: 'stopped', stopped: true });
   }
 
   if (isSpeechSupported()) {
@@ -172,7 +183,19 @@ function playAudioFile(url, rate, token, { timeoutMs = 4500, isAiTts = false } =
       if (activeAudio === audio) {
         activeAudio = null;
       }
+      if (resolveActiveAudio === settleStopped) {
+        resolveActiveAudio = null;
+      }
     };
+
+    const settleStopped = (result) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      resolve(result || { source: 'stopped', stopped: true });
+    };
+
+    resolveActiveAudio = settleStopped;
 
     const fail = (err) => {
       if (settled) return;
@@ -210,7 +233,8 @@ function playAudioFile(url, rate, token, { timeoutMs = 4500, isAiTts = false } =
 
 function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
   return new Promise((resolve) => {
-    if (!isSpeechSupported() || !text) {
+    const cleanText = String(text || '').trim();
+    if (!isSpeechSupported() || !cleanText) {
       resolve({ source: 'none', ok: false });
       return;
     }
@@ -223,7 +247,7 @@ function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
     }
 
     try {
-      const utterance = new SpeechSynthesisUtterance(String(text));
+      const utterance = new SpeechSynthesisUtterance(cleanText);
       utterance.lang = speechLang;
       utterance.rate = Math.min(Math.max(rate, 0.55), 1.25);
       utterance.pitch = 1.0;
@@ -233,11 +257,16 @@ function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
       }
 
       let settled = false;
+      let maxWaitTimer = null;
       const done = (ok) => {
         if (settled) {
           return;
         }
         settled = true;
+        if (maxWaitTimer) {
+          window.clearTimeout(maxWaitTimer);
+          maxWaitTimer = null;
+        }
         resolve({
           source: 'tts',
           ok,
@@ -249,8 +278,8 @@ function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
       utterance.onend = () => done(true);
       utterance.onerror = () => done(false);
 
-      const maxWait = Math.max(2500, String(text).length * 260);
-      window.setTimeout(() => done(true), maxWait);
+      const maxWait = Math.max(2500, cleanText.length * 260);
+      maxWaitTimer = window.setTimeout(() => done(true), maxWait);
 
       window.speechSynthesis.speak(utterance);
     } catch {
@@ -265,6 +294,7 @@ function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
 export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi-VN' }) {
   stopAllAudio();
   const token = currentSpeakToken;
+  const cleanText = String(text || '').trim();
   const settings = loadSettings();
   const useAiVoice = settings.voiceMode !== 'device';
 
@@ -272,7 +302,7 @@ export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi
   if (audioUrl && (isSafeLocalMediaUrl(audioUrl) || isAllowedRemoteAudioUrl(audioUrl))) {
     try {
       const result = await playAudioFile(audioUrl, rate, token);
-      return { ok: true, ...result };
+      return { ok: !result.stopped, ...result };
     } catch {
       if (token !== currentSpeakToken) {
         return { ok: false, source: 'stopped', stopped: true };
@@ -281,11 +311,11 @@ export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi
   }
 
   // 2. AI Voice trực tuyến rõ mượt (khi bật chế độ AI Voice)
-  if (useAiVoice && text && navigator.onLine !== false) {
-    const aiUrl = buildAiTtsUrl(text, lang, rate);
+  if (useAiVoice && cleanText && navigator.onLine !== false) {
+    const aiUrl = buildAiTtsUrl(cleanText, lang, rate);
     try {
       const result = await playAudioFile(aiUrl, rate, token, { timeoutMs: 6000, isAiTts: true });
-      return { ok: true, ...result };
+      return { ok: !result.stopped, ...result };
     } catch {
       if (token !== currentSpeakToken) {
         return { ok: false, source: 'stopped', stopped: true };
@@ -294,7 +324,7 @@ export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi
   }
 
   // 3. Dự phòng thông minh bằng giọng Natural/Online tốt nhất trên thiết bị
-  return speakWithTts(text, rate, token, lang);
+  return speakWithTts(cleanText, rate, token, lang);
 }
 
 /**
@@ -315,7 +345,7 @@ export async function playSequence(items, { rate = 1.0, lang = 'vi-VN', onItemSt
       onItemStart(i, item);
     }
 
-    const spokenText = item.speakText || item.label;
+    const spokenText = String(item.speakText || item.label || '').trim();
 
     if (item.audio && isSafeLocalMediaUrl(item.audio)) {
       try {
