@@ -1,6 +1,6 @@
 # VANHMICO — Gentle Speech, Sign Language & AAC Web App
 
-> **Live Web App:** https://vietanhnguyenkhac29-tech.github.io/vanhmico/
+> **Live Web App:** https://vietanhnguyenkhac29-tech.github.io/Vanhmico/
 >
 > **One screen. One task. Calm pastel design. Works offline. No sign-in required.**
 
