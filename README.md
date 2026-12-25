@@ -1,78 +1,195 @@
-# VANHMICO — Gentle Speech, Sign Language & AAC Web App
+<div align="center">
 
-> **Live Web App:** https://vietanhnguyenkhac29-tech.github.io/Vanhmico/
->
-> **One screen. One task. Calm pastel design. Works offline. No sign-in required.**
+<img src="assets/showcase/banner.jpg" alt="VANHMICO — Gentle Speech, Sign Language & AAC Web App" width="100%" />
 
-**VANHMICO** is a lightweight, cross-platform Progressive Web App (PWA) designed to support **speech pronunciation practice, daily sign language, and Augmentative & Alternative Communication (AAC)** for people with speech delays, Down syndrome, rehabilitation patients, and anyone facing communication barriers.
+# VANHMICO
 
-Built with **pure HTML5, CSS3, and ES6 JavaScript Modules** — no build step, no heavy frameworks, and **privacy-first** (camera frames, voice recordings, and custom AAC photos stay strictly on your device).
+**One screen. One task. Calm pastel design. Works offline. No sign-in required.**
 
----
+<p>
+  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Live_Demo-GitHub_Pages-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Live Demo" /></a>
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><img src="https://img.shields.io/badge/Release-v1.0.0-4ea57f?style=for-the-badge" alt="Release v1.0.0" /></a>
+  <img src="https://img.shields.io/badge/Exercises-156_Evidence--Based-df8f48?style=for-the-badge" alt="156 Evidence-Based Exercises" />
+  <img src="https://img.shields.io/badge/PWA-Offline_Ready-5e9ed1?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA Offline Ready" />
+</p>
 
-## Key Features
+<p>
+  <img src="https://img.shields.io/badge/Languages-VI_%7C_EN_%7C_JA-2b6cb0?style=flat-square" alt="Languages VI EN JA" />
+  <img src="https://img.shields.io/badge/Build_Step-None_(Pure_HTML%2FCSS%2FJS)-14553b?style=flat-square" alt="Zero Build Step" />
+  <img src="https://img.shields.io/badge/AI-On--Device_MediaPipe-7d3e0c?style=flat-square" alt="On-Device MediaPipe" />
+  <img src="https://img.shields.io/badge/Privacy-100%25_Local--First-45a173?style=flat-square" alt="Privacy First" />
+</p>
 
-### 1. Pronunciation Practice (`pronunciation.html`) — 60 Structured Exercises
-- Organized across **3 evidence-based levels** following Vietnamese speech sound acquisition order:
-  1. **Single Sounds & Vowels (22 items):** early vowels (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → visible bilabials & nasals (`M, B, P, N`) → alveolars & velars (`T, Đ, TH, L, C/K, H`) → later-developing sounds (`CH, X/S, NH`).
-  2. **Familiar Words (20 items):** high-frequency 1–2 syllable words prioritizing early tones before complex contour tones.
-  3. **Short Functional Phrases (18 items):** practical 2–3 word daily needs and social expressions.
-- Interactive animated SVG mouth-shape guide + articulatory placement cues (*Knowledge of Performance*).
-- **Split-screen Mirror Mode** (front camera flipped horizontally, processed locally).
-- Speed toggle (**Slow `0.6x`** / **Normal `1.0x`**).
-- Large bottom action bar: **Listen** · **Record** · **Play back** (in-memory only, auto-cleaned on exit).
+<p>
+  <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
+  <a href="#visual-showcase">Screenshots</a> ·
+  <a href="#core-modules">Modules</a> ·
+  <a href="#architecture--privacy">Architecture</a> ·
+  <a href="#evidence-based-foundation">Research</a> ·
+  <a href="#quick-start">Quick Start</a>
+</p>
 
-### 2. Daily Sign Language (`sign-language.html`) — 48 Essential Signs + Live AI Hand Tracking
-- **48 everyday signs** grouped into 4 categories (12 signs each): *Greetings & Basics*, *Eating & Daily Life*, *Emotions*, and *Health & Emergencies*.
-- Based on **Key Word Signing (KWS / Makaton)** principles: always pair the spoken word with the manual sign.
-- Looping step-by-step demonstration, defaulting to slow speed (**`0.75x`**, selectable `0.5x / 0.75x / 1.0x`).
-- **Real-time On-Device AI Hand Tracking** (powered by **MediaPipe HandLandmarker**):
-  - Draws a 21-point hand skeleton directly over the mirrored camera canvas.
-  - Shows live finger extension status (Thumb · Index · Middle · Ring · Pinky), gentle pose-matching feedback (`0%–100%`), and calm encouragement when holding a matching gesture.
-  - Runs 100% locally in the browser via WebAssembly/GPU — no video is uploaded. (Requires an internet connection on first activation to load the model.)
-
-### 3. Touch Communication AAC Board (`aac-board.html`) — 48 Core & Fringe Cards
-- Combines high-frequency **Core Vocabulary (12 cards)** with **Fringe Vocabulary**: *Needs (10)*, *Emotions (10)*, *Health (8)*, and *People (8)*.
-- Color-coded pastel grid responsive to every screen: **2 columns** (phone), **3 columns** (tablet), **4 columns** (desktop), with stable positions to support *motor planning*.
-- **Sentence Strip Builder:** tap cards to speak immediately and queue them (e.g., `[Tôi] + [Muốn] + [Uống nước]`), then tap **Speak All** to read sequentially with live highlighting.
-- **Companion Mode (hold lock icon for 3 seconds):** safely add custom cards using real photos captured or uploaded from your device (auto-resized and stored locally in **IndexedDB**) and delete custom cards with a friendly confirmation dialog.
+</div>
 
 ---
 
-## Accessibility, Multilingual Support & Free APIs
+## At a Glance
 
-Open **Settings & Companion Mode** by **holding the lock icon for 3 seconds**:
-- **Languages:** switch UI and learning audio between **Vietnamese (`vi`)**, **English (`en`)**, and **Japanese (`ja`)**.
-- **Display & Accessibility:** Font size (**Normal / Large / Extra Large**), **High Contrast**, **Reduce Motion**, **Auto-speak on AAC tap**, and **Background Theme toggle**.
-- **Optional Shenhe Pastel Theme Assets:** includes custom watercolor-inspired avatar, desktop wallpaper (`16:9`), and mobile wallpaper (`9:16`) available to view and download right inside Settings.
-- **Optional Keyless Free APIs** (cached locally in `localStorage` for offline reuse):
-  - **MyMemory Translation API** — translates practice words/phrases when learning in English or Japanese.
-  - **Free Dictionary API** — provides English IPA transcriptions and pronunciation audio when available.
+**VANHMICO** is a lightweight, cross-platform Progressive Web App (PWA) crafted for **people with speech delays, Down syndrome, rehabilitation patients, and anyone facing communication barriers** — built without clutter, logins, ads, or heavy frameworks.
+
+| Minimal & Calm | Offline-First PWA | Live AI Hand Tracking | Privacy-First |
+| :--- | :--- | :--- | :--- |
+| One focused task per screen with large `52px–74px` touch targets and soft high-contrast pastel colors. | Install directly to phone, tablet, or desktop home screens via `manifest.json` and `sw.js`. | Real-time 21-point hand skeleton overlay via MediaPipe Hands right inside the browser. | Camera frames, voice recordings, and custom AAC photos never leave your device. |
 
 ---
 
-## Evidence-Based References
+## Visual Showcase
 
-VANHMICO's exercise sequencing and caregiver tips are grounded in peer-reviewed research and clinical practice guidelines:
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/showcase/preview-home.png" alt="VANHMICO Home Screen" width="100%" /><br />
+      <strong>Home Hub (Desktop)</strong><br />
+      <sub>Only 3 large pastel cards + 3-second Companion Lock</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/showcase/preview-pronunciation.png" alt="Pronunciation Practice Screen" width="100%" /><br />
+      <strong>Pronunciation Practice (60 Lessons)</strong><br />
+      <sub>Animated mouth-shape SVG, speed toggle &amp; record/playback bar</sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/showcase/preview-sign.png" alt="Daily Sign Language Screen" width="100%" /><br />
+      <strong>Daily Sign Language (48 Signs)</strong><br />
+      <sub>Looping step-by-step guide, 0.75x default speed &amp; optional AI mirror</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/showcase/preview-aac.png" alt="AAC Communication Board Screen" width="100%" /><br />
+      <strong>Touch AAC Board (48 Cards)</strong><br />
+      <sub>Core + Fringe cards with live sentence strip builder</sub>
+    </td>
+  </tr>
+</table>
 
-1. **Vietnamese Speech Sound & Tone Acquisition**
-   - Phạm, B., & McLeod, S. (2019). *Vietnamese-Speaking Children's Acquisition of Consonants, Semivowels, Vowels, and Tones in Northern Viet Nam.* Journal of Speech, Language, and Hearing Research.
-   - Crowe, K., & McLeod, S. (2020). *Children's English Consonant Acquisition in the United States: A Review.* American Journal of Speech-Language Pathology.
-2. **Principles of Motor Learning**
-   - American Speech-Language-Hearing Association (ASHA) Practice Portal — *Speech Sound Disorders & Principles of Motor Learning* (distributed practice, 5–10s wait time, knowledge of performance).
-3. **Key Word Signing / Multimodal Communication**
-   - Down Syndrome Education International (DSE) — *Speech, Language and Signing Guidelines*.
-   - Makaton Charity — *Multimodal Communication Framework (Sign + Symbol + Speech)*.
-4. **Core Vocabulary & Aided Language Stimulation (AAC)**
-   - Banajee, M., DiCarlo, C., & Buras Stricklin, S. (2003). *Core Vocabulary Determination for Toddlers.* Augmentative and Alternative Communication.
-   - Beukelman, D., & Light, J. (2020). *Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs.*
-   - ASHA Practice Portal — *Augmentative and Alternative Communication*.
+<p align="center">
+  <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Responsive View" width="280" /><br />
+  <sub><strong>Mobile Responsive (320px → 2560px)</strong> — Dedicated Shenhe vertical pastel wallpaper, single-column touch layout, zero horizontal overflow</sub>
+</p>
 
 ---
 
-## Running Locally
+## Core Modules
 
-Because browsers require `http://localhost` or `https://` for JSON fetching, Service Workers, camera, and microphone access, serve the folder with any local HTTP server (do not open via `file://`):
+| Module | File | Content | Highlights |
+| :--- | :--- | :---: | :--- |
+| **Pronunciation Practice** | `pronunciation.html` | **60 exercises** | 3 acquisition levels, SVG mouth guide, front-camera Mirror Mode, `0.6x / 1.0x` speed, Listen · Record · Play back |
+| **Daily Sign Language** | `sign-language.html` | **48 signs** | 4 everyday groups, Key Word Signing (KWS) looping steps, `0.5x / 0.75x / 1.0x` speed, live MediaPipe AI Hand Tracking |
+| **Touch AAC Board** | `aac-board.html` | **48 cards** | 12 Core Vocabulary + 36 Fringe cards, `2 / 3 / 4`-column grid, sequential sentence playback, custom photo cards via IndexedDB |
+
+<details>
+<summary><strong>1. Pronunciation Practice — 60 Structured Exercises</strong></summary>
+
+- **Level 1 — Single Sounds & Vowels (22):** early vowels (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → visible bilabials & nasals (`M, B, P, N`) → alveolars & velars (`T, Đ, TH, L, C/K, H`) → later-developing sounds (`CH, X/S, NH`).
+- **Level 2 — Familiar Words (20):** high-frequency 1–2 syllable daily words prioritizing early tones before complex contour tones (`hỏi / ngã`).
+- **Level 3 — Short Functional Phrases (18):** practical 2–3 word daily needs and polite social expressions.
+- Articulatory placement cues (*Knowledge of Performance*), split-screen Mirror Mode, and in-memory `MediaRecorder` playback that automatically releases hardware on page exit.
+
+</details>
+
+<details>
+<summary><strong>2. Daily Sign Language — 48 Essential Signs + On-Device AI</strong></summary>
+
+- **4 balanced groups (12 signs each):** *Greetings & Basics*, *Eating & Daily Life*, *Emotions*, and *Health & Emergencies*.
+- Designed around **Key Word Signing (KWS / Makaton)** — always pair the spoken word with the manual sign.
+- **On-device MediaPipe HandLandmarker:** draws a 21-point hand skeleton directly over the mirrored `<canvas>`, tracks all 5 fingers (`Thumb · Index · Middle · Ring · Pinky`), and provides gentle pose-matching feedback (`0%–100%`) without harsh error alerts.
+- Works offline as a regular guide & mirror; only requires internet on first activation to load the MediaPipe model.
+
+</details>
+
+<details>
+<summary><strong>3. Touch AAC Board — 48 Core & Fringe Cards</strong></summary>
+
+- **Core Vocabulary (12):** `Tôi, Bạn, Có, Không, Muốn, Cần, Thêm nữa, Dừng lại, Xong rồi, Giúp tôi, Đi, Xem`.
+- **Fringe Vocabulary (36):** *Needs (10)* · *Emotions (10)* · *Health (8)* · *People (8)*.
+- **Stable layout** supports *motor planning*, with color-coded pastel categories and a sticky **Sentence Strip Builder** (`[Tôi] + [Muốn] + [Uống nước]`).
+- **Companion Mode (hold the lock icon for 3 seconds):** capture or upload real photos, auto-resize on `<canvas>`, save locally in **IndexedDB**, and delete custom cards with a friendly confirmation dialog.
+
+</details>
+
+---
+
+## Architecture & Privacy
+
+```mermaid
+flowchart LR
+    U["User Device (320px → 2560px)"] --> PWA["Multi-Page PWA Shell<br/>(HTML5 + CSS3 + ES6)"]
+    PWA --> SW["Service Worker (sw.js)<br/>Offline Cache"]
+    PWA --> LS["LocalStorage<br/>Settings & Translation Cache"]
+    PWA --> IDB["IndexedDB<br/>Custom AAC Real-Photo Cards"]
+    PWA --> DEV["On-Device APIs<br/>Web Speech · MediaRecorder · getUserMedia"]
+    PWA --> AI["MediaPipe HandLandmarker<br/>Local WebAssembly / GPU"]
+    PWA -. "Optional (Keyless, Cached)" .-> EXT["Free External APIs<br/>MyMemory Translate · Free Dictionary IPA"]
+```
+
+- **Strict per-page Content Security Policy (CSP):** MediaPipe origins are enabled *only* on `sign-language.html`.
+- **Automatic resource cleanup:** active audio, microphone recordings, camera tracks, and hand-tracking loops are released on `pagehide`, `beforeunload`, and `visibilitychange`.
+- **Zero-XSS DOM helpers:** dynamic content is rendered safely via `createElement` and `textContent`.
+
+---
+
+## Settings, Languages & Optional Free APIs
+
+Hold the **lock icon (`Giữ 3s`)** in the top-right corner to unlock **Settings & Companion Mode**:
+
+| Category | Options |
+| :--- | :--- |
+| **Languages** | Switch UI & speech synthesis between **Vietnamese (`vi`)**, **English (`en`)**, and **Japanese (`ja`)** |
+| **Default Speeds** | Pronunciation (`0.6x / 1.0x`), Sign Language (`0.5x / 0.75x / 1.0x`), AAC Board (`0.75x / 1.0x`) |
+| **Accessibility** | Font scale (`Normal / Large / Extra Large`), **High Contrast**, **Reduce Motion**, **Auto-speak on AAC tap** |
+| **Theme Assets** | Toggle the **Shenhe pastel watercolor background** on/off, plus download the **Avatar (`1:1`)**, **Desktop (`16:9`)**, and **Mobile (`9:16`)** wallpapers |
+| **Keyless Free APIs** | **MyMemory Translation API** (VI → EN / JA) & **Free Dictionary API** (English IPA & audio), cached locally for offline reuse |
+
+---
+
+## Evidence-Based Foundation
+
+| Domain | Core Principle Applied | Reference |
+| :--- | :--- | :--- |
+| **Vietnamese Speech Acquisition** | Early vowels & visible bilabials (`/m, p, b/`) before complex fricatives; basic tones before contour tones; dialect respect. | Phạm & McLeod (2019), *JSLHR*; Crowe & McLeod (2020), *AJSLP* |
+| **Principles of Motor Learning** | Distributed short sessions, `5–10s` wait time, and *Knowledge of Performance* articulatory cues. | ASHA Practice Portal — *Speech Sound Disorders* |
+| **Key Word Signing** | Signing supports (never delays) spoken language and lowers communicative frustration via visual-auditory pairing. | Down Syndrome Education International (DSE); Makaton Charity |
+| **Core + Fringe AAC** | High-frequency core words (~80% of daily communication), *Aided Language Stimulation*, and consistent grid motor planning. | Banajee et al. (2003), *AAC*; Beukelman & Light (2020); ASHA |
+
+---
+
+## Project Structure
+
+```text
+Vanhmico/
+├── index.html                  # Home hub (3 large cards + Companion Settings)
+├── pronunciation.html          # Module 1: Pronunciation Practice (60 lessons)
+├── sign-language.html          # Module 2: Daily Sign Language (48 signs + AI)
+├── aac-board.html              # Module 3: Touch AAC Board (48 cards + IndexedDB)
+├── manifest.json & sw.js       # PWA installability & offline caching
+├── .nojekyll                   # Clean static serving on GitHub Pages
+├── css/                        # Design tokens, base layout & per-page stylesheets
+├── js/
+│   ├── shared/                 # Audio, mirror, recorder, hand-tracker, i18n, free APIs, storage
+│   └── pages/                  # Page controllers & IndexedDB wrapper (aac-db.js)
+├── data/                       # Structured JSON datasets with scientific notes
+└── assets/
+    ├── icons/                  # PWA icons & Shenhe avatar
+    ├── images/                 # Shenhe desktop (16:9) & mobile (9:16) backgrounds
+    ├── showcase/               # README banner & live screenshots (excluded from SW cache)
+    └── media/                  # Drop-in folders for custom real-voice .mp3 / .mp4 / .webp
+```
+
+---
+
+## Quick Start
+
+Serve the repository over HTTP (required for `fetch`, Service Worker, camera, and microphone APIs — avoid opening via `file://`):
 
 ```bash
 # Option 1: Node.js
@@ -82,22 +199,46 @@ npx serve .
 python -m http.server 8000
 ```
 
-Or open `index.html` with the **VS Code Live Server** extension.
+Or right-click `index.html` in VS Code and choose **Open with Live Server**.
 
----
+<details>
+<summary><strong>Adding custom real-voice audio, images, or videos</strong></summary>
 
-## Adding Custom Real-Voice Audio & Video
-
-1. Name your media file after the lesson `id` (lowercase, ASCII, hyphen-separated, e.g. `uong-nuoc.mp3`).
-2. Place it under the corresponding folder in `assets/media/`:
+1. Name each file using the exact lesson `id` (lowercase, ASCII, hyphen-separated — e.g. `uong-nuoc.mp3`).
+2. Place it under `assets/media/`:
    - `pronunciation/audio/`, `pronunciation/images/`, `pronunciation/videos/`
    - `sign-language/videos/`, `sign-language/thumbnails/`
    - `aac-board/audio/`, `aac-board/images/`
-3. Set the relative path (e.g. `"assets/media/pronunciation/audio/uong-nuoc.mp3"`) in the corresponding JSON file inside `data/`.
+3. Update the corresponding relative path (`audio`, `image`, or `video`) in `data/*.json`.
+
+</details>
 
 ---
 
-## Privacy & Clinical Disclaimer
+## Roadmap
 
-- **Clinical Disclaimer:** VANHMICO is a home practice and communication support tool. It does **not** replace diagnosis or therapy plans from licensed doctors or speech-language pathologists.
-- **Privacy:** No accounts, no tracking, no analytics, and no secrets or API keys. Camera video, voice recordings, and custom AAC photos remain entirely on your device.
+- [x] Multi-page pure HTML/CSS/JS PWA with offline caching (`v1.0.0`)
+- [x] 156 evidence-based items across Pronunciation, Sign Language & AAC
+- [x] Real-time on-device AI hand tracking (MediaPipe HandLandmarker)
+- [x] Multilingual support (`VI / EN / JA`), Accessibility Settings & Shenhe pastel theme
+- [ ] Optional recorded native Vietnamese voice pack (`.mp3`)
+- [ ] Temporal gesture recognition for dynamic two-step signs
+- [ ] Export / import custom AAC board backups (JSON)
+
+> [!IMPORTANT]
+> **Clinical Disclaimer:** VANHMICO is a home practice and communication support tool. It does **not** replace medical diagnosis or therapy plans from licensed doctors or speech-language pathologists.
+
+> [!NOTE]
+> **Privacy Guarantee:** No user accounts, no tracking, no analytics, and no hardcoded secrets or API keys. Camera video, voice recordings, and custom AAC photos stay strictly on your device.
+
+---
+
+<div align="center">
+
+<a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Live Web App</strong></a> ·
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.0"><strong>Release v1.0.0</strong></a> ·
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Report an Issue</strong></a>
+
+<sub>Crafted with care for calm, accessible everyday communication.</sub>
+
+</div>
