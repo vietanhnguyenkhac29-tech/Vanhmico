@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.3.2';
+const CACHE_VERSION = 'vanhmico-cache-v1.4.0';
 
 const CORE_ASSETS = [
   './',
@@ -41,6 +41,8 @@ const CORE_ASSETS = [
   './data/pronunciation.json',
   './data/sign-language.json',
   './data/aac-cards.json',
+  './data/i18n/en.json',
+  './data/i18n/ja.json',
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',

@@ -5,7 +5,7 @@
 import { playSample, playSequence, stopAllAudio } from '../shared/audio.js';
 import { attachLongPress } from '../shared/long-press.js';
 import { loadSettings } from '../shared/storage.js';
-import { applyDisplayPreferences, t } from '../shared/i18n.js';
+import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
@@ -50,6 +50,7 @@ applyDisplayPreferences(settings);
 const speechRate = settings.aacSpeed || 1.0;
 const autoSpeakOnTap = settings.autoSpeakOnTap !== false;
 const activeLang = settings.language || 'vi';
+const activeLangMeta = getLangMeta(activeLang);
 
 let categories = [];
 let defaultCards = [];
@@ -77,7 +78,7 @@ function setCompanionMode(unlocked) {
   companionToolbar.hidden = !unlocked;
   companionLockBtn.classList.toggle('is-unlocked', unlocked);
   companionLockBtn.setAttribute('aria-pressed', unlocked ? 'true' : 'false');
-  companionLockText.textContent = unlocked ? 'Đã mở' : 'Giữ 3s';
+  companionLockText.textContent = unlocked ? t(activeLang, 'unlocked') : t(activeLang, 'hold3s');
   renderGrid();
 }
 
@@ -155,7 +156,8 @@ function handleTapCard(card) {
     playSample({
       text: card.speakText || card.label,
       audioUrl: card.audio || null,
-      rate: speechRate
+      rate: speechRate,
+      lang: activeLangMeta.speechLang
     });
   }
 }
@@ -178,7 +180,7 @@ function renderGrid() {
 
   if (cards.length === 0) {
     aacGridEl.appendChild(
-      createEl('p', { className: 'aac-empty', text: 'Chưa có thẻ nào trong nhóm này.' })
+      createEl('p', { className: 'aac-empty', text: t(activeLang, 'emptyCategory') })
     );
     return;
   }
@@ -210,7 +212,7 @@ function renderGrid() {
     ]);
 
     if (card.isCustom) {
-      cardBtn.appendChild(createEl('span', { className: 'aac-card__badge', text: 'Ảnh thật' }));
+      cardBtn.appendChild(createEl('span', { className: 'aac-card__badge', text: t(activeLang, 'customBadge') }));
     }
 
     cardBtn.addEventListener('click', () => handleTapCard(card));
@@ -392,6 +394,7 @@ speakSentenceBtn.addEventListener('click', async () => {
   const snapshot = sentence.slice();
   await playSequence(snapshot, {
     rate: speechRate,
+    lang: activeLangMeta.speechLang,
     onItemStart: (index) => {
       sentenceStripEl.querySelectorAll('.sentence-chip').forEach((chip, i) => {
         chip.classList.toggle('is-speaking', i === index);
@@ -429,14 +432,46 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
+function applyAacLocale(baseCats, baseCards, baseMethodology, bundle) {
+  const loc = bundle?.aac;
+  if (!loc) {
+    return { categories: baseCats, cards: baseCards, methodology: baseMethodology };
+  }
+  const mergedCats = baseCats.map((c) => ({
+    ...c,
+    title: loc.categories?.[c.id] || c.title
+  }));
+  const mergedCards = baseCards.map((card) => {
+    const cLoc = loc.cards?.[card.id];
+    return cLoc ? { ...card, ...cLoc } : card;
+  });
+  return {
+    categories: mergedCats,
+    cards: mergedCards,
+    methodology: loc.methodology || baseMethodology
+  };
+}
+
 async function init() {
   registerServiceWorker();
 
   try {
-    const data = await fetchLocalJson('data/aac-cards.json');
-    categories = Array.isArray(data.categories) ? data.categories : [];
-    defaultCards = Array.isArray(data.cards) ? data.cards : [];
-    renderScienceNote(scienceNoteContainerEl, data.methodology);
+    const [data, bundle] = await Promise.all([
+      fetchLocalJson('data/aac-cards.json'),
+      loadLocalizedData(activeLang)
+    ]);
+    const localized = applyAacLocale(
+      Array.isArray(data.categories) ? data.categories : [],
+      Array.isArray(data.cards) ? data.cards : [],
+      data.methodology,
+      bundle
+    );
+    categories = localized.categories;
+    defaultCards = localized.cards;
+    renderScienceNote(scienceNoteContainerEl, localized.methodology, {
+      tipsHeading: t(activeLang, 'scienceTipsHeading'),
+      sourcesHeading: t(activeLang, 'scienceSourcesHeading')
+    });
   } catch {
     showToast('Chưa tải được bộ thẻ mặc định. Hãy chạy qua máy chủ cục bộ.');
   }

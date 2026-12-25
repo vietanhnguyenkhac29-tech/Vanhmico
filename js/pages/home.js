@@ -4,7 +4,7 @@
 
 import { attachLongPress } from '../shared/long-press.js';
 import { loadSettings, saveSettings, resetSettings } from '../shared/storage.js';
-import { applyDisplayPreferences } from '../shared/i18n.js';
+import { applyDisplayPreferences, t } from '../shared/i18n.js';
 import { clearApiCache } from '../shared/free-apis.js';
 import { registerServiceWorker, setupInstallPrompt } from '../shared/pwa.js';
 import { showToast } from '../shared/dom.js';
@@ -56,11 +56,11 @@ applyDisplayPreferences(loadSettings());
 attachLongPress(lockBtn, {
   durationMs: 3000,
   onComplete: () => {
-    showToast('Đã mở Cài đặt & Chế độ Người đồng hành');
+    showToast(t(loadSettings().language, 'toastCompanionOpen'));
     openModal();
   },
   onCancel: () => {
-    showToast('Nhấn giữ đủ 3 giây để mở cài đặt nhé');
+    showToast(t(loadSettings().language, 'toastHold3s'));
   }
 });
 
@@ -80,7 +80,7 @@ modal.addEventListener('click', (event) => {
   const updated = saveSettings({ [key]: value });
   syncSettingButtons(updated);
   applyDisplayPreferences(updated);
-  showToast('Đã lưu cài đặt');
+  showToast(t(updated.language, 'toastSaved'));
 });
 
 closeBtn.addEventListener('click', closeModal);
@@ -94,14 +94,14 @@ document.addEventListener('keydown', (event) => {
 
 clearCacheBtn.addEventListener('click', () => {
   clearApiCache();
-  showToast('Đã xóa bộ nhớ đệm bản dịch');
+  showToast(t(loadSettings().language, 'toastCacheCleared'));
 });
 
 resetBtn.addEventListener('click', () => {
   const defaults = resetSettings();
   syncSettingButtons(defaults);
   applyDisplayPreferences(defaults);
-  showToast('Đã khôi phục cài đặt mặc định');
+  showToast(t(defaults.language, 'toastReset'));
 });
 
 registerServiceWorker(offlineStatusText);

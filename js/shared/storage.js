@@ -18,7 +18,8 @@ export const DEFAULT_SETTINGS = Object.freeze({
   highContrast: false,
   showThemeBg: true,
   reduceMotion: false,
-  enableLearningApi: true
+  enableLearningApi: true,
+  voiceMode: 'ai'
 });
 
 function isValidNumber(value, allowed) {
@@ -70,6 +71,9 @@ function sanitizeSettings(raw) {
   }
   if (typeof raw.enableLearningApi === 'boolean') {
     safe.enableLearningApi = raw.enableLearningApi;
+  }
+  if (isOneOf(raw.voiceMode, ['ai', 'device'])) {
+    safe.voiceMode = raw.voiceMode;
   }
 
   return safe;

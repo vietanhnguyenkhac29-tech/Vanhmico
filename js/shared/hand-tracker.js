@@ -85,17 +85,110 @@ export function analyzeSingleHand(landmarks) {
   };
 }
 
+const POSE_HINTS = {
+  vi: {
+    noHand: 'Đưa bàn tay vào trước camera để hệ thống nhìn thấy tay bạn nhé.',
+    thumbPerfect: 'Tuyệt vời! Bạn đang giơ ngón cái rất rõ!',
+    thumbClose: 'Gần đúng rồi! Khép nhẹ các ngón còn lại nhé.',
+    thumbTry: 'Thử giơ ngón cái hướng lên trên ngang ngực nhé.',
+    wavePerfect: 'Đẹp lắm! Vẫy tay nhẹ nhàng rất rõ!',
+    waveOpen: 'Bàn tay mở rất tốt! Vẫy nhẹ sang trái - phải nhé.',
+    waveTry: 'Mở rộng 5 ngón tay rồi vẫy nhẹ nhé.',
+    stopPerfect: 'Rất rõ ràng! Giữ lòng bàn tay hướng ra trước.',
+    stopGood: 'Tốt lắm! Thử giữ tay mở đều nhé.',
+    stopTry: 'Mở phẳng 5 ngón tay hướng ra trước camera nhé.',
+    pointPerfect: 'Chính xác! Ngón trỏ duỗi rất rõ!',
+    pointClose: 'Gần chuẩn rồi! Khép nhẹ các ngón khác lại nhé.',
+    pointTry: 'Duỗi một ngón tay trỏ thật chậm nhé.',
+    bothGood: 'Rất tốt! Hệ thống đang thấy rõ cả hai tay của bạn.',
+    bothTry: 'Hãy đưa thêm bàn tay còn lại vào khung hình nhé.',
+    tapPerfect: 'Tuyệt lắm! Hai tay chạm gần nhau rất đúng nhịp.',
+    tapClose: 'Đã thấy cả hai tay! Đưa hai tay lại gần nhau hơn nhé.',
+    tapTry: 'Giơ cả hai bàn tay trước camera để thực hiện động tác này.',
+    mouthPerfect: 'Rất đẹp! Các đầu ngón chụm gần vùng miệng rất rõ.',
+    mouthClose: 'Đầu ngón chụm tốt rồi! Đưa nhẹ tay lên cao gần miệng nhé.',
+    mouthTry: 'Chụm nhẹ 5 đầu ngón tay lại rồi đưa lên gần miệng nhé.',
+    cupGood: 'Tốt lắm! Tay cong như cầm cốc rất tự nhiên.',
+    cupTry: 'Khép nhẹ bàn tay cong hình chữ C như đang cầm cốc nhé.',
+    headGood: 'Rất rõ! Vị trí tay đang ở vùng mặt/đầu.',
+    headTry: 'Đưa tay cao hơn lên gần vùng mặt hoặc thái dương nhé.',
+    bellyGood: 'Tốt lắm! Tay đang đặt đúng vùng bụng.',
+    bellyTry: 'Hạ tay xuống ngang vùng bụng để camera dễ nhìn nhé.',
+    chestGood: 'Rất tốt! Tay đang ở vị trí ngực/cổ rất dễ nhìn.',
+    chestTry: 'Giữ bàn tay ngang ngực để người đối diện nhìn rõ nhé.'
+  },
+  en: {
+    noHand: 'Bring your hand in front of the camera so it can be seen.',
+    thumbPerfect: 'Great job! Your thumbs-up is super clear!',
+    thumbClose: 'Almost there! Gently curl the other fingers in.',
+    thumbTry: 'Try raising your thumb up at chest height.',
+    wavePerfect: 'Awesome! Your wave looks clear and natural!',
+    waveOpen: 'Great open hand! Gently wave left and right.',
+    waveTry: 'Open all five fingers and wave gently.',
+    stopPerfect: 'Very clear! Hold your open palm facing forward.',
+    stopGood: 'Nice! Try keeping your hand flat and steady.',
+    stopTry: 'Open all five fingers toward the camera.',
+    pointPerfect: 'Spot on! Your index finger is very clear!',
+    pointClose: 'Almost there! Gently tuck the other fingers.',
+    pointTry: 'Slowly extend just your index finger.',
+    bothGood: 'Great! Both hands are clearly visible.',
+    bothTry: 'Bring your other hand into the camera view.',
+    tapPerfect: 'Wonderful! Both hands are close together.',
+    tapClose: 'Both hands visible! Move them closer together.',
+    tapTry: 'Show both hands in front of the camera.',
+    mouthPerfect: 'Lovely! Pinched fingertips near your mouth.',
+    mouthClose: 'Nice pinch! Lift your hand slightly higher.',
+    mouthTry: 'Gently pinch your fingertips and bring them near your mouth.',
+    cupGood: 'Great! Your curved hand looks just like holding a cup.',
+    cupTry: 'Curve your hand gently like a C shape.',
+    headGood: 'Very clear! Your hand is near your head/face.',
+    headTry: 'Raise your hand higher near your face or temple.',
+    bellyGood: 'Nice! Your hand is positioned near your stomach.',
+    bellyTry: 'Lower your hand toward your stomach area.',
+    chestGood: 'Great! Your hand is clearly visible at chest height.',
+    chestTry: 'Keep your hand near chest height so others can see clearly.'
+  },
+  ja: {
+    noHand: 'カメラのまえに てをだしてみましょう。',
+    thumbPerfect: 'とてもじょうず！おやゆびがはっきりみえます！',
+    thumbClose: 'おしい！ほかのゆびを かるくとじてみましょう。',
+    thumbTry: 'むねのまえで おやゆびを うえにたててみましょう。',
+    wavePerfect: 'すてき！やさしくてをふれています！',
+    waveOpen: 'きれいにひらいています！さゆうにふってみましょう。',
+    waveTry: '5ほんのゆびを ひらいて やさしくふってみましょう。',
+    stopPerfect: 'とてもわかりやすいです！てのひらを まえにむけてたもちましょう。',
+    stopGood: 'いいですね！まっすぐ ひらいてみましょう。',
+    stopTry: '5ほんのゆびを カメラにむけてひらきます。',
+    pointPerfect: 'ぴったり！ひとさしゆびが とてもはっきり！',
+    pointClose: 'おしい！ほかのゆびを かるくとじてみましょう。',
+    pointTry: 'ひとさしゆびを ゆっくり1ぽん のばしてみましょう。',
+    bothGood: 'ばっちり！りょうてがはっきりみえています。',
+    bothTry: 'もうかたほうの てものせてみましょう。',
+    tapPerfect: 'とてもじょうず！りょうてが いいきょりにあります。',
+    tapClose: 'りょうてがみえています！もうすこし ちかづけましょう。',
+    tapTry: 'りょうてを カメラのまえにだしてください。',
+    mouthPerfect: 'とてもきれい！くちのちかくで ゆびをすぼめています。',
+    mouthClose: 'いいかたち！もうすこし うえにあげてみましょう。',
+    mouthTry: 'ゆびさきをすぼめて くちのちかくへはこびましょう。',
+    cupGood: 'じょうず！こっぷをもつような やさしいかたちです。',
+    cupTry: 'Cのかたちに てをかるくまるめてみましょう。',
+    headGood: 'ばっちり！あたま・かおのたかさです。',
+    headTry: 'もうすこし うえ（かおのちかく）へ あげてみましょう。',
+    bellyGood: 'いいですね！おなかのいちにあります。',
+    bellyTry: 'てを おなかのたかさへ さげてみましょう。',
+    chestGood: 'とてもみやすい むねのたかさです！',
+    chestTry: 'むねのたかさで みやすくしてみましょう。'
+  }
+};
+
 /**
  * Đánh giá nhẹ nhàng mức độ khớp tư thế tay của người dùng với ký hiệu đang tập.
  * Trả về { score (0..100), hint, matched }.
  */
-export function evaluateHandPose(handPose, analyzedHands, isWaving) {
+export function evaluateHandPose(handPose, analyzedHands, isWaving, lang = 'vi') {
+  const h = POSE_HINTS[lang] || POSE_HINTS.vi;
   if (!analyzedHands || analyzedHands.length === 0) {
-    return {
-      score: 0,
-      matched: false,
-      hint: 'Đưa bàn tay vào trước camera để hệ thống nhìn thấy tay bạn nhé.'
-    };
+    return { score: 0, matched: false, hint: h.noHand };
   }
 
   const h1 = analyzedHands[0];
@@ -106,108 +199,70 @@ export function evaluateHandPose(handPose, analyzedHands, isWaving) {
   const lowZone = h1.palmCenterY > 0.55;
 
   switch (handPose) {
-    case 'thumb-up': {
+    case 'thumb-up':
       if (h1.thumbUp && !h1.fingers.middle && !h1.fingers.ring && !h1.fingers.pinky) {
-        return { score: 100, matched: true, hint: 'Tuyệt vời! Bạn đang giơ ngón cái rất rõ!' };
+        return { score: 100, matched: true, hint: h.thumbPerfect };
       }
-      if (h1.thumbUp) {
-        return { score: 75, matched: true, hint: 'Gần đúng rồi! Khép nhẹ các ngón còn lại nhé.' };
-      }
-      return { score: 30, matched: false, hint: 'Thử giơ ngón cái hướng lên trên ngang ngực nhé.' };
-    }
+      if (h1.thumbUp) return { score: 75, matched: true, hint: h.thumbClose };
+      return { score: 30, matched: false, hint: h.thumbTry };
 
-    case 'wave': {
-      if (h1.palmOpen && isWaving) {
-        return { score: 100, matched: true, hint: 'Đẹp lắm! Vẫy tay nhẹ nhàng rất rõ!' };
-      }
-      if (h1.palmOpen) {
-        return { score: 70, matched: false, hint: 'Bàn tay mở rất tốt! Vẫy nhẹ sang trái - phải nhé.' };
-      }
-      return { score: 35, matched: false, hint: 'Mở rộng 5 ngón tay rồi vẫy nhẹ nhé.' };
-    }
+    case 'wave':
+      if (h1.palmOpen && isWaving) return { score: 100, matched: true, hint: h.wavePerfect };
+      if (h1.palmOpen) return { score: 70, matched: false, hint: h.waveOpen };
+      return { score: 35, matched: false, hint: h.waveTry };
 
-    case 'stop': {
-      if (h1.palmOpen && !isWaving) {
-        return { score: 95, matched: true, hint: 'Rất rõ ràng! Giữ lòng bàn tay hướng ra trước.' };
-      }
-      if (h1.palmOpen) {
-        return { score: 80, matched: true, hint: 'Tốt lắm! Thử giữ tay mở đều nhé.' };
-      }
-      return { score: 35, matched: false, hint: 'Mở phẳng 5 ngón tay hướng ra trước camera nhé.' };
-    }
+    case 'stop':
+      if (h1.palmOpen && !isWaving) return { score: 95, matched: true, hint: h.stopPerfect };
+      if (h1.palmOpen) return { score: 80, matched: true, hint: h.stopGood };
+      return { score: 35, matched: false, hint: h.stopTry };
 
     case 'point-up':
     case 'point-self': {
       const onlyIndex = h1.fingers.index && !h1.fingers.middle && !h1.fingers.ring && !h1.fingers.pinky;
-      if (onlyIndex) {
-        return { score: 100, matched: true, hint: 'Chính xác! Ngón trỏ duỗi rất rõ!' };
-      }
-      if (h1.fingers.index) {
-        return { score: 65, matched: false, hint: 'Gần chuẩn rồi! Khép nhẹ các ngón khác lại nhé.' };
-      }
-      return { score: 30, matched: false, hint: 'Duỗi một ngón tay trỏ thật chậm nhé.' };
+      if (onlyIndex) return { score: 100, matched: true, hint: h.pointPerfect };
+      if (h1.fingers.index) return { score: 65, matched: false, hint: h.pointClose };
+      return { score: 30, matched: false, hint: h.pointTry };
     }
 
     case 'both-up':
-    case 'hug': {
-      if (hasTwoHands) {
-        return { score: 95, matched: true, hint: 'Rất tốt! Hệ thống đang thấy rõ cả hai tay của bạn.' };
-      }
-      return { score: 45, matched: false, hint: 'Hãy đưa thêm bàn tay còn lại vào khung hình nhé.' };
-    }
+    case 'hug':
+      if (hasTwoHands) return { score: 95, matched: true, hint: h.bothGood };
+      return { score: 45, matched: false, hint: h.bothTry };
 
-    case 'both-tap': {
+    case 'both-tap':
       if (hasTwoHands) {
         const closeTogether = Math.hypot(h1.palmCenterX - h2.palmCenterX, h1.palmCenterY - h2.palmCenterY) < 0.34;
-        if (closeTogether) {
-          return { score: 100, matched: true, hint: 'Tuyệt lắm! Hai tay chạm gần nhau rất đúng nhịp.' };
-        }
-        return { score: 70, matched: false, hint: 'Đã thấy cả hai tay! Đưa hai tay lại gần nhau hơn nhé.' };
+        if (closeTogether) return { score: 100, matched: true, hint: h.tapPerfect };
+        return { score: 70, matched: false, hint: h.tapClose };
       }
-      return { score: 40, matched: false, hint: 'Giơ cả hai bàn tay trước camera để thực hiện động tác này.' };
-    }
+      return { score: 40, matched: false, hint: h.tapTry };
 
-    case 'to-mouth': {
-      if (h1.pinched && highZone) {
-        return { score: 95, matched: true, hint: 'Rất đẹp! Các đầu ngón chụm gần vùng miệng rất rõ.' };
-      }
-      if (h1.pinched) {
-        return { score: 70, matched: false, hint: 'Đầu ngón chụm tốt rồi! Đưa nhẹ tay lên cao gần miệng nhé.' };
-      }
-      return { score: 35, matched: false, hint: 'Chụm nhẹ 5 đầu ngón tay lại rồi đưa lên gần miệng nhé.' };
-    }
+    case 'to-mouth':
+      if (h1.pinched && highZone) return { score: 95, matched: true, hint: h.mouthPerfect };
+      if (h1.pinched) return { score: 70, matched: false, hint: h.mouthClose };
+      return { score: 35, matched: false, hint: h.mouthTry };
 
-    case 'cup': {
+    case 'cup':
       if (h1.extendedCount >= 1 && h1.extendedCount <= 4 && !h1.palmOpen && chestZone) {
-        return { score: 88, matched: true, hint: 'Tốt lắm! Tay cong như cầm cốc rất tự nhiên.' };
+        return { score: 88, matched: true, hint: h.cupGood };
       }
-      return { score: 45, matched: false, hint: 'Khép nhẹ bàn tay cong hình chữ C như đang cầm cốc nhé.' };
-    }
+      return { score: 45, matched: false, hint: h.cupTry };
 
     case 'head':
-    case 'face': {
-      if (highZone) {
-        return { score: 90, matched: true, hint: 'Rất rõ! Vị trí tay đang ở vùng mặt/đầu.' };
-      }
-      return { score: 40, matched: false, hint: 'Đưa tay cao hơn lên gần vùng mặt hoặc thái dương nhé.' };
-    }
+    case 'face':
+      if (highZone) return { score: 90, matched: true, hint: h.headGood };
+      return { score: 40, matched: false, hint: h.headTry };
 
-    case 'belly': {
-      if (lowZone) {
-        return { score: 90, matched: true, hint: 'Tốt lắm! Tay đang đặt đúng vùng bụng.' };
-      }
-      return { score: 45, matched: false, hint: 'Hạ tay xuống ngang vùng bụng để camera dễ nhìn nhé.' };
-    }
+    case 'belly':
+      if (lowZone) return { score: 90, matched: true, hint: h.bellyGood };
+      return { score: 45, matched: false, hint: h.bellyTry };
 
     case 'neck':
     case 'chest':
     case 'circle-chest':
-    default: {
-      if (chestZone) {
-        return { score: 85, matched: true, hint: 'Rất tốt! Tay đang ở vị trí ngực/cổ rất dễ nhìn.' };
-      }
-      return { score: 50, matched: false, hint: 'Giữ bàn tay ngang ngực để người đối diện nhìn rõ nhé.' };
-    }
+    default:
+      if (chestZone) return { score: 85, matched: true, hint: h.chestGood };
+      return { score: 50, matched: false, hint: h.chestTry };
   }
 }
 

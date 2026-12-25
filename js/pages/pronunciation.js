@@ -6,8 +6,8 @@ import { playSample, stopAllAudio, isSpeechSupported } from '../shared/audio.js'
 import { createMirrorController } from '../shared/mirror.js';
 import { createRecorderController } from '../shared/recorder.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { applyDisplayPreferences, getLangMeta, t } from '../shared/i18n.js';
-import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
+import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
+import { lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 
@@ -66,11 +66,11 @@ const recorder = createRecorderController({
     playbackBtn.disabled = recording || !hasRecording;
 
     if (recording) {
-      setStatus('Đang lắng nghe giọng bạn... Nói xong bấm "Dừng thu" nhé!', 'warn');
+      setStatus(t(activeLang, 'statusListening'), 'warn');
     } else if (state === 'recorded') {
-      setStatus('Thu âm xong rồi! Bạn bấm "Nghe lại" để nghe giọng của mình nhé.', 'success');
+      setStatus(t(activeLang, 'statusRecorded'), 'success');
     } else if (state === 'playing') {
-      setStatus('Đang phát lại giọng của bạn...', 'info');
+      setStatus(t(activeLang, 'statusPlayingBack'), 'info');
     }
   }
 });
@@ -233,7 +233,7 @@ function renderIllustration(item) {
       createEl('span', { className: 'visual-box__emoji', 'aria-hidden': 'true', text: item.emoji || '💬' })
     );
   }
-  illustrationBoxEl.appendChild(createEl('span', { className: 'visual-box__caption', text: 'Hình minh họa' }));
+  illustrationBoxEl.appendChild(createEl('span', { className: 'visual-box__caption', text: t(activeLang, 'illustrationCaption') }));
 }
 
 function renderMouthVisual(item) {
@@ -274,60 +274,42 @@ function renderCurrentLesson() {
 
   lessonCueEl.textContent = item.cue || '';
   audioSourceHintEl.textContent = item.audio
-    ? 'Giọng thu âm mẫu'
-    : (isSpeechSupported() ? 'Giọng đọc tiếng Việt (dự phòng)' : 'Chế độ xem khẩu hình');
+    ? t(activeLang, 'voiceFileHint')
+    : settings.voiceMode === 'device'
+      ? (isSpeechSupported() ? t(activeLang, 'voiceDeviceHint') : t(activeLang, 'voiceNoneHint'))
+      : t(activeLang, 'voiceAiHint');
 
   renderIllustration(item);
   renderMouthVisual(item);
-  updateTranslation(item);
+  updatePhoneticHint(item);
   setStatus('');
 
   prevBtn.disabled = currentItemIndex === 0;
   nextBtn.disabled = currentItemIndex >= level.items.length - 1;
 }
 
-async function updateTranslation(item) {
+async function updatePhoneticHint(item) {
   const seq = ++translationSeq;
   currentTranslation = { text: '', audioUrl: null };
 
-  if (!settings.enableLearningApi || activeLang === 'vi' || !item?.text) {
+  // Toàn bộ bài tập EN / JA đã có sẵn nội dung bản địa hóa 100%.
+  // Chỉ tra thêm phiên âm IPA khi ở chế độ English và bật API miễn phí.
+  if (!settings.enableLearningApi || activeLang !== 'en' || !item?.text) {
     translationBoxEl.hidden = true;
     return;
   }
 
+  const dic = await lookupEnglishPhonetic(item.speakText || item.text);
+  if (seq !== translationSeq || !dic.ok || !dic.phonetic) {
+    translationBoxEl.hidden = true;
+    return;
+  }
+
+  currentTranslation.text = item.speakText || item.text;
+  currentTranslation.audioUrl = dic.audioUrl || null;
+  translatedWordEl.textContent = item.text;
+  translatedIpaEl.textContent = `IPA: ${dic.phonetic}`;
   translationBoxEl.hidden = false;
-  translatedWordEl.textContent = `Đang dịch sang ${activeLangMeta.label}...`;
-  translatedIpaEl.textContent = '';
-
-  const tr = await translateVietnamese(item.speakText || item.text, activeLang);
-  if (seq !== translationSeq) {
-    return;
-  }
-
-  if (!tr.ok) {
-    translatedWordEl.textContent = `Chưa kết nối dịch (${activeLangMeta.short})`;
-    translatedIpaEl.textContent = 'Cần mạng lần đầu để lưu đệm bản dịch.';
-    return;
-  }
-
-  currentTranslation.text = tr.text;
-  translatedWordEl.textContent = `${activeLangMeta.short}: ${tr.text}`;
-
-  if (activeLang === 'en') {
-    const dic = await lookupEnglishPhonetic(tr.text);
-    if (seq !== translationSeq) {
-      return;
-    }
-    if (dic.ok) {
-      currentTranslation.audioUrl = dic.audioUrl || null;
-      translatedIpaEl.textContent = dic.phonetic
-        ? `IPA: ${dic.phonetic}`
-        : (tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory');
-      return;
-    }
-  }
-
-  translatedIpaEl.textContent = tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory Free API';
 }
 
 async function handleListen() {
@@ -343,12 +325,13 @@ async function handleListen() {
   if (svg) {
     svg.classList.add('is-speaking');
   }
-  setStatus(`Đang đọc mẫu "${item.text}" (${currentSpeed}x)...`, 'info');
+  setStatus(`${t(activeLang, 'statusSamplePlaying')} "${item.text}" (${currentSpeed}x)...`, 'info');
 
   const result = await playSample({
     text: item.speakText || item.text,
     audioUrl: item.audio,
-    rate: currentSpeed
+    rate: currentSpeed,
+    lang: activeLangMeta.speechLang
   });
 
   if (svg) {
@@ -356,9 +339,9 @@ async function handleListen() {
   }
 
   if (result.source === 'none') {
-    setStatus('Thiết bị chưa có giọng đọc tự động. Người đồng hành hãy đọc mẫu thật chậm cùng người tập nhé!', 'warn');
+    setStatus(t(activeLang, 'statusNoVoice'), 'warn');
   } else if (!result.stopped) {
-    setStatus('Tới lượt bạn rồi! Bấm "Thu âm" và nói theo nhé.', 'success');
+    setStatus(t(activeLang, 'statusYourTurn'), 'success');
   }
 }
 
@@ -458,14 +441,49 @@ nextBtn.addEventListener('click', () => {
   }
 });
 
+function applyPronunciationLocale(baseLevels, baseMethodology, bundle) {
+  const loc = bundle?.pronunciation;
+  if (!loc) {
+    return { levels: baseLevels, methodology: baseMethodology };
+  }
+  const mergedLevels = baseLevels.map((lv) => {
+    const lvLoc = loc.levels?.[lv.id];
+    const mergedItems = (lv.items || []).map((item) => {
+      const itLoc = loc.items?.[item.id];
+      return itLoc ? { ...item, ...itLoc } : item;
+    });
+    return {
+      ...lv,
+      title: lvLoc?.title || lv.title,
+      shortTitle: lvLoc?.shortTitle || lv.shortTitle,
+      items: mergedItems
+    };
+  });
+  return {
+    levels: mergedLevels,
+    methodology: loc.methodology || baseMethodology
+  };
+}
+
 async function init() {
   renderSpeedButtons();
   registerServiceWorker();
 
   try {
-    const data = await fetchLocalJson('data/pronunciation.json');
-    levels = Array.isArray(data.levels) ? data.levels : [];
-    renderScienceNote(scienceNoteContainerEl, data.methodology);
+    const [data, bundle] = await Promise.all([
+      fetchLocalJson('data/pronunciation.json'),
+      loadLocalizedData(activeLang)
+    ]);
+    const localized = applyPronunciationLocale(
+      Array.isArray(data.levels) ? data.levels : [],
+      data.methodology,
+      bundle
+    );
+    levels = localized.levels;
+    renderScienceNote(scienceNoteContainerEl, localized.methodology, {
+      tipsHeading: t(activeLang, 'scienceTipsHeading'),
+      sourcesHeading: t(activeLang, 'scienceSourcesHeading')
+    });
     const savedIndex = levels.findIndex((lv) => lv.id === settings.lastPronounceLevel);
     currentLevelIndex = savedIndex >= 0 ? savedIndex : 0;
     renderLevelTabs();

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="48 ký hiệu tay sinh hoạt thiết yếu với chế độ chạy chậm tự lặp lại, gương soi camera trước và nhận diện tay thời gian thực.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -65,7 +65,7 @@
       <article class="sign-card">
         <div class="sign-card__top">
           <span id="signGroupBadge" class="sign-card__group">Chào hỏi - Cảm ơn</span>
-          <span class="field__hint">Tự lặp lại (loop)</span>
+          <span class="field__hint" data-i18n="loopHint">Tự lặp lại (loop)</span>
         </div>
 
         <h2 id="signTitle" class="sign-card__title">Xin chào</h2>
@@ -110,7 +110,7 @@
           <h2 class="mirror-panel__label" data-i18n="mirrorTitle">Gương soi của bạn</h2>
           <div class="mirror-panel__btns">
             <button type="button" id="handTrackToggleBtn" class="big-btn big-btn--compact big-btn--soft-green" aria-pressed="false">
-              <span>Nhận diện tay</span>
+              <span data-i18n="handTrackBtn">Nhận diện tay</span>
             </button>
             <button type="button" id="closeMirrorBtn" class="big-btn big-btn--compact" data-i18n="closeMirror">Tắt gương</button>
           </div>
@@ -123,13 +123,13 @@
               <circle cx="12" cy="8" r="4"></circle>
               <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"></path>
             </svg>
-            <p>Hình ảnh camera chỉ xử lý trực tiếp trên thiết bị của bạn, không lưu và không gửi đi đâu.</p>
+            <p data-i18n="mirrorPrivacy">Hình ảnh camera chỉ xử lý trực tiếp trên thiết bị của bạn, không lưu và không gửi đi đâu.</p>
           </div>
         </div>
 
         <div id="handFeedbackBox" class="hand-feedback" hidden aria-live="polite">
           <div class="hand-feedback__top">
-            <span id="handCountBadge" class="hand-count-badge">Chưa thấy tay</span>
+            <span id="handCountBadge" class="hand-count-badge" data-i18n="noHandDetected">Chưa thấy tay</span>
             <span id="poseScoreText" class="pose-score-text">0%</span>
           </div>
 
@@ -137,17 +137,17 @@
             <div id="poseMeterFill" class="pose-meter__fill"></div>
           </div>
 
-          <p id="handFeedbackHint" class="hand-feedback__hint">Bật "Nhận diện tay" để theo dõi khẩu hình tay trực tiếp nhé.</p>
+          <p id="handFeedbackHint" class="hand-feedback__hint" data-i18n="handStartHint">Bật "Nhận diện tay" để theo dõi khẩu hình tay trực tiếp nhé.</p>
 
           <div class="finger-pills" aria-label="Trạng thái 5 ngón tay">
-            <span class="finger-pill" data-finger="thumb">Cái</span>
-            <span class="finger-pill" data-finger="index">Trỏ</span>
-            <span class="finger-pill" data-finger="middle">Giữa</span>
-            <span class="finger-pill" data-finger="ring">Áp út</span>
-            <span class="finger-pill" data-finger="pinky">Út</span>
+            <span class="finger-pill" data-finger="thumb" data-i18n="fingerThumb">Cái</span>
+            <span class="finger-pill" data-finger="index" data-i18n="fingerIndex">Trỏ</span>
+            <span class="finger-pill" data-finger="middle" data-i18n="fingerMiddle">Giữa</span>
+            <span class="finger-pill" data-finger="ring" data-i18n="fingerRing">Áp út</span>
+            <span class="finger-pill" data-finger="pinky" data-i18n="fingerPinky">Út</span>
           </div>
 
-          <p class="field__hint hand-privacy-note">AI nhận diện chạy ngay trong trình duyệt (MediaPipe Hands), không gửi ảnh/video lên mạng.</p>
+          <p class="field__hint hand-privacy-note" data-i18n="handPrivacyNote">AI nhận diện chạy ngay trong trình duyệt (MediaPipe Hands), không gửi ảnh/video lên mạng.</p>
         </div>
       </aside>
     </section>
@@ -168,14 +168,14 @@
     </div>
 
     <section class="sign-list-section" aria-label="Danh sách ký hiệu">
-      <h2 class="sign-list-section__title">Chọn nhanh ký hiệu</h2>
+      <h2 class="sign-list-section__title" data-i18n="quickPickTitle">Chọn nhanh ký hiệu</h2>
       <div id="signGrid" class="sign-grid"></div>
     </section>
 
     <div id="scienceNoteContainer"></div>
 
     <p class="medical-note">
-      <strong>Lưu ý chuyên môn:</strong> Bộ ký hiệu sinh hoạt mang tính hỗ trợ giao tiếp gia đình tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia ngôn ngữ ký hiệu.
+      <strong data-i18n="medicalNoteLabel">Lưu ý chuyên môn:</strong> <span data-i18n="medicalNoteSign">Bộ ký hiệu sinh hoạt mang tính hỗ trợ giao tiếp gia đình tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia ngôn ngữ ký hiệu.</span>
     </p>
   </main>
 

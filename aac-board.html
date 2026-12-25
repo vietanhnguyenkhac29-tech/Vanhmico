@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="Bảng giao tiếp chạm AAC gồm 48 thẻ từ cốt lõi và sinh hoạt màu pastel, thanh ghép câu có giọng đọc và chế độ Người đồng hành thêm ảnh thật.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -42,7 +42,7 @@
               <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
               <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
             </svg>
-            <span id="companionLockText" class="companion-lock__text">Giữ 3s</span>
+            <span id="companionLockText" class="companion-lock__text" data-i18n="hold3s">Giữ 3s</span>
           </span>
         </button>
       </div>
@@ -78,10 +78,10 @@
 
     <!-- Thanh công cụ Chế độ Người đồng hành -->
     <section id="companionToolbar" class="companion-toolbar" hidden aria-label="Quản lý thẻ giao tiếp">
-      <span class="companion-toolbar__info">Đang mở Chế độ Người đồng hành</span>
+      <span class="companion-toolbar__info" data-i18n="companionToolbarTitle">Đang mở Chế độ Người đồng hành</span>
       <div class="companion-toolbar__actions">
-        <button type="button" id="openAddCardBtn" class="big-btn big-btn--compact big-btn--primary">+ Thêm thẻ ảnh thật</button>
-        <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact">Khóa lại</button>
+        <button type="button" id="openAddCardBtn" class="big-btn big-btn--compact big-btn--primary" data-i18n="addCustomCardBtn">+ Thêm thẻ ảnh thật</button>
+        <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact" data-i18n="lockAgainBtn">Khóa lại</button>
       </div>
     </section>
 
@@ -96,7 +96,7 @@
     <div id="scienceNoteContainer"></div>
 
     <p class="medical-note">
-      <strong>Lưu ý chuyên môn:</strong> Bảng giao tiếp AAC hỗ trợ diễn đạt nhu cầu hằng ngày tại nhà, không thay thế tư vấn của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Thẻ ảnh thật người nhà tự thêm chỉ được lưu cục bộ ngay trong trình duyệt (IndexedDB).
+      <strong data-i18n="medicalNoteLabel">Lưu ý chuyên môn:</strong> <span data-i18n="medicalNoteAac">Bảng giao tiếp AAC hỗ trợ diễn đạt nhu cầu hằng ngày tại nhà, không thay thế tư vấn của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Thẻ ảnh thật người nhà tự thêm chỉ được lưu cục bộ ngay trong trình duyệt (IndexedDB).</span>
     </p>
   </main>
 

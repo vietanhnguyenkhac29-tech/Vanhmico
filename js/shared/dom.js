@@ -85,7 +85,11 @@ export function isSafeLocalMediaUrl(url) {
 /**
  * Render khung Cơ sở khoa học thu gọn từ trường methodology của file JSON (chống XSS).
  */
-export function renderScienceNote(container, methodology) {
+export function renderScienceNote(
+  container,
+  methodology,
+  { tipsHeading = 'Gợi ý thực hành cho người đồng hành:', sourcesHeading = 'Nguồn tham khảo khoa học:' } = {}
+) {
   if (!container || !methodology || typeof methodology !== 'object') {
     return;
   }
@@ -96,7 +100,7 @@ export function renderScienceNote(container, methodology) {
   }
 
   if (Array.isArray(methodology.tips) && methodology.tips.length > 0) {
-    const tipsTitle = createEl('strong', { text: 'Gợi ý thực hành cho người đồng hành:' });
+    const tipsTitle = createEl('strong', { text: tipsHeading });
     const list = createEl('ul', { className: 'science-note__list' });
     methodology.tips.forEach((tip) => {
       list.appendChild(createEl('li', { text: tip }));
@@ -107,7 +111,7 @@ export function renderScienceNote(container, methodology) {
 
   if (Array.isArray(methodology.sources) && methodology.sources.length > 0) {
     const srcWrap = createEl('div', { className: 'science-note__sources' });
-    srcWrap.appendChild(createEl('strong', { text: 'Nguồn tham khảo khoa học:' }));
+    srcWrap.appendChild(createEl('strong', { text: sourcesHeading }));
     methodology.sources.forEach((src) => {
       srcWrap.appendChild(createEl('span', { text: `• ${src}` }));
     });

@@ -1,13 +1,13 @@
 /**
- * VANHMICO - Đa ngôn ngữ (Tiếng Việt / English / 日本語) & Áp dụng cài đặt hiển thị
- * Mặc định là Tiếng Việt (giữ nguyên toàn bộ trải nghiệm gốc).
- * Khi chuyển sang EN hoặc JA, giao diện đổi mượt và hỗ trợ dịch/học thêm từ mới.
+ * VANHMICO - Hệ thống đa ngôn ngữ hoàn chỉnh (Tiếng Việt / English / 日本語)
+ * Áp dụng đồng bộ cho giao diện, toàn bộ 156 bài tập, giải nghĩa, hướng dẫn,
+ * phản hồi AI nhận diện tay và thông báo.
  */
 
 export const LANG_META = Object.freeze({
-  vi: { code: 'vi', speechLang: 'vi-VN', label: 'Tiếng Việt', short: 'VI', targetPair: null },
-  en: { code: 'en', speechLang: 'en-US', label: 'English', short: 'EN', targetPair: 'vi|en' },
-  ja: { code: 'ja', speechLang: 'ja-JP', label: '日本語', short: 'JA', targetPair: 'vi|ja' }
+  vi: { code: 'vi', speechLang: 'vi-VN', ttsLang: 'vi', label: 'Tiếng Việt', short: 'VI' },
+  en: { code: 'en', speechLang: 'en-US', ttsLang: 'en', label: 'English', short: 'EN' },
+  ja: { code: 'ja', speechLang: 'ja-JP', ttsLang: 'ja', label: '日本語', short: 'JA' }
 });
 
 export const UI_STRINGS = Object.freeze({
@@ -23,16 +23,18 @@ export const UI_STRINGS = Object.freeze({
     modAacDesc: '48 thẻ từ cốt lõi & sinh hoạt để ghép câu dễ dàng',
     installBtn: 'Cài ứng dụng ra màn hình chính',
     hold3s: 'Giữ 3s',
+    unlocked: 'Đã mở',
     backHome: 'Trang chủ',
     mirror: 'Gương soi',
     closeMirror: 'Tắt gương',
+    mirrorTitle: 'Gương soi của bạn',
+    mirrorPrivacy: 'Hình ảnh camera chỉ xử lý trực tiếp trên thiết bị của bạn, không lưu và không gửi đi đâu.',
     listen: 'Nghe mẫu',
     record: 'Thu âm',
     stopRecord: 'Dừng thu',
     playback: 'Nghe lại',
     speedSlow06: 'Chậm (0.6x)',
     speedNormal10: 'Thường (1.0x)',
-    mirrorTitle: 'Gương soi của bạn',
     prevLesson: 'Bài trước',
     nextLesson: 'Bài tiếp',
     prevSign: 'Ký hiệu trước',
@@ -40,17 +42,90 @@ export const UI_STRINGS = Object.freeze({
     listenWord: 'Nghe từ',
     pause: 'Tạm dừng',
     resume: 'Tiếp tục',
+    loopHint: 'Tự lặp lại (loop)',
+    beatLabel: 'Nhịp',
+    tipPrefix: 'Mẹo nhỏ:',
+    quickPickTitle: 'Chọn nhanh ký hiệu',
+    illustrationCaption: 'Hình minh họa',
+    mouthCaption: 'Khẩu hình mẫu',
+    voiceAiHint: 'Giọng AI rõ tự nhiên',
+    voiceDeviceHint: 'Giọng đọc thiết bị',
+    voiceFileHint: 'Giọng thu âm mẫu',
+    voiceNoneHint: 'Chế độ xem khẩu hình',
     speakSentence: 'Đọc cả câu',
     undoOne: 'Lùi 1',
     clearAll: 'Xóa hết',
     sentencePlaceholder: 'Chạm vào thẻ hình bên dưới để ghép câu...',
+    companionToolbarTitle: 'Đang mở Chế độ Người đồng hành',
+    addCustomCardBtn: '+ Thêm thẻ ảnh thật',
+    lockAgainBtn: 'Khóa lại',
+    customBadge: 'Ảnh thật',
+    emptyCategory: 'Chưa có thẻ nào trong nhóm này.',
+    handTrackBtn: 'Nhận diện tay',
+    handTrackStopBtn: 'Tắt nhận diện',
+    noHandDetected: 'Chưa thấy tay',
+    oneHandDetected: 'Đã thấy 1 tay',
+    twoHandsDetected: 'Đã thấy 2 tay',
+    handStartHint: 'Bấm "Nhận diện tay" để vẽ khung xương và xem phản hồi trực tiếp nhé.',
+    handPausedHint: 'Đã tạm tắt nhận diện tay. Bạn vẫn có thể soi Gương bình thường.',
+    handPrivacyNote: 'AI nhận diện chạy ngay trong trình duyệt, không gửi ảnh/video lên mạng.',
+    fingerThumb: 'Cái',
+    fingerIndex: 'Trỏ',
+    fingerMiddle: 'Giữa',
+    fingerRing: 'Áp út',
+    fingerPinky: 'Út',
     settingsTitle: 'Cài đặt & Chế độ Người đồng hành',
+    settingsHint: 'Mọi cài đặt được lưu ngay trên trình duyệt này, không gửi đi bất kỳ đâu.',
+    settingsLangTitle: 'Ngôn ngữ giao diện & toàn bộ bài tập',
+    settingsLangHint: 'Khi chọn English hoặc 日本語, toàn bộ bài tập phát âm, ký hiệu tay, thẻ AAC và giải nghĩa đều chuyển đồng bộ.',
+    settingsVoiceTitle: 'Chất lượng giọng đọc (Voice)',
+    voiceModeAi: 'AI tự nhiên',
+    voiceModeDevice: 'Giọng thiết bị',
+    settingsVoiceHint: 'Giọng AI giúp tiếng Việt, Anh, Nhật rõ chữ và ít rè hơn (cần mạng; mất mạng sẽ tự chuyển về giọng thiết bị tốt nhất).',
+    settingsSpeedTitle: 'Tốc độ đọc mặc định',
+    settingsDisplayTitle: 'Hiển thị & Trợ năng',
+    settingsFontSize: 'Cỡ chữ',
+    fontNormal: 'Vừa',
+    fontLarge: 'Lớn',
+    fontXLarge: 'Rất lớn',
+    settingsBg: 'Ảnh nền Shenhe pastel',
+    settingsContrast: 'Tương phản cao',
+    settingsReduceMotion: 'Giảm chuyển động',
+    settingsAutoSpeak: 'Tự đọc khi chạm thẻ AAC',
+    settingsApi: 'API Dịch & IPA miễn phí',
+    optOn: 'Bật',
+    optOff: 'Tắt',
+    settingsGalleryTitle: 'Bộ ảnh Shenhe (Avatar / PC / Điện thoại)',
+    downloadAvatar: 'Tải Avatar',
+    downloadPc: 'Tải nền PC',
+    downloadMobile: 'Tải nền Mobile',
+    settingsDataTitle: 'Dữ liệu & Offline',
+    settingsClearCache: 'Xóa đệm dịch',
     settingsDone: 'Hoàn tất',
     settingsReset: 'Khôi phục cài đặt mặc định',
-    translateLabel: 'Dịch & học thêm',
+    scienceTipsHeading: 'Gợi ý thực hành cho người đồng hành:',
+    scienceSourcesHeading: 'Nguồn tham khảo khoa học:',
+    medicalNoteLabel: 'Lưu ý chuyên môn:',
     medicalNoteHome:
       'VANHMICO là công cụ hỗ trợ luyện tập và giao tiếp tại nhà, không thay thế phác đồ chẩn đoán hoặc điều trị của bác sĩ và chuyên gia âm ngữ trị liệu. Mọi hình ảnh, âm thanh thu âm đều được xử lý và lưu cục bộ ngay trên thiết bị của bạn.',
-    medicalNoteLabel: 'Lưu ý chuyên môn:'
+    medicalNotePronounce:
+      'Đây là công cụ hỗ trợ luyện tập tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Hãy nghỉ ngắn nếu cảm thấy mỏi miệng hoặc mệt.',
+    medicalNoteSign:
+      'Bộ ký hiệu sinh hoạt mang tính hỗ trợ giao tiếp gia đình tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia ngôn ngữ ký hiệu.',
+    medicalNoteAac:
+      'Bảng giao tiếp AAC hỗ trợ diễn đạt nhu cầu hằng ngày tại nhà, không thay thế tư vấn của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Thẻ ảnh thật người nhà tự thêm chỉ được lưu cục bộ ngay trên thiết bị.',
+    toastSaved: 'Đã lưu cài đặt',
+    toastReset: 'Đã khôi phục cài đặt mặc định',
+    toastCacheCleared: 'Đã xóa bộ nhớ đệm bản dịch',
+    toastHold3s: 'Nhấn giữ đủ 3 giây để mở cài đặt nhé',
+    toastCompanionOpen: 'Đã mở Chế độ Người đồng hành',
+    toastCompanionClosed: 'Đã khóa Chế độ Người đồng hành',
+    statusListening: 'Đang lắng nghe giọng bạn... Nói xong bấm "Dừng thu" nhé!',
+    statusRecorded: 'Thu âm xong rồi! Bạn bấm "Nghe lại" để nghe giọng của mình nhé.',
+    statusPlayingBack: 'Đang phát lại giọng của bạn...',
+    statusSamplePlaying: 'Đang đọc mẫu',
+    statusYourTurn: 'Tới lượt bạn rồi! Bấm "Thu âm" và nói theo nhé.',
+    statusNoVoice: 'Chưa có giọng đọc phù hợp trên thiết bị. Hãy bật mạng dùng Giọng AI hoặc đọc mẫu cùng người tập nhé!'
   },
   en: {
     brandTagline: 'Gentle communication companion',
@@ -64,16 +139,18 @@ export const UI_STRINGS = Object.freeze({
     modAacDesc: '48 core & daily cards to build and speak sentences easily',
     installBtn: 'Install app to home screen',
     hold3s: 'Hold 3s',
+    unlocked: 'Unlocked',
     backHome: 'Home',
     mirror: 'Mirror',
     closeMirror: 'Close mirror',
+    mirrorTitle: 'Your mirror',
+    mirrorPrivacy: 'Camera frames stay private on your device and are never saved or uploaded.',
     listen: 'Listen',
     record: 'Record',
     stopRecord: 'Stop',
     playback: 'Play back',
     speedSlow06: 'Slow (0.6x)',
     speedNormal10: 'Normal (1.0x)',
-    mirrorTitle: 'Your mirror',
     prevLesson: 'Previous',
     nextLesson: 'Next',
     prevSign: 'Previous',
@@ -81,17 +158,90 @@ export const UI_STRINGS = Object.freeze({
     listenWord: 'Hear word',
     pause: 'Pause',
     resume: 'Resume',
+    loopHint: 'Auto-looping',
+    beatLabel: 'Beat',
+    tipPrefix: 'Tip:',
+    quickPickTitle: 'Quick pick signs',
+    illustrationCaption: 'Illustration',
+    mouthCaption: 'Mouth guide',
+    voiceAiHint: 'Clear AI voice',
+    voiceDeviceHint: 'Device voice',
+    voiceFileHint: 'Recorded voice',
+    voiceNoneHint: 'Visual guide mode',
     speakSentence: 'Speak all',
     undoOne: 'Undo',
     clearAll: 'Clear',
     sentencePlaceholder: 'Tap picture cards below to build a sentence...',
+    companionToolbarTitle: 'Companion Mode unlocked',
+    addCustomCardBtn: '+ Add photo card',
+    lockAgainBtn: 'Lock',
+    customBadge: 'Photo card',
+    emptyCategory: 'No cards in this group yet.',
+    handTrackBtn: 'Hand tracking',
+    handTrackStopBtn: 'Stop tracking',
+    noHandDetected: 'No hand yet',
+    oneHandDetected: '1 hand detected',
+    twoHandsDetected: '2 hands detected',
+    handStartHint: 'Tap "Hand tracking" to see your live hand skeleton and gentle feedback.',
+    handPausedHint: 'Hand tracking paused. You can still use the mirror normally.',
+    handPrivacyNote: 'Hand AI runs locally inside your browser and never uploads video.',
+    fingerThumb: 'Thumb',
+    fingerIndex: 'Index',
+    fingerMiddle: 'Middle',
+    fingerRing: 'Ring',
+    fingerPinky: 'Pinky',
     settingsTitle: 'Settings & Companion Mode',
+    settingsHint: 'All preferences stay stored locally in your browser.',
+    settingsLangTitle: 'App & exercise language',
+    settingsLangHint: 'Switching language updates every lesson, sign guide, AAC card, and explanation together.',
+    settingsVoiceTitle: 'Voice quality',
+    voiceModeAi: 'Clear AI voice',
+    voiceModeDevice: 'Device voice',
+    settingsVoiceHint: 'AI voice sounds clearer for Vietnamese, English & Japanese (falls back offline automatically).',
+    settingsSpeedTitle: 'Default playback speed',
+    settingsDisplayTitle: 'Display & Accessibility',
+    settingsFontSize: 'Text size',
+    fontNormal: 'Normal',
+    fontLarge: 'Large',
+    fontXLarge: 'Extra large',
+    settingsBg: 'Shenhe pastel backdrop',
+    settingsContrast: 'High contrast',
+    settingsReduceMotion: 'Reduce motion',
+    settingsAutoSpeak: 'Speak on AAC card tap',
+    settingsApi: 'Free dictionary / IPA hints',
+    optOn: 'On',
+    optOff: 'Off',
+    settingsGalleryTitle: 'Shenhe Wallpapers (Avatar / PC / Mobile)',
+    downloadAvatar: 'Save Avatar',
+    downloadPc: 'Save PC',
+    downloadMobile: 'Save Mobile',
+    settingsDataTitle: 'Data & Offline',
+    settingsClearCache: 'Clear cache',
     settingsDone: 'Done',
     settingsReset: 'Reset to default settings',
-    translateLabel: 'Translate & learn',
+    scienceTipsHeading: 'Tips for caregivers & partners:',
+    scienceSourcesHeading: 'Scientific references:',
+    medicalNoteLabel: 'Clinical note:',
     medicalNoteHome:
       'VANHMICO is a home practice and communication support tool, not a replacement for professional medical or speech-language therapy plans. All recordings and camera views stay private on your device.',
-    medicalNoteLabel: 'Clinical note:'
+    medicalNotePronounce:
+      'This tool supports home practice and does not replace care from doctors or speech-language pathologists. Take short breaks whenever tired.',
+    medicalNoteSign:
+      'These everyday signs support home communication and do not replace professional sign-language instruction or clinical plans.',
+    medicalNoteAac:
+      'This AAC board supports daily expression at home and does not replace clinical guidance. Custom photo cards are stored strictly on your device.',
+    toastSaved: 'Settings saved',
+    toastReset: 'Default settings restored',
+    toastCacheCleared: 'Translation cache cleared',
+    toastHold3s: 'Hold for 3 seconds to unlock settings',
+    toastCompanionOpen: 'Companion Mode unlocked',
+    toastCompanionClosed: 'Companion Mode locked',
+    statusListening: 'Listening... Tap "Stop" when finished!',
+    statusRecorded: 'Saved! Tap "Play back" to hear your voice.',
+    statusPlayingBack: 'Playing back your recording...',
+    statusSamplePlaying: 'Speaking model',
+    statusYourTurn: 'Your turn! Tap "Record" and try saying it.',
+    statusNoVoice: 'No matching voice found on this device. Switch to AI voice online or model aloud together!'
   },
   ja: {
     brandTagline: 'やさしいコミュニケーション支援',
@@ -105,16 +255,18 @@ export const UI_STRINGS = Object.freeze({
     modAacDesc: '48のカードでぶんをつくっておんせいによみあげ',
     installBtn: 'ホームがめんについか',
     hold3s: '3びょう',
+    unlocked: 'かいじょちゅう',
     backHome: 'ホーム',
     mirror: 'かがみ',
     closeMirror: 'とじる',
+    mirrorTitle: 'あなたのかがみ',
+    mirrorPrivacy: 'カメラのがぞうはたんまつないのみでしょりされ、ほぞんやそうしんはされません。',
     listen: 'きく',
     record: 'ろくおん',
     stopRecord: 'とめる',
     playback: 'さいせい',
     speedSlow06: 'ゆっくり (0.6x)',
     speedNormal10: 'ふつう (1.0x)',
-    mirrorTitle: 'あなたの かがみ',
     prevLesson: 'まえへ',
     nextLesson: 'つぎへ',
     prevSign: 'まえへ',
@@ -122,17 +274,90 @@ export const UI_STRINGS = Object.freeze({
     listenWord: 'よみあげ',
     pause: 'いちじていし',
     resume: 'さいかい',
+    loopHint: 'じどうくりかえし',
+    beatLabel: 'リズム',
+    tipPrefix: 'ポイント:',
+    quickPickTitle: 'サインをえらぶ',
+    illustrationCaption: 'イラスト',
+    mouthCaption: 'くちのかたち',
+    voiceAiHint: 'クリアなAIおんせい',
+    voiceDeviceHint: 'たんまつのおんせい',
+    voiceFileHint: 'ろくおんおてほん',
+    voiceNoneHint: 'がめんがいど',
     speakSentence: 'ぶんをよむ',
     undoOne: '1つもどす',
     clearAll: 'すべてけす',
     sentencePlaceholder: 'したのカードをタップしてぶんをつくりましょう…',
+    companionToolbarTitle: 'サポートモードかいじょちゅう',
+    addCustomCardBtn: '+ しゃしんカードついか',
+    lockAgainBtn: 'ロックする',
+    customBadge: 'しゃしん',
+    emptyCategory: 'このグループにカードがありません。',
+    handTrackBtn: 'てのにんしき',
+    handTrackStopBtn: 'にんしきていし',
+    noHandDetected: 'てがみえません',
+    oneHandDetected: '1ぽんのてをけんしゅつ',
+    twoHandsDetected: '2ほんのてをけんしゅつ',
+    handStartHint: '「てのにんしき」をおすと ほねぐみとアドバイスがひょうじされます。',
+    handPausedHint: 'にんしきをとめました。かがみはそのままつかえます。',
+    handPrivacyNote: 'AIしょりはブラウザないのみで おこなわれます。',
+    fingerThumb: 'おや',
+    fingerIndex: 'ひと',
+    fingerMiddle: 'なか',
+    fingerRing: 'くすり',
+    fingerPinky: 'こゆび',
     settingsTitle: 'せってい・サポートモード',
+    settingsHint: 'すべてのせっていは このブラウザないのみに ほぞんされます。',
+    settingsLangTitle: 'がめん＆れんしゅうのげんご',
+    settingsLangHint: 'げんごをきりかえると、すべてのれんしゅう・てサイン・AACカードがどうきしてきりかわります。',
+    settingsVoiceTitle: 'おんせいモード',
+    voiceModeAi: 'AIおんせい',
+    voiceModeDevice: 'たんまつおんせい',
+    settingsVoiceHint: 'AIおんせいはベトナムご・えいご・にほんごを はっきりよみあげます。',
+    settingsSpeedTitle: 'ひょうじゅんのよみあげそくど',
+    settingsDisplayTitle: 'ひょうじ・アクセシビリティ',
+    settingsFontSize: 'もじサイズ',
+    fontNormal: 'ふつう',
+    fontLarge: 'おおきめ',
+    fontXLarge: 'とてもおおきい',
+    settingsBg: 'Shenheはいけい',
+    settingsContrast: 'こうコントラスト',
+    settingsReduceMotion: 'うごきをへらす',
+    settingsAutoSpeak: 'AACタップでよみあげ',
+    settingsApi: 'むりょうじしょ / IPA',
+    optOn: 'オン',
+    optOff: 'オフ',
+    settingsGalleryTitle: 'Shenheかべがみ（アイコン / PC / スマホ）',
+    downloadAvatar: 'アイコン',
+    downloadPc: 'PCはいけい',
+    downloadMobile: 'スマホはいけい',
+    settingsDataTitle: 'データ・オフライン',
+    settingsClearCache: 'キャッシュさくじょ',
     settingsDone: 'かんりょう',
     settingsReset: 'しょきせっていにもどす',
-    translateLabel: 'ほんやく・がくしゅう',
+    scienceTipsHeading: 'サポートのかたへ:',
+    scienceSourcesHeading: 'さんこうぶんけん:',
+    medicalNoteLabel: 'ごちゅうい:',
     medicalNoteHome:
       'VANHMICOはごかていでのれんしゅう・コミュニケーションしえんツールであり、いしやげんごちょうかくしのしんりょう・しどうにかわるものではありません。カメラやろくおんデータはたんまつないのみでしょりされます。',
-    medicalNoteLabel: 'ごちゅうい:'
+    medicalNotePronounce:
+      'ごかていでのれんしゅうしえんツールです。つかれたときは みじかくきゅうけいしましょう。',
+    medicalNoteSign:
+      'かていないでのコミュニケーションしえんであり、せんもんてきなしゅわしどうにかわるものではありません。',
+    medicalNoteAac:
+      'にちじょうのコミュニケーションしえんツールです。しゃしんカードはたんまつないのみにほぞんされます。',
+    toastSaved: 'せっていをほぞんしました',
+    toastReset: 'しょきせっていにもどしました',
+    toastCacheCleared: 'キャッシュをさくじょしました',
+    toastHold3s: '3びょうながおしで ひらきます',
+    toastCompanionOpen: 'サポートモードをひらきました',
+    toastCompanionClosed: 'サポートモードをロックしました',
+    statusListening: 'きいています… おわったら「とめる」をおしてください。',
+    statusRecorded: 'ろくおんできました！「さいせい」できけます。',
+    statusPlayingBack: 'あなたのこえを さいせいちゅう…',
+    statusSamplePlaying: 'おてほんをよみあげちゅう',
+    statusYourTurn: 'あなたのばんです！「ろくおん」をおして ためしましょう。',
+    statusNoVoice: 'たいおうおんせいがみつかりません。AIおんせいをためすか いっしょによんでみましょう。'
   }
 });
 
@@ -143,6 +368,25 @@ export function getLangMeta(lang) {
 export function t(lang, key) {
   const dict = UI_STRINGS[lang] || UI_STRINGS.vi;
   return dict[key] ?? UI_STRINGS.vi[key] ?? key;
+}
+
+/**
+ * Tải gói dịch đầy đủ cho 156 bài tập (EN / JA) chạy hoàn toàn offline.
+ * Với Tiếng Việt ('vi') trả về null vì dữ liệu gốc vốn là Tiếng Việt.
+ */
+export async function loadLocalizedData(lang) {
+  if (!lang || lang === 'vi' || !['en', 'ja'].includes(lang)) {
+    return null;
+  }
+  try {
+    const res = await fetch(`data/i18n/${lang}.json`, { cache: 'no-cache' });
+    if (!res.ok) {
+      return null;
+    }
+    return await res.json();
+  } catch {
+    return null;
+  }
 }
 
 /**
@@ -157,7 +401,6 @@ export function applyDisplayPreferences(settings) {
   root.dataset.themeBg = settings?.showThemeBg === false ? 'off' : 'on';
   root.dataset.reduceMotion = settings?.reduceMotion ? 'true' : 'false';
 
-  // Tự động cập nhật mọi phần tử gắn data-i18n trên trang hiện tại
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) {

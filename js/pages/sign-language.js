@@ -7,8 +7,8 @@ import { playSample, stopAllAudio } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
 import { createHandTrackerController, evaluateHandPose } from '../shared/hand-tracker.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { applyDisplayPreferences, getLangMeta, t } from '../shared/i18n.js';
-import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
+import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
+import { lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerCleanup } from '../shared/cleanup.js';
 import { registerServiceWorker } from '../shared/pwa.js';
@@ -72,11 +72,11 @@ let matchedHoldStart = 0;
 let celebratedItemId = null;
 
 function resetHandFeedback() {
-  handCountBadgeEl.textContent = 'Chưa thấy tay';
+  handCountBadgeEl.textContent = t(activeLang, 'noHandDetected');
   poseScoreTextEl.textContent = '0%';
   poseMeterFillEl.style.width = '0%';
   handFeedbackBoxEl.classList.remove('is-matched');
-  handFeedbackHintEl.textContent = 'Đưa bàn tay vào trước camera để hệ thống nhìn thấy tay bạn nhé.';
+  handFeedbackHintEl.textContent = t(activeLang, 'handStartHint');
   fingerPillEls.forEach((pill) => pill.classList.remove('is-open'));
   matchedHoldStart = 0;
 }
@@ -93,19 +93,18 @@ const handTracker = createHandTrackerController({
       handTrackToggleBtn.disabled = false;
       handTrackToggleBtn.setAttribute('aria-pressed', 'true');
       handTrackToggleBtn.classList.add('big-btn--active');
-      handTrackToggleBtn.textContent = 'Tắt nhận diện';
+      handTrackToggleBtn.textContent = t(activeLang, 'handTrackStopBtn');
       handCanvasEl.hidden = false;
       handFeedbackBoxEl.hidden = false;
-      handFeedbackHintEl.textContent = message;
+      handFeedbackHintEl.textContent = t(activeLang, 'handStartHint');
     } else if (state === 'error') {
       handTrackToggleBtn.disabled = false;
       handTrackToggleBtn.setAttribute('aria-pressed', 'false');
       handTrackToggleBtn.classList.remove('big-btn--active');
-      handTrackToggleBtn.textContent = 'Nhận diện tay';
+      handTrackToggleBtn.textContent = t(activeLang, 'handTrackBtn');
       handCanvasEl.hidden = true;
       handFeedbackBoxEl.hidden = false;
       handFeedbackHintEl.textContent = message;
-      showToast('Chưa tải được AI nhận diện tay. Gương soi vẫn dùng bình thường.');
     }
   },
   onFrameResult: ({ handCount, analyzedHands, isWaving, stopped }) => {
@@ -115,10 +114,10 @@ const handTracker = createHandTrackerController({
     }
 
     handCountBadgeEl.textContent = handCount === 0
-      ? 'Chưa thấy tay'
+      ? t(activeLang, 'noHandDetected')
       : handCount === 1
-        ? 'Đã thấy 1 tay'
-        : 'Đã thấy 2 tay';
+        ? t(activeLang, 'oneHandDetected')
+        : t(activeLang, 'twoHandsDetected');
 
     const firstHand = analyzedHands[0] || null;
     fingerPillEls.forEach((pill) => {
@@ -127,7 +126,7 @@ const handTracker = createHandTrackerController({
     });
 
     const item = getCurrentItem();
-    const evaluation = evaluateHandPose(item?.handPose, analyzedHands, isWaving);
+    const evaluation = evaluateHandPose(item?.handPose, analyzedHands, isWaving, activeLang);
     poseScoreTextEl.textContent = `${evaluation.score}%`;
     poseMeterFillEl.style.width = `${evaluation.score}%`;
     handFeedbackHintEl.textContent = evaluation.hint;
@@ -139,7 +138,7 @@ const handTracker = createHandTrackerController({
         matchedHoldStart = now;
       } else if (now - matchedHoldStart >= 750 && celebratedItemId !== item.id) {
         celebratedItemId = item.id;
-        showToast(`Làm tốt lắm! Bạn đang giữ đúng tư thế "${item.label}"!`);
+        showToast(`✓ ${item.label}`);
         if (navigator.vibrate) {
           try {
             navigator.vibrate(35);
@@ -159,7 +158,7 @@ function stopHandTrackingUi() {
   handCanvasEl.hidden = true;
   handTrackToggleBtn.setAttribute('aria-pressed', 'false');
   handTrackToggleBtn.classList.remove('big-btn--active');
-  handTrackToggleBtn.textContent = 'Nhận diện tay';
+  handTrackToggleBtn.textContent = t(activeLang, 'handTrackBtn');
   resetHandFeedback();
 }
 
@@ -223,7 +222,7 @@ function highlightCurrentStep() {
     avatar.classList.toggle('is-step-1', stepIndex % 2 === 1);
     const beat = avatar.querySelector('.sign-avatar__beat-label');
     if (beat) {
-      beat.textContent = `Nhịp ${stepIndex + 1}`;
+      beat.textContent = `${t(activeLang, 'beatLabel')} ${stepIndex + 1}`;
     }
   }
 
@@ -286,7 +285,7 @@ function renderDemoFrame(item) {
 
   const avatar = createEl('div', { className: 'sign-avatar is-step-0' }, [
     createEl('span', { className: 'sign-avatar__emoji', 'aria-hidden': 'true', text: item.emoji || '✋' }),
-    createEl('span', { className: 'sign-avatar__beat-label', text: 'Nhịp 1' })
+    createEl('span', { className: 'sign-avatar__beat-label', text: `${t(activeLang, 'beatLabel')} 1` })
   ]);
 
   signDemoFrameEl.appendChild(badge);
@@ -321,7 +320,7 @@ function renderCurrentSign() {
 
   if (item.tip) {
     signTipEl.hidden = false;
-    signTipEl.textContent = `Mẹo nhỏ: ${item.tip}`;
+    signTipEl.textContent = `${t(activeLang, 'tipPrefix')} ${item.tip}`;
   } else {
     signTipEl.hidden = true;
   }
@@ -330,52 +329,30 @@ function renderCurrentSign() {
   nextSignBtn.disabled = currentIndex >= filteredItems.length - 1;
 
   renderSignGrid();
-  updateSignTranslation(item);
+  updateSignPhoneticHint(item);
   startLoopTimer();
 }
 
-async function updateSignTranslation(item) {
+async function updateSignPhoneticHint(item) {
   const seq = ++translationSeq;
   currentTranslation = { text: '', audioUrl: null };
 
-  if (!settings.enableLearningApi || activeLang === 'vi' || !item?.label) {
+  if (!settings.enableLearningApi || activeLang !== 'en' || !item?.label) {
     translationBoxEl.hidden = true;
     return;
   }
 
+  const dic = await lookupEnglishPhonetic(item.label);
+  if (seq !== translationSeq || !dic.ok || !dic.phonetic) {
+    translationBoxEl.hidden = true;
+    return;
+  }
+
+  currentTranslation.text = item.label;
+  currentTranslation.audioUrl = dic.audioUrl || null;
+  translatedWordEl.textContent = item.label;
+  translatedIpaEl.textContent = `IPA: ${dic.phonetic}`;
   translationBoxEl.hidden = false;
-  translatedWordEl.textContent = `Đang dịch sang ${activeLangMeta.label}...`;
-  translatedIpaEl.textContent = '';
-
-  const tr = await translateVietnamese(item.label, activeLang);
-  if (seq !== translationSeq) {
-    return;
-  }
-
-  if (!tr.ok) {
-    translatedWordEl.textContent = `Chưa kết nối dịch (${activeLangMeta.short})`;
-    translatedIpaEl.textContent = 'Cần mạng lần đầu để lưu đệm bản dịch.';
-    return;
-  }
-
-  currentTranslation.text = tr.text;
-  translatedWordEl.textContent = `${activeLangMeta.short}: ${tr.text}`;
-
-  if (activeLang === 'en') {
-    const dic = await lookupEnglishPhonetic(tr.text);
-    if (seq !== translationSeq) {
-      return;
-    }
-    if (dic.ok) {
-      currentTranslation.audioUrl = dic.audioUrl || null;
-      translatedIpaEl.textContent = dic.phonetic
-        ? `IPA: ${dic.phonetic}`
-        : (tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory');
-      return;
-    }
-  }
-
-  translatedIpaEl.textContent = tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory Free API';
 }
 
 function renderSignGrid() {
@@ -442,7 +419,12 @@ speakSignBtn.addEventListener('click', async () => {
   if (!item) {
     return;
   }
-  await playSample({ text: item.label, audioUrl: item.audio || null, rate: Math.min(currentSpeed, 1.0) });
+  await playSample({
+    text: item.label,
+    audioUrl: item.audio || null,
+    rate: Math.min(currentSpeed, 1.0),
+    lang: activeLangMeta.speechLang
+  });
 });
 
 listenTranslatedBtn.addEventListener('click', async () => {
@@ -547,15 +529,47 @@ registerCleanup(() => {
   handTracker.destroy();
 });
 
+function applySignLocale(baseGroups, baseItems, baseMethodology, bundle) {
+  const loc = bundle?.signLanguage;
+  if (!loc) {
+    return { groups: baseGroups, items: baseItems, methodology: baseMethodology };
+  }
+  const mergedGroups = baseGroups.map((g) => ({
+    ...g,
+    title: loc.groups?.[g.id] || g.title
+  }));
+  const mergedItems = baseItems.map((item) => {
+    const itLoc = loc.items?.[item.id];
+    return itLoc ? { ...item, ...itLoc } : item;
+  });
+  return {
+    groups: mergedGroups,
+    items: mergedItems,
+    methodology: loc.methodology || baseMethodology
+  };
+}
+
 async function init() {
   renderSpeedButtons();
   registerServiceWorker();
 
   try {
-    const data = await fetchLocalJson('data/sign-language.json');
-    groups = Array.isArray(data.groups) ? data.groups : [];
-    allItems = Array.isArray(data.items) ? data.items : [];
-    renderScienceNote(scienceNoteContainerEl, data.methodology);
+    const [data, bundle] = await Promise.all([
+      fetchLocalJson('data/sign-language.json'),
+      loadLocalizedData(activeLang)
+    ]);
+    const localized = applySignLocale(
+      Array.isArray(data.groups) ? data.groups : [],
+      Array.isArray(data.items) ? data.items : [],
+      data.methodology,
+      bundle
+    );
+    groups = localized.groups;
+    allItems = localized.items;
+    renderScienceNote(scienceNoteContainerEl, localized.methodology, {
+      tipsHeading: t(activeLang, 'scienceTipsHeading'),
+      sourcesHeading: t(activeLang, 'scienceSourcesHeading')
+    });
     if (!groups.some((g) => g.id === currentGroupId)) {
       currentGroupId = 'all';
     }

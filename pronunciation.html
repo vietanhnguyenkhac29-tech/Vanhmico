@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="60 bài luyện phát âm tiếng Việt nhẹ nhàng theo 3 nấc bài tập với hình khẩu hình, gương soi camera trước và thu âm nghe lại.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -81,7 +81,7 @@
 
           <div class="visual-box" id="mouthBox">
             <div id="mouthVisual" aria-label="Minh họa khẩu hình miệng"></div>
-            <span class="visual-box__caption">Khẩu hình mẫu</span>
+            <span class="visual-box__caption" data-i18n="mouthCaption">Khẩu hình mẫu</span>
           </div>
         </div>
 
@@ -110,7 +110,7 @@
               <circle cx="12" cy="8" r="4"></circle>
               <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"></path>
             </svg>
-            <p>Hình ảnh camera chỉ hiện ngay trên máy của bạn, không lưu và không gửi đi đâu.</p>
+            <p data-i18n="mirrorPrivacy">Hình ảnh camera chỉ hiện ngay trên máy của bạn, không lưu và không gửi đi đâu.</p>
           </div>
         </div>
       </aside>
@@ -164,7 +164,7 @@
     <div id="scienceNoteContainer"></div>
 
     <p class="medical-note">
-      <strong>Lưu ý chuyên môn:</strong> Đây là công cụ hỗ trợ luyện tập tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Hãy nghỉ ngắn nếu cảm thấy mỏi miệng hoặc mệt.
+      <strong data-i18n="medicalNoteLabel">Lưu ý chuyên môn:</strong> <span data-i18n="medicalNotePronounce">Đây là công cụ hỗ trợ luyện tập tại nhà, không thay thế phác đồ của bác sĩ hoặc chuyên gia âm ngữ trị liệu. Hãy nghỉ ngắn nếu cảm thấy mỏi miệng hoặc mệt.</span>
     </p>
   </main>
 
