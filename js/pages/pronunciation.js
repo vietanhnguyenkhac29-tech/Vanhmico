@@ -6,7 +6,7 @@ import { playSample, stopAllAudio, isSpeechSupported } from '../shared/audio.js'
 import { createMirrorController } from '../shared/mirror.js';
 import { createRecorderController } from '../shared/recorder.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { createEl, fetchLocalJson, isSafeLocalMediaUrl, showToast } from '../shared/dom.js';
+import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 
 const SVG_NS = 'http://www.w3.org/2000/svg';
@@ -22,6 +22,7 @@ const illustrationBoxEl = document.getElementById('illustrationBox');
 const mouthVisualEl = document.getElementById('mouthVisual');
 const lessonCueEl = document.getElementById('lessonCue');
 const statusBannerEl = document.getElementById('statusBanner');
+const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
 
 const practiceStageEl = document.getElementById('practiceStage');
 const mirrorPanelEl = document.getElementById('mirrorPanel');
@@ -396,6 +397,7 @@ async function init() {
   try {
     const data = await fetchLocalJson('data/pronunciation.json');
     levels = Array.isArray(data.levels) ? data.levels : [];
+    renderScienceNote(scienceNoteContainerEl, data.methodology);
     const savedIndex = levels.findIndex((lv) => lv.id === settings.lastPronounceLevel);
     currentLevelIndex = savedIndex >= 0 ? savedIndex : 0;
     renderLevelTabs();

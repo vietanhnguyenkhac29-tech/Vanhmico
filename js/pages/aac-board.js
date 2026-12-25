@@ -5,7 +5,7 @@
 import { playSample, playSequence, stopAllAudio } from '../shared/audio.js';
 import { attachLongPress } from '../shared/long-press.js';
 import { loadSettings } from '../shared/storage.js';
-import { createEl, fetchLocalJson, isSafeLocalMediaUrl, showToast } from '../shared/dom.js';
+import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
 
@@ -17,6 +17,7 @@ const undoCardBtn = document.getElementById('undoCardBtn');
 const clearSentenceBtn = document.getElementById('clearSentenceBtn');
 const aacFiltersEl = document.getElementById('aacFilters');
 const aacGridEl = document.getElementById('aacGrid');
+const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
 
 const companionLockBtn = document.getElementById('companionLockBtn');
 const companionLockText = document.getElementById('companionLockText');
@@ -349,7 +350,7 @@ addCardForm.addEventListener('submit', async (event) => {
     return;
   }
 
-  const allowedCategories = ['nhu-cau', 'cam-xuc', 'suc-khoe', 'nguoi-than'];
+  const allowedCategories = ['cot-loi', 'nhu-cau', 'cam-xuc', 'suc-khoe', 'nguoi-than'];
   const category = allowedCategories.includes(cardCategoryInput.value) ? cardCategoryInput.value : 'nhu-cau';
   const emoji = cardEmojiInput.value.trim().slice(0, 6) || '⭐';
 
@@ -429,6 +430,7 @@ async function init() {
     const data = await fetchLocalJson('data/aac-cards.json');
     categories = Array.isArray(data.categories) ? data.categories : [];
     defaultCards = Array.isArray(data.cards) ? data.cards : [];
+    renderScienceNote(scienceNoteContainerEl, data.methodology);
   } catch {
     showToast('Chưa tải được bộ thẻ mặc định. Hãy chạy qua máy chủ cục bộ.');
   }

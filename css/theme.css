@@ -43,7 +43,11 @@
   --mod-aac-text: #7d3e0c;
   --mod-aac-badge: #fde0bf;
 
-  /* === Màu 4 nhóm thẻ AAC === */
+  /* === Màu 5 nhóm thẻ AAC (Core + Fringe Vocabulary) === */
+  --cat-core-bg: #e4f5ef;
+  --cat-core-border: #3d9a77;
+  --cat-core-text: #124d37;
+
   --cat-needs-bg: #fef6da;
   --cat-needs-border: #d59d2f;
   --cat-needs-text: #654307;

@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.1.0';
+const CACHE_VERSION = 'vanhmico-cache-v1.2.0';
 
 const CORE_ASSETS = [
   './',

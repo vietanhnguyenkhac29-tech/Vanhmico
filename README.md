@@ -20,25 +20,47 @@
 ## Ba chức năng cốt lõi
 
 ### 1. Luyện phát âm (`pronunciation.html`)
-- **3 nấc bài tập tăng dần** (32 bài mẫu tiếng Việt):
-  1. *Âm đơn & Nguyên âm*: A, O, Ô, Ơ, U, I, E, M, B, P
-  2. *Từ quen thuộc (1–2 âm tiết)*: Nước, Ăn, Mẹ, Ba, Đau, Ngủ, Đi, Chơi...
-  3. *Câu ngắn (2–3 từ)*: Uống nước, Đói bụng, Cảm ơn, Giúp tôi, Tôi đau...
-- Minh họa khẩu hình miệng trực quan + gợi ý đặt môi/lưỡi ngắn gọn.
+- **3 nấc bài tập tăng dần theo trình tự tiếp thu tiếng Việt** (**60 bài**):
+  1. *Âm đơn & Nguyên âm* (**22 bài**): nguyên âm sớm (`A, O, Ô, Ơ, U, Ư, I, E, Ê`) → âm môi & mũi dễ quan sát (`M, B, P, N`) → âm đầu lưỡi & ngạc mềm (`T, Đ, TH, L, C/K, H`) → âm giai đoạn sau (`CH, X/S, NH`).
+  2. *Từ quen thuộc 1–2 âm tiết* (**20 bài**): ưu tiên thanh điệu cơ bản (ngang, huyền, sắc, nặng) trước thanh hỏi/ngã (`Mẹ, Ba, Bà, Bé, Cá, Đi, Ăn, Cơm, Nước, Uống, Ngủ, Đau, Ho...`).
+  3. *Câu ngắn chức năng 2–3 từ* (**18 bài**): dùng ngay trong sinh hoạt và phục hồi chức năng (`Xin chào, Cảm ơn, Có ạ, Không đâu, Uống nước, Giúp tôi, Đau đầu, Nghỉ ngơi, Đi vệ sinh...`).
+- Minh họa khẩu hình miệng trực quan + gợi ý đặt môi/lưỡi (*Knowledge of Performance*) và khung **Cơ sở khoa học** thu gọn.
 - Chế độ **Gương soi** chia đôi màn hình (mẫu bên trái, camera trước lật ngang bên phải).
 - Gạt tốc độ **Chậm (0.6x)** / **Thường (1.0x)**.
 - Cụm 3 nút lớn ở đáy: **Nghe mẫu** · **Thu âm** · **Nghe lại**.
 
 ### 2. Ký hiệu tay sinh hoạt (`sign-language.html`)
-- **36 ký hiệu sinh hoạt thiết yếu** chia 4 nhóm: *Chào hỏi - Cảm ơn*, *Ăn uống*, *Cảm xúc*, *Đau ốm - Khẩn cấp*.
+- **48 ký hiệu sinh hoạt thiết yếu** chia 4 nhóm (mỗi nhóm 12 ký hiệu): *Chào hỏi - Giao tiếp*, *Ăn uống - Sinh hoạt*, *Cảm xúc*, *Đau ốm - Khẩn cấp*.
+- Áp dụng nguyên tắc **Ký hiệu từ khóa (Key Word Signing / Makaton)**: luôn nói từ thành tiếng đồng thời khi làm ký hiệu.
 - Hướng dẫn từng bước rõ ràng với chế độ mô phỏng **tự lặp lại (loop)**, mặc định chạy chậm **0.75x** (có thể chọn `0.5x` / `0.75x` / `1.0x`).
 - Kết hợp nút **Nghe từ**, **Gương soi** và chế độ **Nhận diện tay (AI MediaPipe Hands)** vẽ khung xương 21 khớp tay trực tiếp lên camera, hiển thị trạng thái 5 ngón tay và gợi ý mức độ khớp tư thế theo thời gian thực ngay trên trình duyệt (cần kết nối mạng lần đầu để tải mô hình, không gửi ảnh/video đi đâu).
 
 ### 3. Bảng giao tiếp chạm AAC (`aac-board.html`)
-- **24 thẻ giao tiếp mặc định** phân màu pastel theo 4 nhóm: *Nhu cầu*, *Cảm xúc*, *Sức khỏe*, *Người thân*.
-- Lưới tự động thích nghi: **2 cột** (điện thoại), **3 cột** (máy tính bảng), **4 cột** (màn hình lớn).
-- **Thanh ghép câu thông minh**: Chạm thẻ → phát âm ngay + xếp lên thanh ngang (ví dụ: `[Tôi] + [Đau] + [Đầu]`), bấm **Đọc cả câu** để máy đọc tuần tự và tô sáng từng thẻ.
+- **48 thẻ giao tiếp mặc định** kết hợp **Từ vựng cốt lõi (Core Vocabulary)** và **Từ vựng sinh hoạt (Fringe Vocabulary)** chia 5 nhóm màu pastel:
+  - *Từ cốt lõi* (**12 thẻ**): `Tôi, Bạn, Có, Không, Muốn, Cần, Thêm nữa, Dừng lại, Xong rồi, Giúp tôi, Đi, Xem`
+  - *Nhu cầu* (**10 thẻ**) · *Cảm xúc* (**10 thẻ**) · *Sức khỏe* (**8 thẻ**) · *Người thân* (**8 thẻ**)
+- Lưới tự động thích nghi: **2 cột** (điện thoại), **3 cột** (máy tính bảng), **4 cột** (màn hình lớn), giữ cố định vị trí thẻ để hỗ trợ trí nhớ vận động (*Motor Planning*).
+- **Thanh ghép câu thông minh**: Chạm thẻ → phát âm ngay + xếp lên thanh ngang (ví dụ: `[Tôi] + [Muốn] + [Uống nước]`), bấm **Đọc cả câu** để máy đọc tuần tự và tô sáng từng thẻ.
 - **Chế độ Người đồng hành (nhấn giữ 3 giây)**: Cho phép người nhà chụp hoặc tải ảnh thật để tạo thẻ mới, tự nén ảnh nhẹ nhàng và lưu thẳng vào **IndexedDB** ngay trên thiết bị.
+
+---
+
+## Cơ sở khoa học & Nguồn tham khảo
+
+Nội dung bài tập, thứ tự sắp xếp và gợi ý đồng hành trong VANHMICO được xây dựng dựa trên các nguyên tắc thực hành có bằng chứng (Evidence-Based Practice) trong âm ngữ trị liệu và giao tiếp hỗ trợ:
+
+1. **Thứ tự tiếp thu âm vị & thanh điệu tiếng Việt**: Nguyên âm và phụ âm môi dễ quan sát (`/m, p, b/`) ổn định sớm hơn âm xát phức tạp; thanh ngang, huyền, sắc, nặng dễ hơn thanh hỏi/ngã; luôn tôn trọng khác biệt phương ngữ Bắc / Trung / Nam.
+   - *Phạm, B., & McLeod, S. (2019).* Vietnamese-Speaking Children's Acquisition of Consonants, Semivowels, Vowels, and Tones in Northern Viet Nam. *Journal of Speech, Language, and Hearing Research*.
+   - *Crowe, K., & McLeod, S. (2020).* Children's English Consonant Acquisition in the United States: A Review. *American Journal of Speech-Language Pathology*.
+2. **Nguyên lý học vận động lời nói (Principles of Motor Learning)**: Chia buổi tập ngắn đều đặn (*distributed practice*), chờ **5–10 giây** (*wait time*) để não lập kế hoạch vận động, và phản hồi rõ cách đặt môi/lưỡi (*knowledge of performance*).
+   - *ASHA Practice Portal — Speech Sound Disorders & Principles of Motor Learning.*
+3. **Ký hiệu từ khóa (Key Word Signing / Makaton)**: Nghiên cứu cho thấy ký hiệu tay hỗ trợ **không làm chậm nói**, mà giúp giảm bức xúc giao tiếp và tận dụng thế mạnh xử lý hình ảnh để làm cầu nối sang lời nói.
+   - *Down Syndrome Education International (DSE)* — Speech, Language and Signing Guidelines.
+   - *Makaton Charity* — Multimodal Communication Framework (Sign + Symbol + Speech).
+4. **Từ vựng cốt lõi & Làm mẫu AAC (Core Vocabulary + Aided Language Stimulation)**: Giao tiếp hằng ngày dựa chủ yếu vào một nhóm nhỏ từ cốt lõi tần suất cao kết hợp từ vựng tình huống; người đồng hành vừa nói tự nhiên vừa chạm thẻ làm mẫu và giữ vị trí thẻ ổn định.
+   - *Banajee, M., DiCarlo, C., & Buras Stricklin, S. (2003).* Core Vocabulary Determination for Toddlers. *Augmentative and Alternative Communication*.
+   - *Beukelman, D., & Light, J. (2020).* *Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs*.
+   - *ASHA Practice Portal — Augmentative and Alternative Communication.*
 
 ---
 

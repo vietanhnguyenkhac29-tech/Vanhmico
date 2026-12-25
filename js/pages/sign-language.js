@@ -7,7 +7,7 @@ import { playSample, stopAllAudio } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
 import { createHandTrackerController, evaluateHandPose } from '../shared/hand-tracker.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { createEl, fetchLocalJson, isSafeLocalMediaUrl, showToast } from '../shared/dom.js';
+import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerCleanup } from '../shared/cleanup.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 
@@ -15,6 +15,7 @@ const groupChipsEl = document.getElementById('groupChips');
 const speedButtons = Array.from(document.querySelectorAll('[data-speed]'));
 const signProgressEl = document.getElementById('signProgress');
 const statusBannerEl = document.getElementById('statusBanner');
+const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
 const signStageEl = document.getElementById('signStage');
 const signGroupBadgeEl = document.getElementById('signGroupBadge');
 const signTitleEl = document.getElementById('signTitle');
@@ -485,6 +486,7 @@ async function init() {
     const data = await fetchLocalJson('data/sign-language.json');
     groups = Array.isArray(data.groups) ? data.groups : [];
     allItems = Array.isArray(data.items) ? data.items : [];
+    renderScienceNote(scienceNoteContainerEl, data.methodology);
     if (!groups.some((g) => g.id === currentGroupId)) {
       currentGroupId = 'all';
     }

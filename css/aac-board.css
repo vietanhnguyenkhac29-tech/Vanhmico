@@ -146,6 +146,12 @@
   box-shadow: var(--shadow-sm);
 }
 
+.aac-filter-btn--cot-loi[aria-pressed="true"] {
+  background: var(--cat-core-bg);
+  border-color: var(--cat-core-border);
+  color: var(--cat-core-text);
+}
+
 .aac-filter-btn--nhu-cau[aria-pressed="true"] {
   background: var(--cat-needs-bg);
   border-color: var(--cat-needs-border);
@@ -245,7 +251,13 @@
   background: rgba(255, 255, 255, 0.75);
 }
 
-/* Màu pastel theo 4 nhóm */
+/* Màu pastel theo 5 nhóm */
+.cat-cot-loi {
+  background: var(--cat-core-bg);
+  border-color: var(--cat-core-border);
+  color: var(--cat-core-text);
+}
+
 .cat-nhu-cau {
   background: var(--cat-needs-bg);
   border-color: var(--cat-needs-border);

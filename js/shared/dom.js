@@ -83,6 +83,49 @@ export function isSafeLocalMediaUrl(url) {
 }
 
 /**
+ * Render khung Cơ sở khoa học thu gọn từ trường methodology của file JSON (chống XSS).
+ */
+export function renderScienceNote(container, methodology) {
+  if (!container || !methodology || typeof methodology !== 'object') {
+    return;
+  }
+  const body = createEl('div', { className: 'science-note__body' });
+
+  if (methodology.summary) {
+    body.appendChild(createEl('p', { text: methodology.summary }));
+  }
+
+  if (Array.isArray(methodology.tips) && methodology.tips.length > 0) {
+    const tipsTitle = createEl('strong', { text: 'Gợi ý thực hành cho người đồng hành:' });
+    const list = createEl('ul', { className: 'science-note__list' });
+    methodology.tips.forEach((tip) => {
+      list.appendChild(createEl('li', { text: tip }));
+    });
+    body.appendChild(tipsTitle);
+    body.appendChild(list);
+  }
+
+  if (Array.isArray(methodology.sources) && methodology.sources.length > 0) {
+    const srcWrap = createEl('div', { className: 'science-note__sources' });
+    srcWrap.appendChild(createEl('strong', { text: 'Nguồn tham khảo khoa học:' }));
+    methodology.sources.forEach((src) => {
+      srcWrap.appendChild(createEl('span', { text: `• ${src}` }));
+    });
+    body.appendChild(srcWrap);
+  }
+
+  const details = createEl('details', { className: 'science-note' }, [
+    createEl('summary', {
+      className: 'science-note__summary',
+      text: methodology.title || 'Cơ sở khoa học & Mẹo luyện tập'
+    }),
+    body
+  ]);
+
+  container.replaceChildren(details);
+}
+
+/**
  * Đọc JSON cục bộ an toàn kèm thông báo thân thiện.
  */
 export async function fetchLocalJson(path) {

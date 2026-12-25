@@ -1,40 +1,81 @@
 {
-  "version": "1.0.0",
-  "note": "Bộ 24 thẻ giao tiếp chạm AAC mặc định phân 4 nhóm màu pastel. Thẻ ảnh thật do người nhà thêm sẽ lưu cục bộ trong IndexedDB.",
+  "version": "2.0.0",
+  "methodology": {
+    "title": "Cơ sở khoa học của Bảng giao tiếp AAC (Core + Fringe Vocabulary)",
+    "summary": "Thẻ giao tiếp kết hợp Từ vựng cốt lõi tần suất cao (Core Vocabulary: Tôi, Muốn, Có, Không, Giúp, Thêm nữa, Dừng lại...) với Từ vựng theo tình huống (Fringe: ăn uống, sức khỏe, người thân) giúp ghép câu linh hoạt trong hầu hết ngữ cảnh hằng ngày.",
+    "tips": [
+      "Áp dụng Aided Language Stimulation (Modeling): người đồng hành vừa nói tự nhiên vừa chạm thẻ làm mẫu trên bảng.",
+      "Giữ cố định vị trí thẻ trên bảng để hình thành trí nhớ vận động (Motor Planning) giúp tìm thẻ nhanh hơn.",
+      "Chờ 5–10 giây sau khi hỏi hoặc làm mẫu để người dùng tự chủ chọn thẻ và ghép câu.",
+      "Mọi ý định giao tiếp (kể cả chọn 'Không' hay 'Dừng lại') đều cần được lắng nghe và tôn trọng."
+    ],
+    "sources": [
+      "Banajee, M., DiCarlo, C., & Buras Stricklin, S. (2003). Core Vocabulary Determination for Toddlers. Augmentative and Alternative Communication.",
+      "Beukelman, D., & Light, J. (2020). Augmentative and Alternative Communication: Supporting Children and Adults with Complex Communication Needs.",
+      "ASHA Practice Portal — Augmentative and Alternative Communication (Aided Language Input)."
+    ]
+  },
+  "note": "Bộ 48 thẻ giao tiếp chạm AAC mặc định (12 Từ cốt lõi + 10 Nhu cầu + 10 Cảm xúc + 8 Sức khỏe + 8 Người thân). Thẻ ảnh thật người nhà thêm sẽ lưu cục bộ trong IndexedDB.",
   "categories": [
     { "id": "all", "title": "Tất cả", "emoji": "✨" },
+    { "id": "cot-loi", "title": "Từ cốt lõi", "emoji": "🔑" },
     { "id": "nhu-cau", "title": "Nhu cầu", "emoji": "💧" },
     { "id": "cam-xuc", "title": "Cảm xúc", "emoji": "💛" },
     { "id": "suc-khoe", "title": "Sức khỏe", "emoji": "🩺" },
     { "id": "nguoi-than", "title": "Người thân", "emoji": "👨‍👩‍👧" }
   ],
   "cards": [
-    { "id": "toi", "label": "Tôi", "speakText": "tôi", "category": "nguoi-than", "emoji": "🙋", "image": null, "audio": null },
-    { "id": "me", "label": "Mẹ", "speakText": "mẹ", "category": "nguoi-than", "emoji": "👩", "image": null, "audio": null },
-    { "id": "ba", "label": "Ba", "speakText": "ba", "category": "nguoi-than", "emoji": "👨", "image": null, "audio": null },
-    { "id": "ong-ba", "label": "Ông bà", "speakText": "ông bà", "category": "nguoi-than", "emoji": "👵", "image": null, "audio": null },
-    { "id": "bac-si", "label": "Bác sĩ", "speakText": "bác sĩ", "category": "nguoi-than", "emoji": "🧑‍⚕️", "image": null, "audio": null },
-    { "id": "co-giao", "label": "Cô giáo", "speakText": "cô giáo", "category": "nguoi-than", "emoji": "🧑‍🏫", "image": null, "audio": null },
+    { "id": "toi", "label": "Tôi", "speakText": "tôi", "category": "cot-loi", "emoji": "🙋", "image": null, "audio": null },
+    { "id": "ban", "label": "Bạn", "speakText": "bạn", "category": "cot-loi", "emoji": "🫵", "image": null, "audio": null },
+    { "id": "co", "label": "Có", "speakText": "có", "category": "cot-loi", "emoji": "✅", "image": null, "audio": null },
+    { "id": "khong", "label": "Không", "speakText": "không", "category": "cot-loi", "emoji": "✋", "image": null, "audio": null },
+    { "id": "muon", "label": "Muốn", "speakText": "muốn", "category": "cot-loi", "emoji": "🤲", "image": null, "audio": null },
+    { "id": "can", "label": "Cần", "speakText": "cần", "category": "cot-loi", "emoji": "⭐", "image": null, "audio": null },
+    { "id": "them-nua", "label": "Thêm nữa", "speakText": "thêm nữa", "category": "cot-loi", "emoji": "➕", "image": null, "audio": null },
+    { "id": "dung-lai", "label": "Dừng lại", "speakText": "dừng lại", "category": "cot-loi", "emoji": "🛑", "image": null, "audio": null },
+    { "id": "xong-roi", "label": "Xong rồi", "speakText": "xong rồi", "category": "cot-loi", "emoji": "👌", "image": null, "audio": null },
+    { "id": "giup-toi", "label": "Giúp tôi", "speakText": "giúp tôi", "category": "cot-loi", "emoji": "🆘", "image": null, "audio": null },
+    { "id": "di", "label": "Đi", "speakText": "đi", "category": "cot-loi", "emoji": "🚶", "image": null, "audio": null },
+    { "id": "xem", "label": "Xem", "speakText": "xem", "category": "cot-loi", "emoji": "👀", "image": null, "audio": null },
 
     { "id": "uong-nuoc", "label": "Uống nước", "speakText": "uống nước", "category": "nhu-cau", "emoji": "🥤", "image": null, "audio": null },
     { "id": "an-com", "label": "Ăn cơm", "speakText": "ăn cơm", "category": "nhu-cau", "emoji": "🍚", "image": null, "audio": null },
+    { "id": "sua", "label": "Sữa", "speakText": "sữa", "category": "nhu-cau", "emoji": "🥛", "image": null, "audio": null },
     { "id": "di-ve-sinh", "label": "Đi vệ sinh", "speakText": "đi vệ sinh", "category": "nhu-cau", "emoji": "🚻", "image": null, "audio": null },
     { "id": "ngu", "label": "Đi ngủ", "speakText": "đi ngủ", "category": "nhu-cau", "emoji": "🛏️", "image": null, "audio": null },
+    { "id": "nghi-ngoi", "label": "Nghỉ ngơi", "speakText": "nghỉ ngơi", "category": "nhu-cau", "emoji": "🪑", "image": null, "audio": null },
     { "id": "di-choi", "label": "Đi chơi", "speakText": "đi chơi", "category": "nhu-cau", "emoji": "🌳", "image": null, "audio": null },
-    { "id": "cho-toi", "label": "Muốn", "speakText": "muốn", "category": "nhu-cau", "emoji": "🤲", "image": null, "audio": null },
+    { "id": "tam", "label": "Tắm", "speakText": "tắm", "category": "nhu-cau", "emoji": "🚿", "image": null, "audio": null },
+    { "id": "mo-cua", "label": "Mở cửa", "speakText": "mở cửa", "category": "nhu-cau", "emoji": "🚪", "image": null, "audio": null },
+    { "id": "ngoi", "label": "Ngồi", "speakText": "ngồi", "category": "nhu-cau", "emoji": "🧘", "image": null, "audio": null },
 
     { "id": "vui", "label": "Vui", "speakText": "vui", "category": "cam-xuc", "emoji": "😊", "image": null, "audio": null },
     { "id": "buon", "label": "Buồn", "speakText": "buồn", "category": "cam-xuc", "emoji": "😢", "image": null, "audio": null },
     { "id": "met", "label": "Mệt", "speakText": "mệt", "category": "cam-xuc", "emoji": "😮‍💨", "image": null, "audio": null },
+    { "id": "thich", "label": "Thích", "speakText": "thích", "category": "cam-xuc", "emoji": "🥰", "image": null, "audio": null },
+    { "id": "khong-thich", "label": "Không thích", "speakText": "không thích", "category": "cam-xuc", "emoji": "🙅", "image": null, "audio": null },
+    { "id": "so", "label": "Sợ", "speakText": "sợ", "category": "cam-xuc", "emoji": "😨", "image": null, "audio": null },
+    { "id": "gian", "label": "Giận", "speakText": "giận", "category": "cam-xuc", "emoji": "😠", "image": null, "audio": null },
     { "id": "yeu", "label": "Yêu", "speakText": "yêu", "category": "cam-xuc", "emoji": "❤️", "image": null, "audio": null },
     { "id": "cam-on", "label": "Cảm ơn", "speakText": "cảm ơn", "category": "cam-xuc", "emoji": "🙏", "image": null, "audio": null },
-    { "id": "so", "label": "Sợ", "speakText": "sợ", "category": "cam-xuc", "emoji": "😨", "image": null, "audio": null },
+    { "id": "xin-loi", "label": "Xin lỗi", "speakText": "xin lỗi", "category": "cam-xuc", "emoji": "🙇", "image": null, "audio": null },
 
     { "id": "dau", "label": "Đau", "speakText": "đau", "category": "suc-khoe", "emoji": "🩹", "image": null, "audio": null },
     { "id": "dau-dau", "label": "Đầu", "speakText": "đầu", "category": "suc-khoe", "emoji": "🤕", "image": null, "audio": null },
     { "id": "bung", "label": "Bụng", "speakText": "bụng", "category": "suc-khoe", "emoji": "😣", "image": null, "audio": null },
+    { "id": "hong-ho", "label": "Ho / Họng", "speakText": "ho đau họng", "category": "suc-khoe", "emoji": "😷", "image": null, "audio": null },
     { "id": "nong-sot", "label": "Nóng / Sốt", "speakText": "nóng sốt", "category": "suc-khoe", "emoji": "🌡️", "image": null, "audio": null },
+    { "id": "lanh", "label": "Lạnh", "speakText": "lạnh", "category": "suc-khoe", "emoji": "🥶", "image": null, "audio": null },
+    { "id": "chong-mat", "label": "Chóng mặt", "speakText": "chóng mặt", "category": "suc-khoe", "emoji": "😵‍💫", "image": null, "audio": null },
     { "id": "uong-thuoc", "label": "Thuốc", "speakText": "thuốc", "category": "suc-khoe", "emoji": "💊", "image": null, "audio": null },
-    { "id": "giup-toi", "label": "Giúp tôi", "speakText": "giúp tôi", "category": "suc-khoe", "emoji": "🆘", "image": null, "audio": null }
+
+    { "id": "me", "label": "Mẹ", "speakText": "mẹ", "category": "nguoi-than", "emoji": "👩", "image": null, "audio": null },
+    { "id": "ba", "label": "Ba", "speakText": "ba", "category": "nguoi-than", "emoji": "👨", "image": null, "audio": null },
+    { "id": "ong-ba", "label": "Ông bà", "speakText": "ông bà", "category": "nguoi-than", "emoji": "👵", "image": null, "audio": null },
+    { "id": "anh-chi", "label": "Anh / Chị", "speakText": "anh chị", "category": "nguoi-than", "emoji": "🧑", "image": null, "audio": null },
+    { "id": "em", "label": "Em", "speakText": "em", "category": "nguoi-than", "emoji": "🧒", "image": null, "audio": null },
+    { "id": "bac-si", "label": "Bác sĩ", "speakText": "bác sĩ", "category": "nguoi-than", "emoji": "🧑‍⚕️", "image": null, "audio": null },
+    { "id": "co-giao", "label": "Cô giáo", "speakText": "cô giáo", "category": "nguoi-than", "emoji": "🧑‍🏫", "image": null, "audio": null },
+    { "id": "ban-be", "label": "Bạn bè", "speakText": "bạn bè", "category": "nguoi-than", "emoji": "🧑‍🤝‍🧑", "image": null, "audio": null }
   ]
 }
