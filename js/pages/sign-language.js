@@ -7,6 +7,8 @@ import { playSample, stopAllAudio } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
 import { createHandTrackerController, evaluateHandPose } from '../shared/hand-tracker.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
+import { applyDisplayPreferences, getLangMeta } from '../shared/i18n.js';
+import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerCleanup } from '../shared/cleanup.js';
 import { registerServiceWorker } from '../shared/pwa.js';
@@ -16,6 +18,10 @@ const speedButtons = Array.from(document.querySelectorAll('[data-speed]'));
 const signProgressEl = document.getElementById('signProgress');
 const statusBannerEl = document.getElementById('statusBanner');
 const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
+const translationBoxEl = document.getElementById('translationBox');
+const translatedWordEl = document.getElementById('translatedWord');
+const translatedIpaEl = document.getElementById('translatedIpa');
+const listenTranslatedBtn = document.getElementById('listenTranslatedBtn');
 const signStageEl = document.getElementById('signStage');
 const signGroupBadgeEl = document.getElementById('signGroupBadge');
 const signTitleEl = document.getElementById('signTitle');
@@ -45,6 +51,12 @@ const handFeedbackHintEl = document.getElementById('handFeedbackHint');
 const fingerPillEls = Array.from(document.querySelectorAll('[data-finger]'));
 
 const settings = loadSettings();
+applyDisplayPreferences(settings);
+const activeLang = settings.language || 'vi';
+const activeLangMeta = getLangMeta(activeLang);
+let currentTranslation = { text: '', audioUrl: null };
+let translationSeq = 0;
+
 let groups = [];
 let allItems = [];
 let filteredItems = [];
@@ -318,7 +330,52 @@ function renderCurrentSign() {
   nextSignBtn.disabled = currentIndex >= filteredItems.length - 1;
 
   renderSignGrid();
+  updateSignTranslation(item);
   startLoopTimer();
+}
+
+async function updateSignTranslation(item) {
+  const seq = ++translationSeq;
+  currentTranslation = { text: '', audioUrl: null };
+
+  if (!settings.enableLearningApi || activeLang === 'vi' || !item?.label) {
+    translationBoxEl.hidden = true;
+    return;
+  }
+
+  translationBoxEl.hidden = false;
+  translatedWordEl.textContent = `Đang dịch sang ${activeLangMeta.label}...`;
+  translatedIpaEl.textContent = '';
+
+  const tr = await translateVietnamese(item.label, activeLang);
+  if (seq !== translationSeq) {
+    return;
+  }
+
+  if (!tr.ok) {
+    translatedWordEl.textContent = `Chưa kết nối dịch (${activeLangMeta.short})`;
+    translatedIpaEl.textContent = 'Cần mạng lần đầu để lưu đệm bản dịch.';
+    return;
+  }
+
+  currentTranslation.text = tr.text;
+  translatedWordEl.textContent = `${activeLangMeta.short}: ${tr.text}`;
+
+  if (activeLang === 'en') {
+    const dic = await lookupEnglishPhonetic(tr.text);
+    if (seq !== translationSeq) {
+      return;
+    }
+    if (dic.ok) {
+      currentTranslation.audioUrl = dic.audioUrl || null;
+      translatedIpaEl.textContent = dic.phonetic
+        ? `IPA: ${dic.phonetic}`
+        : (tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory');
+      return;
+    }
+  }
+
+  translatedIpaEl.textContent = tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory Free API';
 }
 
 function renderSignGrid() {
@@ -386,6 +443,18 @@ speakSignBtn.addEventListener('click', async () => {
     return;
   }
   await playSample({ text: item.label, audioUrl: item.audio || null, rate: Math.min(currentSpeed, 1.0) });
+});
+
+listenTranslatedBtn.addEventListener('click', async () => {
+  if (!currentTranslation.text) {
+    return;
+  }
+  await playSample({
+    text: currentTranslation.text,
+    audioUrl: currentTranslation.audioUrl,
+    rate: Math.min(currentSpeed, 1.0),
+    lang: activeLangMeta.speechLang
+  });
 });
 
 pauseLoopBtn.addEventListener('click', () => {

@@ -5,6 +5,7 @@
 import { playSample, playSequence, stopAllAudio } from '../shared/audio.js';
 import { attachLongPress } from '../shared/long-press.js';
 import { loadSettings } from '../shared/storage.js';
+import { applyDisplayPreferences, t } from '../shared/i18n.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
@@ -45,7 +46,10 @@ const confirmDeleteBtn = document.getElementById('confirmDeleteBtn');
 const deleteConfirmText = document.getElementById('deleteConfirmText');
 
 const settings = loadSettings();
+applyDisplayPreferences(settings);
 const speechRate = settings.aacSpeed || 1.0;
+const autoSpeakOnTap = settings.autoSpeakOnTap !== false;
+const activeLang = settings.language || 'vi';
 
 let categories = [];
 let defaultCards = [];
@@ -86,7 +90,7 @@ function renderSentence() {
 
   if (!hasItems) {
     sentenceStripEl.appendChild(
-      createEl('span', { className: 'sentence-placeholder', text: 'Chạm vào thẻ hình bên dưới để ghép câu...' })
+      createEl('span', { className: 'sentence-placeholder', text: t(activeLang, 'sentencePlaceholder') })
     );
     return;
   }
@@ -147,11 +151,13 @@ function handleTapCard(card) {
     renderSentence();
   }
 
-  playSample({
-    text: card.speakText || card.label,
-    audioUrl: card.audio || null,
-    rate: speechRate
-  });
+  if (autoSpeakOnTap) {
+    playSample({
+      text: card.speakText || card.label,
+      audioUrl: card.audio || null,
+      rate: speechRate
+    });
+  }
 }
 
 function openDeleteConfirm(card) {

@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.2.0';
+const CACHE_VERSION = 'vanhmico-cache-v1.3.0';
 
 const CORE_ASSETS = [
   './',
@@ -23,6 +23,8 @@ const CORE_ASSETS = [
   './css/sign-language.css',
   './css/aac-board.css',
   './js/shared/storage.js',
+  './js/shared/i18n.js',
+  './js/shared/free-apis.js',
   './js/shared/cleanup.js',
   './js/shared/dom.js',
   './js/shared/audio.js',
@@ -42,7 +44,10 @@ const CORE_ASSETS = [
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
-  './assets/icons/apple-touch-icon.png'
+  './assets/icons/apple-touch-icon.png',
+  './assets/icons/shenhe-avatar.jpg',
+  './assets/images/shenhe-desktop.jpg',
+  './assets/images/shenhe-mobile.jpg'
 ];
 
 self.addEventListener('install', (event) => {

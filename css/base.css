@@ -1,5 +1,5 @@
 /**
- * VANHMICO - Base Reset & Responsive Frame (320px -> 2560px)
+ * VANHMICO - Base Reset, Responsive Frame (320px -> 2560px) & Shenhe Pastel Theme
  */
 
 *,
@@ -14,7 +14,26 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Cỡ chữ tùy chọn trong Settings */
+html[data-font-scale="large"] {
+  font-size: 18px;
+}
+
+html[data-font-scale="xlarge"] {
+  font-size: 20px;
+}
+
+/* Chế độ tương phản cao */
+html[data-high-contrast="true"] {
+  --text-primary: #0b1118;
+  --text-secondary: #1f2937;
+  --text-muted: #334155;
+  --border-subtle: #64748b;
+  --border-strong: #1e293b;
+}
+
 body {
+  position: relative;
   margin: 0;
   min-height: 100dvh;
   font-family: var(--font-sans);
@@ -26,10 +45,40 @@ body {
     radial-gradient(circle at 8% 6%, rgba(204, 229, 246, 0.45), transparent 34%),
     radial-gradient(circle at 92% 10%, rgba(200, 235, 217, 0.42), transparent 32%),
     radial-gradient(circle at 50% 96%, rgba(253, 224, 191, 0.36), transparent 40%);
-  background-attachment: fixed;
   padding-bottom: env(safe-area-inset-bottom, 0);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
+}
+
+/* Lớp nền nghệ thuật Shenhe pastel dịu mắt (điện thoại dùng bản dọc, máy tính dùng bản ngang) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background-image: url("../assets/images/shenhe-mobile.jpg");
+  background-size: cover;
+  background-position: center bottom;
+  background-repeat: no-repeat;
+  opacity: 0.42;
+  pointer-events: none;
+  transition: opacity var(--transition-base);
+}
+
+@media (min-width: 768px) {
+  body::before {
+    background-image: url("../assets/images/shenhe-desktop.jpg");
+    background-position: right center;
+    opacity: 0.48;
+  }
+}
+
+html[data-theme-bg="off"] body::before {
+  opacity: 0;
+}
+
+html[data-high-contrast="true"] body::before {
+  opacity: 0.16;
 }
 
 h1, h2, h3, h4, p, ul, ol, figure {
@@ -117,7 +166,7 @@ textarea:focus-visible,
   display: none !important;
 }
 
-/* Tôn trọng cài đặt giảm chuyển động của người dùng */
+/* Tôn trọng cài đặt giảm chuyển động (cả hệ điều hành lẫn Settings thủ công) */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -129,9 +178,39 @@ textarea:focus-visible,
   }
 }
 
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Tối ưu điện thoại siêu nhỏ (320px - 360px) */
+@media (max-width: 360px) {
+  .app-shell {
+    padding-left: var(--space-3);
+    padding-right: var(--space-3);
+  }
+}
+
+/* Điện thoại xoay ngang (chiều cao hạn chế) */
+@media (max-height: 520px) and (orientation: landscape) {
+  :root {
+    --topbar-height: 58px;
+  }
+}
+
 /* Màn hình rất lớn (1440px -> 2560px) */
 @media (min-width: 1440px) {
   :root {
-    --container-max: 1280px;
+    --container-max: 1300px;
+  }
+}
+
+@media (min-width: 1920px) {
+  :root {
+    --container-max: 1480px;
   }
 }

@@ -6,6 +6,8 @@ import { playSample, stopAllAudio, isSpeechSupported } from '../shared/audio.js'
 import { createMirrorController } from '../shared/mirror.js';
 import { createRecorderController } from '../shared/recorder.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
+import { applyDisplayPreferences, getLangMeta } from '../shared/i18n.js';
+import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 
@@ -23,6 +25,10 @@ const mouthVisualEl = document.getElementById('mouthVisual');
 const lessonCueEl = document.getElementById('lessonCue');
 const statusBannerEl = document.getElementById('statusBanner');
 const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
+const translationBoxEl = document.getElementById('translationBox');
+const translatedWordEl = document.getElementById('translatedWord');
+const translatedIpaEl = document.getElementById('translatedIpa');
+const listenTranslatedBtn = document.getElementById('listenTranslatedBtn');
 
 const practiceStageEl = document.getElementById('practiceStage');
 const mirrorPanelEl = document.getElementById('mirrorPanel');
@@ -39,6 +45,12 @@ const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
 
 const settings = loadSettings();
+applyDisplayPreferences(settings);
+const activeLang = settings.language || 'vi';
+const activeLangMeta = getLangMeta(activeLang);
+let currentTranslation = { text: '', audioUrl: null };
+let translationSeq = 0;
+
 let levels = [];
 let currentLevelIndex = 0;
 let currentItemIndex = 0;
@@ -267,10 +279,55 @@ function renderCurrentLesson() {
 
   renderIllustration(item);
   renderMouthVisual(item);
+  updateTranslation(item);
   setStatus('');
 
   prevBtn.disabled = currentItemIndex === 0;
   nextBtn.disabled = currentItemIndex >= level.items.length - 1;
+}
+
+async function updateTranslation(item) {
+  const seq = ++translationSeq;
+  currentTranslation = { text: '', audioUrl: null };
+
+  if (!settings.enableLearningApi || activeLang === 'vi' || !item?.text) {
+    translationBoxEl.hidden = true;
+    return;
+  }
+
+  translationBoxEl.hidden = false;
+  translatedWordEl.textContent = `Đang dịch sang ${activeLangMeta.label}...`;
+  translatedIpaEl.textContent = '';
+
+  const tr = await translateVietnamese(item.speakText || item.text, activeLang);
+  if (seq !== translationSeq) {
+    return;
+  }
+
+  if (!tr.ok) {
+    translatedWordEl.textContent = `Chưa kết nối dịch (${activeLangMeta.short})`;
+    translatedIpaEl.textContent = 'Cần mạng lần đầu để lưu đệm bản dịch.';
+    return;
+  }
+
+  currentTranslation.text = tr.text;
+  translatedWordEl.textContent = `${activeLangMeta.short}: ${tr.text}`;
+
+  if (activeLang === 'en') {
+    const dic = await lookupEnglishPhonetic(tr.text);
+    if (seq !== translationSeq) {
+      return;
+    }
+    if (dic.ok) {
+      currentTranslation.audioUrl = dic.audioUrl || null;
+      translatedIpaEl.textContent = dic.phonetic
+        ? `IPA: ${dic.phonetic}`
+        : (tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory');
+      return;
+    }
+  }
+
+  translatedIpaEl.textContent = tr.cached ? 'Đã lưu đệm offline' : 'Nguồn: MyMemory Free API';
 }
 
 async function handleListen() {
@@ -363,6 +420,17 @@ speedButtons.forEach((btn) => {
 });
 
 listenBtn.addEventListener('click', handleListen);
+listenTranslatedBtn.addEventListener('click', async () => {
+  if (!currentTranslation.text) {
+    return;
+  }
+  await playSample({
+    text: currentTranslation.text,
+    audioUrl: currentTranslation.audioUrl,
+    rate: currentSpeed,
+    lang: activeLangMeta.speechLang
+  });
+});
 recordBtn.addEventListener('click', handleRecordToggle);
 playbackBtn.addEventListener('click', handlePlayback);
 mirrorToggleBtn.addEventListener('click', handleToggleMirror);

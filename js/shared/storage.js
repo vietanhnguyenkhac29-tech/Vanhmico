@@ -11,11 +11,22 @@ export const DEFAULT_SETTINGS = Object.freeze({
   aacSpeed: 1.0,
   autoSpeakOnTap: true,
   lastPronounceLevel: 'am-don',
-  lastSignGroup: 'all'
+  lastSignGroup: 'all',
+  // Cài đặt mở rộng mới
+  language: 'vi',
+  fontScale: 'normal',
+  highContrast: false,
+  showThemeBg: true,
+  reduceMotion: false,
+  enableLearningApi: true
 });
 
 function isValidNumber(value, allowed) {
   return typeof value === 'number' && Number.isFinite(value) && allowed.includes(value);
+}
+
+function isOneOf(value, allowed) {
+  return typeof value === 'string' && allowed.includes(value);
 }
 
 function sanitizeSettings(raw) {
@@ -41,6 +52,24 @@ function sanitizeSettings(raw) {
   }
   if (typeof raw.lastSignGroup === 'string' && raw.lastSignGroup.length <= 40) {
     safe.lastSignGroup = raw.lastSignGroup;
+  }
+  if (isOneOf(raw.language, ['vi', 'en', 'ja'])) {
+    safe.language = raw.language;
+  }
+  if (isOneOf(raw.fontScale, ['normal', 'large', 'xlarge'])) {
+    safe.fontScale = raw.fontScale;
+  }
+  if (typeof raw.highContrast === 'boolean') {
+    safe.highContrast = raw.highContrast;
+  }
+  if (typeof raw.showThemeBg === 'boolean') {
+    safe.showThemeBg = raw.showThemeBg;
+  }
+  if (typeof raw.reduceMotion === 'boolean') {
+    safe.reduceMotion = raw.reduceMotion;
+  }
+  if (typeof raw.enableLearningApi === 'boolean') {
+    safe.enableLearningApi = raw.enableLearningApi;
   }
 
   return safe;

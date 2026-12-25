@@ -68,8 +68,12 @@ Nội dung bài tập, thứ tự sắp xếp và gợi ý đồng hành trong V
 
 - **HTML5 + CSS3 thuần + JavaScript (ES6 Modules)** — không cần build step, không phụ thuộc framework nặng.
 - **PWA** (`manifest.json` + `sw.js`) hỗ trợ cài đặt ra màn hình chính và hoạt động offline.
-- **LocalStorage** (lưu tốc độ đọc mặc định) & **IndexedDB** (lưu thẻ ảnh thật ở Bảng AAC).
-- **Web Speech API (`vi-VN`)** dự phòng giọng đọc tiếng Việt + **MediaRecorder API** (thu âm/nghe lại) + **getUserMedia** (gương soi camera trước).
+- **Đa ngôn ngữ (`VI` / `EN` / `JA`) & Trợ năng**: Chuyển ngôn ngữ giao diện/học tập, cỡ chữ (`Vừa / Lớn / Rất lớn`), tương phản cao, giảm chuyển động, bật/tắt ảnh nền **Shenhe pastel** (có sẵn bộ ảnh riêng cho Avatar, PC và Điện thoại để tải về).
+- **LocalStorage** (lưu cài đặt & bộ nhớ đệm bản dịch) & **IndexedDB** (lưu thẻ ảnh thật ở Bảng AAC).
+- **Web Speech API (`vi-VN` / `en-US` / `ja-JP`)** + **MediaRecorder API** (thu âm/nghe lại) + **getUserMedia** (gương soi camera trước).
+- **API miễn phí tùy chọn (không cần API key)**:
+  - **MyMemory Translation API** — dịch từ/câu sang tiếng Anh & tiếng Nhật (tự cache cục bộ để dùng offline lần sau).
+  - **Free Dictionary API** — tra phiên âm IPA & phát âm tiếng Anh chuẩn (khi có mạng).
 
 ---
 

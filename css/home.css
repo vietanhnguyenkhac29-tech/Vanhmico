@@ -19,11 +19,15 @@
 }
 
 .brand__logo {
-  width: 54px;
-  height: 54px;
-  border-radius: var(--radius-md);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center top;
   flex-shrink: 0;
+  border: 2.5px solid var(--mod-pronounce-border);
   box-shadow: var(--shadow-sm);
+  background: var(--bg-surface);
 }
 
 .brand__text {
@@ -213,6 +217,63 @@
   justify-content: space-between;
   gap: var(--space-3);
   flex-wrap: wrap;
+}
+
+.shenhe-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+}
+
+.shenhe-thumb {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 6px;
+  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  background: var(--bg-surface);
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  text-align: center;
+  transition: border-color var(--transition-fast), transform var(--transition-fast);
+}
+
+.shenhe-thumb:hover {
+  border-color: var(--accent-primary);
+  transform: translateY(-1px);
+}
+
+.shenhe-thumb img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+/* Màn hình điện thoại ngang */
+@media (max-height: 520px) and (orientation: landscape) {
+  .home-main {
+    min-height: auto;
+  }
+
+  .module-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--space-3);
+  }
+
+  .module-card {
+    flex-direction: column;
+    text-align: center;
+    min-height: 180px;
+    padding: var(--space-4);
+  }
+
+  .module-card__arrow {
+    display: none;
+  }
 }
 
 .home-footer {
