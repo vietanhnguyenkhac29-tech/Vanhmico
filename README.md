@@ -46,36 +46,44 @@ Every detail is intentionally kept simple so users can focus on expressing thems
 
 ## Visual Showcase
 
-<table>
+<p align="center"><sub><strong>Home Experience — Desktop &amp; Mobile</strong></sub></p>
+
+<table width="100%">
   <tr>
-    <td align="center" width="50%">
-      <img src="assets/showcase/preview-home.png" alt="VANHMICO Home Hub" width="100%" /><br />
-      <strong>Calm Home Hub</strong><br />
-      <sub>Three clear choices to start practicing in one tap</sub>
+    <td align="center" valign="top" width="79%">
+      <img src="assets/showcase/preview-home.png" alt="VANHMICO Desktop Home Hub" width="100%" />
+      <br /><strong>Desktop Home Hub</strong>
+      <br /><sub>Three clear choices to start practicing in one tap</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="assets/showcase/preview-pronunciation.png" alt="VANHMICO Pronunciation Practice" width="100%" /><br />
-      <strong>Pronunciation Practice</strong><br />
-      <sub>Large words, visual mouth guide, slow mode &amp; voice replay</sub>
+    <td align="center" valign="top" width="21%">
+      <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Home" width="100%" />
+      <br /><strong>Mobile View</strong>
+      <br /><sub>Thumb-friendly layout</sub>
     </td>
   </tr>
+</table>
+
+<p align="center"><sub><strong>Core Modules</strong></sub></p>
+
+<table width="100%">
   <tr>
-    <td align="center" width="50%">
-      <img src="assets/showcase/preview-sign.png" alt="VANHMICO Daily Sign Language" width="100%" /><br />
-      <strong>Daily Sign Language</strong><br />
-      <sub>Clear looping steps with gentle pacing and tips</sub>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/showcase/preview-pronunciation.png" alt="VANHMICO Pronunciation Practice" width="100%" />
+      <br /><strong>Pronunciation Practice</strong>
+      <br /><sub>Large words, visual mouth guide, slow mode &amp; clear AI voice</sub>
     </td>
-    <td align="center" width="50%">
-      <img src="assets/showcase/preview-aac.png" alt="VANHMICO Touch AAC Board" width="100%" /><br />
-      <strong>Touch AAC Board</strong><br />
-      <sub>Color-coded picture cards to build and speak sentences</sub>
+    <td align="center" valign="top" width="50%">
+      <img src="assets/showcase/preview-aac.png" alt="VANHMICO Touch AAC Board" width="100%" />
+      <br /><strong>Touch AAC Board</strong>
+      <br /><sub>Color-coded picture cards to build and speak sentences</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Experience" width="280" /><br />
-  <sub><strong>Made for Every Screen</strong> — Clean, thumb-friendly experience on mobile, tablet, and desktop</sub>
+  <img src="assets/showcase/preview-sign.png" alt="VANHMICO Daily Sign Language" width="72%" />
+  <br /><strong>Daily Sign Language</strong>
+  <br /><sub>Clear looping steps with gentle pacing and tips</sub>
 </p>
 
 ---
