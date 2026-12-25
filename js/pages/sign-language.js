@@ -7,7 +7,7 @@ import { playSample, stopAllAudio } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
 import { createHandTrackerController, evaluateHandPose } from '../shared/hand-tracker.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { applyDisplayPreferences, getLangMeta } from '../shared/i18n.js';
+import { applyDisplayPreferences, getLangMeta, t } from '../shared/i18n.js';
 import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerCleanup } from '../shared/cleanup.js';
@@ -460,7 +460,7 @@ listenTranslatedBtn.addEventListener('click', async () => {
 pauseLoopBtn.addEventListener('click', () => {
   loopPaused = !loopPaused;
   pauseLoopBtn.setAttribute('aria-pressed', loopPaused ? 'true' : 'false');
-  pauseLoopLabel.textContent = loopPaused ? 'Tiếp tục' : 'Tạm dừng';
+  pauseLoopLabel.textContent = loopPaused ? t(activeLang, 'resume') : t(activeLang, 'pause');
 
   const video = signDemoFrameEl.querySelector('video');
   if (video) {

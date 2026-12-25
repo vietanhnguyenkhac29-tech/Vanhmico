@@ -6,7 +6,7 @@ import { playSample, stopAllAudio, isSpeechSupported } from '../shared/audio.js'
 import { createMirrorController } from '../shared/mirror.js';
 import { createRecorderController } from '../shared/recorder.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
-import { applyDisplayPreferences, getLangMeta } from '../shared/i18n.js';
+import { applyDisplayPreferences, getLangMeta, t } from '../shared/i18n.js';
 import { translateVietnamese, lookupEnglishPhonetic } from '../shared/free-apis.js';
 import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
@@ -62,7 +62,7 @@ const recorder = createRecorderController({
     const recording = state === 'recording';
     recordBtn.classList.toggle('is-recording', recording);
     recordBtn.setAttribute('aria-pressed', recording ? 'true' : 'false');
-    recordBtnLabel.textContent = recording ? 'Dừng thu' : 'Thu âm';
+    recordBtnLabel.textContent = recording ? t(activeLang, 'stopRecord') : t(activeLang, 'record');
     playbackBtn.disabled = recording || !hasRecording;
 
     if (recording) {
