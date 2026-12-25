@@ -1,5 +1,7 @@
 # VANHMICO — Gentle Speech, Sign Language & AAC Web App
 
+> **Live Web App:** https://vietanhnguyenkhac29-tech.github.io/vanhmico/
+>
 > **One screen. One task. Calm pastel design. Works offline. No sign-in required.**
 
 **VANHMICO** is a lightweight, cross-platform Progressive Web App (PWA) designed to support **speech pronunciation practice, daily sign language, and Augmentative & Alternative Communication (AAC)** for people with speech delays, Down syndrome, rehabilitation patients, and anyone facing communication barriers.
