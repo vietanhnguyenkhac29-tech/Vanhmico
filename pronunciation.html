@@ -4,8 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#faf7f0">
-  <meta name="description" content="60 bài luyện phát âm tiếng Việt nhẹ nhàng theo 3 nấc bài tập với hình khẩu hình, gương soi camera trước và thu âm nghe lại.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="description" content="60 bài luyện phát âm tiếng Việt nhẹ nhàng theo 3 nấc bài tập với hình khẩu hình, gương soi camera trước, AI nhận diện miệng và thu âm nghe lại.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -101,10 +101,16 @@
       <aside id="mirrorPanel" class="mirror-panel" hidden aria-label="Gương soi khẩu hình">
         <div class="mirror-panel__header">
           <h2 class="mirror-panel__label" data-i18n="mirrorTitle">Gương soi của bạn</h2>
-          <button type="button" id="closeMirrorBtn" class="big-btn big-btn--compact" data-i18n="closeMirror">Tắt gương</button>
+          <div class="mirror-panel__btns">
+            <button type="button" id="mouthTrackToggleBtn" class="big-btn big-btn--compact big-btn--soft-blue" aria-pressed="false">
+              <span data-i18n="mouthTrackBtn">Nhận diện miệng</span>
+            </button>
+            <button type="button" id="closeMirrorBtn" class="big-btn big-btn--compact" data-i18n="closeMirror">Tắt gương</button>
+          </div>
         </div>
         <div class="mirror-stage">
           <video id="mirrorVideo" autoplay playsinline muted hidden></video>
+          <canvas id="mouthCanvas" class="mouth-overlay-canvas" hidden aria-hidden="true"></canvas>
           <div id="mirrorPlaceholder" class="mirror-stage__placeholder">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="12" cy="8" r="4"></circle>
@@ -112,6 +118,36 @@
             </svg>
             <p data-i18n="mirrorPrivacy">Hình ảnh camera chỉ hiện ngay trên máy của bạn, không lưu và không gửi đi đâu.</p>
           </div>
+        </div>
+
+        <div id="mouthFeedbackBox" class="mouth-feedback" hidden aria-live="polite">
+          <div class="mouth-feedback__top">
+            <span id="mouthFaceBadge" class="mouth-face-badge" data-i18n="noFaceDetected">Chưa thấy khuôn mặt</span>
+            <span id="mouthScoreText" class="mouth-score-text">0%</span>
+          </div>
+
+          <div class="mouth-meter" aria-hidden="true">
+            <div id="mouthMeterFill" class="mouth-meter__fill"></div>
+          </div>
+
+          <p id="mouthFeedbackHint" class="mouth-feedback__hint" data-i18n="mouthStartHint">Bấm "Nhận diện miệng" để vẽ viền môi và xem phản hồi khẩu hình trực tiếp nhé.</p>
+
+          <div class="mouth-metrics" aria-label="Thông số khẩu hình miệng">
+            <div class="mouth-metric-pill">
+              <span class="mouth-metric-pill__label" data-i18n="metricOpen">Độ mở</span>
+              <span id="mouthOpenValue" class="mouth-metric-pill__value">—</span>
+            </div>
+            <div class="mouth-metric-pill">
+              <span class="mouth-metric-pill__label" data-i18n="metricWidth">Khóe môi</span>
+              <span id="mouthWidthValue" class="mouth-metric-pill__value">—</span>
+            </div>
+            <div class="mouth-metric-pill">
+              <span class="mouth-metric-pill__label" data-i18n="metricShape">Dáng môi</span>
+              <span id="mouthShapeValue" class="mouth-metric-pill__value">—</span>
+            </div>
+          </div>
+
+          <p class="field__hint mouth-privacy-note" data-i18n="mouthPrivacyNote">AI nhận diện khẩu hình chạy ngay trong trình duyệt, không gửi ảnh/video lên mạng.</p>
         </div>
       </aside>
     </section>

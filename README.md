@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
-  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.2"><img src="https://img.shields.io/badge/Release-v1.0.2-4ea57f?style=for-the-badge" alt="Release v1.0.2" /></a>
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.3"><img src="https://img.shields.io/badge/Release-v1.0.3-4ea57f?style=for-the-badge" alt="Release v1.0.3" /></a>
   <img src="https://img.shields.io/badge/Practice_Library-156_Guided_Items-df8f48?style=for-the-badge" alt="156 Guided Items" />
 </p>
 
@@ -92,7 +92,7 @@ Every detail is intentionally kept simple so users can focus on expressing thems
 
 | Experience | Library | Highlights |
 | :--- | :---: | :--- |
-| **Pronunciation Practice** | **60 guided exercises** | Progress from single sounds and familiar words to everyday short phrases, with clear mouth-shape guidance, slow/normal playback, a practice mirror, and self-replay. |
+| **Pronunciation Practice** | **60 guided exercises** | Progress from single sounds and familiar words to everyday short phrases, with visual mouth-shape guidance, slow/normal playback, a practice mirror with live mouth tracking, and self-replay. |
 | **Daily Sign Language** | **48 everyday signs** | Essential daily signs organized by life topic with step-by-step visual pacing, adjustable slow speed, spoken word pairing, and live hand-practice support. |
 | **Touch AAC Board** | **48 starter cards** | Express needs, feelings, health, and people effortlessly. Tap cards to build and speak full sentences, and personalize the board with familiar real photos in Companion Mode. |
 
@@ -122,6 +122,7 @@ VANHMICO's learning flow is thoughtfully shaped around widely recognized princip
 - [x] Cross-platform mobile, tablet & desktop experience with offline readiness
 - [x] Multilingual interface (`VI / EN / JA`) & customizable accessibility settings
 - [x] Live hand-tracking mirror option for sign-language practice
+- [x] Live mouth-shape tracking mirror option for pronunciation practice
 - [ ] Real-voice studio audio packs for even warmer speech models
 - [ ] Expanded sign library for advanced everyday scenarios
 - [ ] Easy personal board backup & restore for caregivers
@@ -134,7 +135,7 @@ VANHMICO's learning flow is thoughtfully shaped around widely recognized princip
 <div align="center">
 
 <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.2"><strong>Release v1.0.2</strong></a> ·
+<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.3"><strong>Release v1.0.3</strong></a> ·
 <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Feedback &amp; Issues</strong></a>
 
 <sub>Designed with warmth for calm, accessible everyday communication.</sub>

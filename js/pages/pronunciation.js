@@ -4,6 +4,7 @@
 
 import { playSample, stopAllAudio, isSpeechSupported } from '../shared/audio.js';
 import { createMirrorController } from '../shared/mirror.js';
+import { createMouthTrackerController, evaluateMouthShape } from '../shared/mouth-tracker.js';
 import { createRecorderController } from '../shared/recorder.js';
 import { loadSettings, saveSettings } from '../shared/storage.js';
 import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
@@ -34,9 +35,19 @@ const listenTranslatedBtn = document.getElementById('listenTranslatedBtn');
 const practiceStageEl = document.getElementById('practiceStage');
 const mirrorPanelEl = document.getElementById('mirrorPanel');
 const mirrorVideoEl = document.getElementById('mirrorVideo');
+const mouthCanvasEl = document.getElementById('mouthCanvas');
 const mirrorPlaceholderEl = document.getElementById('mirrorPlaceholder');
 const mirrorToggleBtn = document.getElementById('mirrorToggleBtn');
+const mouthTrackToggleBtn = document.getElementById('mouthTrackToggleBtn');
 const closeMirrorBtn = document.getElementById('closeMirrorBtn');
+const mouthFeedbackBoxEl = document.getElementById('mouthFeedbackBox');
+const mouthFaceBadgeEl = document.getElementById('mouthFaceBadge');
+const mouthScoreTextEl = document.getElementById('mouthScoreText');
+const mouthMeterFillEl = document.getElementById('mouthMeterFill');
+const mouthFeedbackHintEl = document.getElementById('mouthFeedbackHint');
+const mouthOpenValueEl = document.getElementById('mouthOpenValue');
+const mouthWidthValueEl = document.getElementById('mouthWidthValue');
+const mouthShapeValueEl = document.getElementById('mouthShapeValue');
 
 const listenBtn = document.getElementById('listenBtn');
 const recordBtn = document.getElementById('recordBtn');
@@ -58,6 +69,128 @@ let currentItemIndex = 0;
 let currentSpeed = settings.pronounceSpeed || 1.0;
 
 const mirror = createMirrorController(mirrorVideoEl, mirrorPlaceholderEl);
+let matchedHoldStart = 0;
+let celebratedItemId = null;
+
+function setMouthTrackBtnLabel(key) {
+  const span = mouthTrackToggleBtn.querySelector('span');
+  if (span) {
+    span.setAttribute('data-i18n', key);
+    span.textContent = t(activeLang, key);
+  } else {
+    mouthTrackToggleBtn.textContent = t(activeLang, key);
+  }
+}
+
+function resetMouthFeedback() {
+  mouthFaceBadgeEl.textContent = t(activeLang, 'noFaceDetected');
+  mouthScoreTextEl.textContent = '0%';
+  mouthMeterFillEl.style.width = '0%';
+  mouthFeedbackBoxEl.classList.remove('is-matched');
+  mouthFeedbackHintEl.textContent = t(activeLang, 'mouthStartHint');
+  mouthOpenValueEl.textContent = '—';
+  mouthWidthValueEl.textContent = '—';
+  mouthShapeValueEl.textContent = '—';
+  matchedHoldStart = 0;
+}
+
+function openLevelLabel(openLevel) {
+  if (openLevel === 'closed') return t(activeLang, 'openClosed');
+  if (openLevel === 'open') return t(activeLang, 'openWide');
+  return t(activeLang, 'openSlightly');
+}
+
+function shapeStateLabel(shapeState) {
+  if (shapeState === 'pucker') return t(activeLang, 'shapePucker');
+  if (shapeState === 'round') return t(activeLang, 'shapeRound');
+  if (shapeState === 'wide') return t(activeLang, 'shapeWide');
+  if (shapeState === 'smile') return t(activeLang, 'shapeSmile');
+  return t(activeLang, 'shapeNeutral');
+}
+
+const mouthTracker = createMouthTrackerController({
+  videoEl: mirrorVideoEl,
+  canvasEl: mouthCanvasEl,
+  onStatusChange: ({ state, messageKey }) => {
+    if (state === 'loading') {
+      mouthFeedbackBoxEl.hidden = false;
+      mouthFeedbackHintEl.textContent = t(activeLang, messageKey || 'mouthLoading');
+      mouthTrackToggleBtn.disabled = true;
+    } else if (state === 'running') {
+      mouthTrackToggleBtn.disabled = false;
+      mouthTrackToggleBtn.setAttribute('aria-pressed', 'true');
+      mouthTrackToggleBtn.classList.add('big-btn--active');
+      setMouthTrackBtnLabel('mouthTrackStopBtn');
+      mouthCanvasEl.hidden = false;
+      mouthFeedbackBoxEl.hidden = false;
+      mouthFeedbackHintEl.textContent = t(activeLang, messageKey || 'mouthRunning');
+    } else if (state === 'error') {
+      mouthTrackToggleBtn.disabled = false;
+      mouthTrackToggleBtn.setAttribute('aria-pressed', 'false');
+      mouthTrackToggleBtn.classList.remove('big-btn--active');
+      setMouthTrackBtnLabel('mouthTrackBtn');
+      mouthCanvasEl.hidden = true;
+      mouthFeedbackBoxEl.hidden = false;
+      mouthFeedbackHintEl.textContent = t(activeLang, messageKey || 'mouthLoadError');
+    }
+  },
+  onFrameResult: ({ faceDetected, mouthInfo, stopped }) => {
+    if (stopped) {
+      resetMouthFeedback();
+      return;
+    }
+
+    mouthFaceBadgeEl.textContent = faceDetected
+      ? t(activeLang, 'faceDetected')
+      : t(activeLang, 'noFaceDetected');
+
+    if (mouthInfo) {
+      mouthOpenValueEl.textContent = openLevelLabel(mouthInfo.openLevel);
+      mouthWidthValueEl.textContent = `${Math.round(mouthInfo.mwr * 100)}%`;
+      mouthShapeValueEl.textContent = shapeStateLabel(mouthInfo.shapeState);
+    } else {
+      mouthOpenValueEl.textContent = '—';
+      mouthWidthValueEl.textContent = '—';
+      mouthShapeValueEl.textContent = '—';
+    }
+
+    const item = getCurrentItem();
+    const evaluation = evaluateMouthShape(item?.mouthShape, mouthInfo, activeLang);
+    mouthScoreTextEl.textContent = `${evaluation.score}%`;
+    mouthMeterFillEl.style.width = `${evaluation.score}%`;
+    mouthFeedbackHintEl.textContent = evaluation.hint;
+    mouthFeedbackBoxEl.classList.toggle('is-matched', evaluation.matched);
+
+    if (evaluation.matched && item) {
+      const now = performance.now();
+      if (!matchedHoldStart) {
+        matchedHoldStart = now;
+      } else if (now - matchedHoldStart >= 750 && celebratedItemId !== item.id) {
+        celebratedItemId = item.id;
+        showToast(`✓ ${item.text}`);
+        if (navigator.vibrate) {
+          try {
+            navigator.vibrate(35);
+          } catch {
+            // Bỏ qua
+          }
+        }
+      }
+    } else {
+      matchedHoldStart = 0;
+    }
+  }
+});
+
+function stopMouthTrackingUi() {
+  mouthTracker.stop();
+  mouthCanvasEl.hidden = true;
+  mouthTrackToggleBtn.disabled = false;
+  mouthTrackToggleBtn.setAttribute('aria-pressed', 'false');
+  mouthTrackToggleBtn.classList.remove('big-btn--active');
+  setMouthTrackBtnLabel('mouthTrackBtn');
+  resetMouthFeedback();
+}
 const recorder = createRecorderController({
   onStateChange: ({ state, hasRecording }) => {
     const recording = state === 'recording';
@@ -265,6 +398,8 @@ function renderCurrentLesson() {
   levelBadgeEl.textContent = level.shortTitle || level.title;
   lessonProgressEl.textContent = `${currentItemIndex + 1} / ${level.items.length}`;
   lessonWordEl.textContent = item.text;
+  matchedHoldStart = 0;
+  celebratedItemId = null;
 
   if (item.syllables && item.syllables !== item.text) {
     lessonSyllablesEl.textContent = item.syllables;
@@ -379,6 +514,8 @@ function setMirrorUi(open) {
 async function handleToggleMirror() {
   const res = await mirror.toggle();
   if (!res.ok) {
+    stopMouthTrackingUi();
+    mouthFeedbackBoxEl.hidden = true;
     setMirrorUi(false);
     setStatus(res.message, 'warn');
     showToast(res.message);
@@ -386,9 +523,34 @@ async function handleToggleMirror() {
   }
   setMirrorUi(res.active);
   if (res.active) {
+    mouthFeedbackBoxEl.hidden = false;
+    resetMouthFeedback();
     showToast(t(activeLang, 'toastMirrorOn'));
+  } else {
+    stopMouthTrackingUi();
+    mouthFeedbackBoxEl.hidden = true;
   }
 }
+
+mouthTrackToggleBtn.addEventListener('click', async () => {
+  if (!mirror.isActive()) {
+    const camRes = await mirror.start();
+    if (!camRes.ok) {
+      setStatus(camRes.message, 'warn');
+      showToast(camRes.message);
+      return;
+    }
+    setMirrorUi(true);
+  }
+
+  if (mouthTracker.isRunning()) {
+    stopMouthTrackingUi();
+    mouthFeedbackHintEl.textContent = t(activeLang, 'mouthPausedHint');
+    return;
+  }
+
+  await mouthTracker.start();
+});
 
 speedButtons.forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -424,12 +586,20 @@ recordBtn.addEventListener('click', handleRecordToggle);
 playbackBtn.addEventListener('click', handlePlayback);
 mirrorToggleBtn.addEventListener('click', handleToggleMirror);
 closeMirrorBtn.addEventListener('click', () => {
+  stopMouthTrackingUi();
+  mouthFeedbackBoxEl.hidden = true;
   mirror.stop();
   setMirrorUi(false);
 });
 
-registerCleanup(() => {
+registerCleanup((reason) => {
+  stopMouthTrackingUi();
+  mouthFeedbackBoxEl.hidden = true;
+  mirror.stop();
   setMirrorUi(false);
+  if (reason === 'unload') {
+    mouthTracker.destroy();
+  }
 });
 
 prevBtn.addEventListener('click', () => {
