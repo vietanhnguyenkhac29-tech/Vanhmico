@@ -6,7 +6,7 @@ import { playSample, playSequence, stopAllAudio } from '../shared/audio.js';
 import { attachLongPress } from '../shared/long-press.js';
 import { loadSettings } from '../shared/storage.js';
 import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
-import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast } from '../shared/dom.js';
+import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast, trapModalFocus } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
 
@@ -60,6 +60,9 @@ let sentence = [];
 let companionUnlocked = false;
 let pendingImageDataUrl = null;
 let pendingDeleteCard = null;
+let photoSeq = 0;
+let lastAddModalTrigger = null;
+let lastDeleteModalTrigger = null;
 
 function getCombinedCards() {
   return [...customCards, ...defaultCards];
@@ -162,8 +165,9 @@ function handleTapCard(card) {
   }
 }
 
-function openDeleteConfirm(card) {
+function openDeleteConfirm(card, triggerEl = null) {
   pendingDeleteCard = card;
+  lastDeleteModalTrigger = triggerEl || document.activeElement;
   deleteConfirmText.textContent = t(activeLang, 'deleteConfirmQuestion').replace('{label}', card.label);
   deleteConfirmModal.hidden = false;
   cancelDeleteBtn.focus();
@@ -172,6 +176,10 @@ function openDeleteConfirm(card) {
 function closeDeleteConfirm() {
   pendingDeleteCard = null;
   deleteConfirmModal.hidden = true;
+  if (lastDeleteModalTrigger && typeof lastDeleteModalTrigger.focus === 'function' && lastDeleteModalTrigger.isConnected) {
+    lastDeleteModalTrigger.focus();
+  }
+  lastDeleteModalTrigger = null;
 }
 
 function renderGrid() {
@@ -227,7 +235,7 @@ function renderGrid() {
       });
       delBtn.addEventListener('click', (event) => {
         event.stopPropagation();
-        openDeleteConfirm(card);
+        openDeleteConfirm(card, delBtn);
       });
       wrap.appendChild(delBtn);
     }
@@ -237,6 +245,7 @@ function renderGrid() {
 }
 
 function resetAddForm() {
+  photoSeq += 1;
   addCardForm.reset();
   pendingImageDataUrl = null;
   photoPreviewBox.hidden = true;
@@ -246,6 +255,7 @@ function resetAddForm() {
 }
 
 function openAddModal() {
+  lastAddModalTrigger = document.activeElement;
   resetAddForm();
   addCardModal.hidden = false;
   cardLabelInput.focus();
@@ -254,6 +264,10 @@ function openAddModal() {
 function closeAddModal() {
   addCardModal.hidden = true;
   resetAddForm();
+  if (lastAddModalTrigger && typeof lastAddModalTrigger.focus === 'function' && lastAddModalTrigger.isConnected) {
+    lastAddModalTrigger.focus();
+  }
+  lastAddModalTrigger = null;
 }
 
 attachLongPress(companionLockBtn, {
@@ -323,6 +337,7 @@ confirmDeleteBtn.addEventListener('click', async () => {
 });
 
 cardPhotoInput.addEventListener('change', async () => {
+  const seq = ++photoSeq;
   formMessage.textContent = '';
   const file = cardPhotoInput.files?.[0];
   if (!file) {
@@ -335,17 +350,25 @@ cardPhotoInput.addEventListener('change', async () => {
     saveCardBtn.disabled = true;
     formMessage.textContent = t(activeLang, 'formCompressingPhoto');
     const dataUrl = await compressImageFile(file, 512, 0.82);
+    if (seq !== photoSeq || addCardModal.hidden) {
+      return;
+    }
     pendingImageDataUrl = dataUrl;
     photoPreviewImg.src = dataUrl;
     photoPreviewBox.hidden = false;
     formMessage.textContent = t(activeLang, 'formPhotoReady');
   } catch (err) {
+    if (seq !== photoSeq || addCardModal.hidden) {
+      return;
+    }
     pendingImageDataUrl = null;
     photoPreviewBox.hidden = true;
     cardPhotoInput.value = '';
     formMessage.textContent = (activeLang === 'vi' && err?.message) ? err.message : t(activeLang, 'formPhotoError');
   } finally {
-    saveCardBtn.disabled = false;
+    if (seq === photoSeq && !addCardModal.hidden) {
+      saveCardBtn.disabled = false;
+    }
   }
 });
 
@@ -423,11 +446,17 @@ clearSentenceBtn.addEventListener('click', () => {
 });
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape') {
-    if (!addCardModal.hidden) {
+  if (!addCardModal.hidden) {
+    if (event.key === 'Escape') {
       closeAddModal();
-    } else if (!deleteConfirmModal.hidden) {
+    } else {
+      trapModalFocus(addCardModal, event);
+    }
+  } else if (!deleteConfirmModal.hidden) {
+    if (event.key === 'Escape') {
       closeDeleteConfirm();
+    } else {
+      trapModalFocus(deleteConfirmModal, event);
     }
   }
 });

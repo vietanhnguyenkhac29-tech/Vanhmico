@@ -195,7 +195,39 @@ export const UI_STRINGS = Object.freeze({
     deleteConfirmTitle: 'Xóa thẻ tự thêm?',
     deleteConfirmDefault: 'Bạn muốn xóa thẻ này khỏi bảng giao tiếp?',
     keepCardBtn: 'Giữ lại',
-    confirmDeleteBtn: 'Xóa thẻ'
+    confirmDeleteBtn: 'Xóa thẻ',
+    signBadgeFallback: 'Ký hiệu',
+    illustrationAltFor: 'Hình minh họa cho {word}',
+    mirrorUnsupported: 'Thiết bị hoặc trình duyệt này chưa hỗ trợ mở camera (cần chạy qua HTTPS hoặc localhost).',
+    mirrorDenied: 'Bạn chưa cấp quyền camera. Bạn vẫn có thể luyện tập bình thường nhé!',
+    mirrorNotFound: 'Không tìm thấy camera trước trên thiết bị này.',
+    mirrorError: 'Chưa mở được camera lúc này. Bạn thử lại sau một chút nhé!',
+    recorderUnsupported: 'Thiết bị chưa hỗ trợ thu âm trực tiếp (cần chạy qua HTTPS hoặc localhost).',
+    recorderDenied: 'Bạn chưa cấp quyền micro. Bạn vẫn có thể nghe mẫu và luyện nói nhé!',
+    recorderNotFound: 'Không tìm thấy micro trên thiết bị này.',
+    recorderError: 'Chưa thu âm được lúc này. Bạn thử lại nhẹ nhàng nhé!',
+    recorderNeedRecordFirst: 'Bạn hãy bấm Thu âm trước khi nghe lại nhé.',
+    pageTitleHome: 'VANHMICO — Luyện phát âm, Ký hiệu tay & Giao tiếp AAC',
+    pageTitlePronounce: 'VANHMICO — Luyện phát âm',
+    pageTitleSign: 'VANHMICO — Ký hiệu tay',
+    pageTitleAac: 'VANHMICO — Bảng giao tiếp AAC',
+    skipToMain: 'Chuyển đến nội dung chính',
+    ariaBackHome: 'Quay lại trang chủ',
+    ariaMirrorToggle: 'Bật hoặc tắt Gương soi camera trước',
+    ariaCompanionLock: 'Cài đặt và Chế độ Người đồng hành. Nhấn giữ 3 giây để mở.',
+    ariaCompanionBoardLock: 'Chế độ Người đồng hành. Nhấn giữ 3 giây để mở khóa.',
+    ariaClose: 'Đóng',
+    ariaNavModules: 'Chọn chức năng luyện tập',
+    ariaSelectLang: 'Chọn ngôn ngữ',
+    ariaSentenceBar: 'Thanh ghép câu',
+    ariaAacFilters: 'Lọc nhóm thẻ giao tiếp',
+    ariaAacGrid: 'Các thẻ giao tiếp',
+    ariaLevelTabs: 'Chọn nấc bài tập phát âm',
+    ariaPronounceSpeed: 'Chọn tốc độ đọc mẫu',
+    ariaSignGroups: 'Lọc theo nhóm ký hiệu',
+    ariaSignSpeed: 'Chọn tốc độ lặp ký hiệu',
+    ariaSignSteps: 'Các bước thực hiện ký hiệu',
+    ariaSignList: 'Danh sách ký hiệu'
   },
   en: {
     brandTagline: 'Gentle communication companion',
@@ -381,7 +413,39 @@ export const UI_STRINGS = Object.freeze({
     deleteConfirmTitle: 'Delete custom card?',
     deleteConfirmDefault: 'Remove this card from the board?',
     keepCardBtn: 'Keep',
-    confirmDeleteBtn: 'Delete'
+    confirmDeleteBtn: 'Delete',
+    signBadgeFallback: 'Sign',
+    illustrationAltFor: 'Illustration for {word}',
+    mirrorUnsupported: 'This browser does not support camera access (HTTPS or localhost required).',
+    mirrorDenied: 'Camera permission was not granted. You can still practice normally!',
+    mirrorNotFound: 'No front camera was found on this device.',
+    mirrorError: 'Could not open the camera right now. Please try again in a moment!',
+    recorderUnsupported: 'This device does not support direct voice recording (HTTPS or localhost required).',
+    recorderDenied: 'Microphone permission was not granted. You can still listen and practice speaking!',
+    recorderNotFound: 'No microphone was found on this device.',
+    recorderError: 'Could not record audio right now. Please try again gently!',
+    recorderNeedRecordFirst: 'Please tap Record before playing back your voice.',
+    pageTitleHome: 'VANHMICO — Speech, Sign Language & AAC Companion',
+    pageTitlePronounce: 'VANHMICO — Pronunciation Practice',
+    pageTitleSign: 'VANHMICO — Sign Language',
+    pageTitleAac: 'VANHMICO — AAC Board',
+    skipToMain: 'Skip to main content',
+    ariaBackHome: 'Back to home',
+    ariaMirrorToggle: 'Toggle front camera mirror',
+    ariaCompanionLock: 'Settings and Companion Mode. Hold for 3 seconds to open.',
+    ariaCompanionBoardLock: 'Companion Mode. Hold for 3 seconds to unlock.',
+    ariaClose: 'Close',
+    ariaNavModules: 'Choose practice module',
+    ariaSelectLang: 'Choose language',
+    ariaSentenceBar: 'Sentence builder bar',
+    ariaAacFilters: 'Filter communication card groups',
+    ariaAacGrid: 'Communication cards',
+    ariaLevelTabs: 'Choose pronunciation level',
+    ariaPronounceSpeed: 'Choose speech speed',
+    ariaSignGroups: 'Filter sign language groups',
+    ariaSignSpeed: 'Choose sign loop speed',
+    ariaSignSteps: 'Steps to perform sign',
+    ariaSignList: 'Sign list'
   },
   ja: {
     brandTagline: 'やさしいコミュニケーション支援',
@@ -450,9 +514,9 @@ export const UI_STRINGS = Object.freeze({
     mouthTrackStopBtn: 'にんしきていし',
     noFaceDetected: 'かおがみえません',
     faceDetected: 'かおをけんしゅつ',
-    mouthStartHint: '「くちのにんしき」をおすと くちびるのらんとアドバイスがひょうじされます。',
+    mouthStartHint: '「くちのにんしき」をおすと くちびるのりんかくとアドバイスがひょうじされます。',
     mouthPausedHint: 'にんしきをとめました。かがみはそのままつかえます。',
-    mouthLoading: 'くちのにんしきを読み込み中（たんまつないでじっこう）…',
+    mouthLoading: 'くちのにんしきをよみこみちゅう（たんまつないでじっこう）…',
     mouthRunning: 'くちのかたちをリアルタイムでかくにんちゅう。',
     mouthLoadError: 'よみこめませんでした（しょかいのみねっとひつよう）。かがみはそのままつかえます。',
     mouthPrivacyNote: 'AIしょりはブラウザないのみで おこなわれます。',
@@ -539,7 +603,7 @@ export const UI_STRINGS = Object.freeze({
     toastHold3sUnlock: '3びょうながおしでかいじょできます',
     toastSentenceFull: 'ぶんは {max} まいまでです。「すべてけす」であたらしくつくれます。',
     toastCardDeleted: '「{label}」をさくじょしました',
-    toastCardDeleteError: 'いまはカードを削除できません。',
+    toastCardDeleteError: 'いまはカードをさくじょできません。',
     toastCardAdded: '「{label}」をついかしました！',
     deleteConfirmQuestion: '「{label}」をボードからさくじょしますか？',
     ariaRemoveCard: '{label} をはずす',
@@ -564,10 +628,42 @@ export const UI_STRINGS = Object.freeze({
     formSaveError: 'カードをほぞんできませんでした。もういちどおためしください。',
     cancelBtn: 'キャンセル',
     saveCardBtn: 'ほぞんする',
-    deleteConfirmTitle: 'このカードを削除しますか？',
+    deleteConfirmTitle: 'このカードをさくじょしますか？',
     deleteConfirmDefault: 'このカードをボードからさくじょしますか？',
     keepCardBtn: 'のこす',
-    confirmDeleteBtn: 'さくじょ'
+    confirmDeleteBtn: 'さくじょ',
+    signBadgeFallback: 'サイン',
+    illustrationAltFor: '{word} のイラスト',
+    mirrorUnsupported: 'このブラウザはカメラにたいおうしていません（HTTPS または localhost がひつようです）。',
+    mirrorDenied: 'カメラのきょかがありません。そのままれんしゅうできます！',
+    mirrorNotFound: 'インカメラがみつかりません。',
+    mirrorError: 'いまカメラをひらけません。すこしまってからためしてください。',
+    recorderUnsupported: 'このたんまつはろくおんにたいおうしていません（HTTPS または localhost がひつようです）。',
+    recorderDenied: 'マイクのきょかがありません。おてほんをきいてれんしゅうできます！',
+    recorderNotFound: 'マイクがみつかりません。',
+    recorderError: 'いまろくおんできません。もういちどためしてください。',
+    recorderNeedRecordFirst: 'さいせいのまえに「ろくおん」をおしてください。',
+    pageTitleHome: 'VANHMICO — はつおん・しゅわ・AACしえんアプリ',
+    pageTitlePronounce: 'VANHMICO — はつおんれんしゅう',
+    pageTitleSign: 'VANHMICO — しゅわ・てサイン',
+    pageTitleAac: 'VANHMICO — AACボード',
+    skipToMain: 'ほんぶんへすすむ',
+    ariaBackHome: 'ホームへもどる',
+    ariaMirrorToggle: 'インカメラのかがみをきりかえ',
+    ariaCompanionLock: 'せっていとサポートモード。3びょうながおしでひらきます。',
+    ariaCompanionBoardLock: 'サポートモード。3びょうながおしでかいじょします。',
+    ariaClose: 'とじる',
+    ariaNavModules: 'れんしゅうをえらぶ',
+    ariaSelectLang: 'げんごをえらぶ',
+    ariaSentenceBar: 'ぶんづくりバー',
+    ariaAacFilters: 'カードグループでしぼりこむ',
+    ariaAacGrid: 'コミュニケーションカード',
+    ariaLevelTabs: 'はつおんレベルをえらぶ',
+    ariaPronounceSpeed: 'よみあげそくどをえらぶ',
+    ariaSignGroups: 'サイングループでしぼりこむ',
+    ariaSignSpeed: 'くりかえしそくどをえらぶ',
+    ariaSignSteps: 'サインのやりかた',
+    ariaSignList: 'サインいちらん'
   }
 });
 
@@ -611,6 +707,11 @@ export function applyDisplayPreferences(settings) {
   root.dataset.themeBg = settings?.showThemeBg === false ? 'off' : 'on';
   root.dataset.reduceMotion = settings?.reduceMotion ? 'true' : 'false';
 
+  const titleKey = document.querySelector('title[data-i18n-title]')?.getAttribute('data-i18n-title');
+  if (titleKey) {
+    document.title = t(lang, titleKey);
+  }
+
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     const key = el.getAttribute('data-i18n');
     if (key) {
@@ -622,6 +723,13 @@ export function applyDisplayPreferences(settings) {
     const key = el.getAttribute('data-i18n-placeholder');
     if (key) {
       el.setAttribute('placeholder', t(lang, key));
+    }
+  });
+
+  document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+    const key = el.getAttribute('data-i18n-aria');
+    if (key) {
+      el.setAttribute('aria-label', t(lang, key));
     }
   });
 }

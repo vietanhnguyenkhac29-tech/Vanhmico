@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="Bảng giao tiếp chạm AAC gồm 48 thẻ từ cốt lõi và sinh hoạt màu pastel, thanh ghép câu có giọng đọc và chế độ Người đồng hành thêm ảnh thật.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>VANHMICO — Bảng giao tiếp AAC</title>
+  <title data-i18n-title="pageTitleAac">VANHMICO — Bảng giao tiếp AAC</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/aac-board.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến bảng thẻ giao tiếp</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Chuyển đến bảng thẻ giao tiếp</a>
 
   <header class="topbar">
     <div class="app-shell topbar__inner">
-      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ">
+      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ" data-i18n-aria="ariaBackHome">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6"></path>
         </svg>
@@ -35,7 +36,8 @@
           id="companionLockBtn"
           class="companion-lock"
           aria-pressed="false"
-          aria-label="Chế độ Người đồng hành. Nhấn giữ 3 giây để mở khóa.">
+          aria-label="Chế độ Người đồng hành. Nhấn giữ 3 giây để mở khóa."
+          data-i18n-aria="ariaCompanionBoardLock">
           <span class="companion-lock__progress" aria-hidden="true"></span>
           <span class="companion-lock__content">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -51,7 +53,7 @@
 
   <main id="main-content" class="app-shell aac-main">
     <!-- Thanh ghép câu -->
-    <section class="sentence-bar" aria-label="Thanh ghép câu">
+    <section class="sentence-bar" aria-label="Thanh ghép câu" data-i18n-aria="ariaSentenceBar">
       <div id="sentenceStrip" class="sentence-strip" aria-live="polite">
         <span class="sentence-placeholder" data-i18n="sentencePlaceholder">Chạm vào thẻ hình bên dưới để ghép câu...</span>
       </div>
@@ -86,10 +88,10 @@
     </section>
 
     <!-- Lọc nhóm pastel -->
-    <div id="aacFilters" class="aac-filters" role="group" aria-label="Lọc nhóm thẻ giao tiếp"></div>
+    <div id="aacFilters" class="aac-filters" role="group" aria-label="Lọc nhóm thẻ giao tiếp" data-i18n-aria="ariaAacFilters"></div>
 
     <!-- Lưới thẻ giao tiếp lớn -->
-    <section aria-label="Các thẻ giao tiếp">
+    <section aria-label="Các thẻ giao tiếp" data-i18n-aria="ariaAacGrid">
       <div id="aacGrid" class="aac-grid"></div>
     </section>
 
@@ -105,7 +107,7 @@
     <div class="modal-card">
       <div class="modal-card__header">
         <h2 id="addCardTitle" class="modal-card__title" data-i18n="addCardTitle">Thêm thẻ ảnh thật</h2>
-        <button type="button" id="closeAddCardModal" class="modal-close" aria-label="Đóng">&times;</button>
+        <button type="button" id="closeAddCardModal" class="modal-close" aria-label="Đóng" data-i18n-aria="ariaClose">&times;</button>
       </div>
 
       <form id="addCardForm" class="settings-group">
@@ -155,7 +157,7 @@
     <div class="modal-card">
       <div class="modal-card__header">
         <h2 id="deleteConfirmTitle" class="modal-card__title" data-i18n="deleteConfirmTitle">Xóa thẻ tự thêm?</h2>
-        <button type="button" id="closeDeleteModal" class="modal-close" aria-label="Đóng">&times;</button>
+        <button type="button" id="closeDeleteModal" class="modal-close" aria-label="Đóng" data-i18n-aria="ariaClose">&times;</button>
       </div>
       <p id="deleteConfirmText" data-i18n="deleteConfirmDefault">Bạn muốn xóa thẻ này khỏi bảng giao tiếp?</p>
       <div class="modal-actions">

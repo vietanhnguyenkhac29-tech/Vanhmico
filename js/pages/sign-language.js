@@ -194,7 +194,7 @@ function setStatus(message, variant = 'info') {
 
 function getGroupTitle(groupId) {
   const found = groups.find((g) => g.id === groupId);
-  return found ? `${found.emoji} ${found.title}` : 'Ký hiệu';
+  return found ? `${found.emoji} ${found.title}` : t(activeLang, 'signBadgeFallback');
 }
 
 function getCurrentItem() {
@@ -543,6 +543,7 @@ registerCleanup((reason) => {
   stopLoopTimer();
   stopHandTrackingUi();
   handFeedbackBoxEl.hidden = true;
+  mirror.stop();
   setMirrorUi(false);
   if (reason === 'unload') {
     handTracker.destroy();

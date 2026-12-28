@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="VANHMICO — Ứng dụng web tối giản, thân thiện hỗ trợ luyện phát âm, ngôn ngữ ký hiệu và bảng giao tiếp chạm (AAC) chạy offline, hỗ trợ VI/EN/JA.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -13,14 +14,14 @@
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>VANHMICO — Luyện phát âm, Ký hiệu tay &amp; Giao tiếp AAC</title>
+  <title data-i18n-title="pageTitleHome">VANHMICO — Luyện phát âm, Ký hiệu tay &amp; Giao tiếp AAC</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Chuyển đến nội dung chính</a>
 
   <div class="app-shell">
     <header class="home-header">
@@ -37,6 +38,7 @@
         id="companionLockBtn"
         class="companion-lock"
         aria-label="Cài đặt và Chế độ Người đồng hành. Nhấn giữ 3 giây để mở."
+        data-i18n-aria="ariaCompanionLock"
         title="Nhấn giữ 3 giây để mở Cài đặt &amp; Chế độ Người đồng hành">
         <span class="companion-lock__progress" aria-hidden="true"></span>
         <span class="companion-lock__content">
@@ -55,7 +57,7 @@
         <p class="home-intro__subtitle" data-i18n="homeSubtitle">Chạm vào một ô bên dưới để bắt đầu</p>
       </div>
 
-      <nav aria-label="Chọn chức năng luyện tập">
+      <nav aria-label="Chọn chức năng luyện tập" data-i18n-aria="ariaNavModules">
         <div class="module-grid">
           <a href="pronunciation.html" class="module-card module-card--pronounce">
             <div class="module-card__icon" aria-hidden="true">
@@ -146,7 +148,7 @@
     <div class="modal-card">
       <div class="modal-card__header">
         <h2 id="companionModalTitle" class="modal-card__title" data-i18n="settingsTitle">Cài đặt &amp; Chế độ Người đồng hành</h2>
-        <button type="button" id="closeCompanionModal" class="modal-close" aria-label="Đóng">&times;</button>
+        <button type="button" id="closeCompanionModal" class="modal-close" aria-label="Đóng" data-i18n-aria="ariaClose">&times;</button>
       </div>
 
       <p class="field__hint" data-i18n="settingsHint">Mọi cài đặt được lưu ngay trên trình duyệt này (LocalStorage), không gửi đi bất kỳ đâu.</p>
@@ -154,7 +156,7 @@
       <!-- Ngôn ngữ giao diện & toàn bộ bài tập -->
       <div class="settings-group">
         <h3 class="settings-group__title" data-i18n="settingsLangTitle">Ngôn ngữ giao diện &amp; toàn bộ bài tập</h3>
-        <div class="speed-toggle" role="group" aria-label="Chọn ngôn ngữ">
+        <div class="speed-toggle" role="group" aria-label="Chọn ngôn ngữ" data-i18n-aria="ariaSelectLang">
           <button type="button" class="speed-toggle__btn" data-setting="language" data-value="vi" data-type="string" aria-pressed="true">Tiếng Việt</button>
           <button type="button" class="speed-toggle__btn" data-setting="language" data-value="en" data-type="string" aria-pressed="false">English</button>
           <button type="button" class="speed-toggle__btn" data-setting="language" data-value="ja" data-type="string" aria-pressed="false">日本語</button>

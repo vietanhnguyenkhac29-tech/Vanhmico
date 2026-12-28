@@ -75,7 +75,7 @@ export function isSafeLocalMediaUrl(url) {
   if (!trimmed) {
     return false;
   }
-  if (trimmed.startsWith('blob:') || trimmed.startsWith('data:image/')) {
+  if (trimmed.startsWith('blob:') || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) {
     return true;
   }
   // Chỉ cho phép đường dẫn tương đối an toàn bên trong dự án
@@ -127,6 +127,36 @@ export function renderScienceNote(
   ]);
 
   container.replaceChildren(details);
+}
+
+/**
+ * Giữ focus bàn phím nằm gọn trong modal khi nhấn Tab / Shift+Tab.
+ */
+export function trapModalFocus(modalEl, event) {
+  if (!modalEl || modalEl.hidden || event.key !== 'Tab') {
+    return;
+  }
+  const focusables = Array.from(
+    modalEl.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+  ).filter((el) => el.offsetParent !== null);
+
+  if (focusables.length === 0) {
+    event.preventDefault();
+    return;
+  }
+  const first = focusables[0];
+  const last = focusables[focusables.length - 1];
+  const active = document.activeElement;
+
+  if (event.shiftKey) {
+    if (active === first || !modalEl.contains(active)) {
+      event.preventDefault();
+      last.focus();
+    }
+  } else if (active === last || !modalEl.contains(active)) {
+    event.preventDefault();
+    first.focus();
+  }
 }
 
 /**

@@ -5,6 +5,8 @@
  */
 
 import { registerCleanup } from './cleanup.js';
+import { t } from './i18n.js';
+import { loadSettings } from './storage.js';
 
 function pickSupportedMimeType() {
   if (typeof MediaRecorder === 'undefined' || typeof MediaRecorder.isTypeSupported !== 'function') {
@@ -112,7 +114,7 @@ export function createRecorderController({ onStateChange } = {}) {
     if (!isSupported()) {
       return {
         ok: false,
-        message: 'Thiết bị chưa hỗ trợ thu âm trực tiếp (cần chạy qua HTTPS hoặc localhost).'
+        message: t(loadSettings().language, 'recorderUnsupported')
       };
     }
 
@@ -186,25 +188,25 @@ export function createRecorderController({ onStateChange } = {}) {
       if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
         return {
           ok: false,
-          message: 'Bạn chưa cấp quyền micro. Bạn vẫn có thể nghe mẫu và luyện nói nhé!'
+          message: t(loadSettings().language, 'recorderDenied')
         };
       }
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
         return {
           ok: false,
-          message: 'Không tìm thấy micro trên thiết bị này.'
+          message: t(loadSettings().language, 'recorderNotFound')
         };
       }
       return {
         ok: false,
-        message: 'Chưa thu âm được lúc này. Bạn thử lại nhẹ nhàng nhé!'
+        message: t(loadSettings().language, 'recorderError')
       };
     }
   }
 
   function playRecording() {
     if (!recordedUrl) {
-      return Promise.resolve({ ok: false, message: 'Bạn hãy bấm Thu âm trước khi nghe lại nhé.' });
+      return Promise.resolve({ ok: false, message: t(loadSettings().language, 'recorderNeedRecordFirst') });
     }
     stopPlayback();
 

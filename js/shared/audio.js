@@ -157,8 +157,9 @@ function playAudioFile(url, rate, token, { timeoutMs = 4500, isAiTts = false } =
 
     const audio = new Audio();
     if (isAiTts) {
-      // Quan trọng: tránh gửi Referer và KHÔNG đặt crossOrigin để phát MP3 trực tiếp ổn định
-      audio.referrerPolicy = 'no-referrer';
+      // HTMLAudioElement không có thuộc tính referrerPolicy chuẩn trên Chromium;
+      // <meta name="referrer" content="no-referrer"> ở các trang HTML đảm bảo không gửi Referer
+      // và KHÔNG đặt crossOrigin để phát MP3 trực tiếp ổn định.
     }
     audio.preload = 'auto';
     audio.src = url;

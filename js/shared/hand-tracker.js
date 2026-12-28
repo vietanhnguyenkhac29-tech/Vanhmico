@@ -31,12 +31,30 @@ function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+function isFinitePoint(pt) {
+  return Boolean(pt && Number.isFinite(pt.x) && Number.isFinite(pt.y));
+}
+
 /**
  * Phân tích trạng thái 5 ngón tay từ 21 điểm khớp MediaPipe.
  */
 export function analyzeSingleHand(landmarks) {
+  if (!Array.isArray(landmarks) || landmarks.length < 21) {
+    return null;
+  }
+  const requiredIndices = [0, 2, 3, 4, 6, 8, 9, 10, 12, 14, 16, 17, 18, 20];
+  for (const idx of requiredIndices) {
+    if (!isFinitePoint(landmarks[idx])) {
+      return null;
+    }
+  }
+
   const wrist = landmarks[0];
-  const palmSize = Math.max(0.001, dist(wrist, landmarks[9]));
+  const rawPalmSize = dist(wrist, landmarks[9]);
+  if (!Number.isFinite(rawPalmSize) || rawPalmSize < 0.005) {
+    return null;
+  }
+  const palmSize = rawPalmSize;
 
   // Ngón cái: so khoảng cách đầu ngón (4) tới gốc út (17) so với khớp giữa (3) tới gốc út (17)
   const thumbExtended = dist(landmarks[4], landmarks[17]) > dist(landmarks[3], landmarks[17]) * 1.12;
@@ -299,7 +317,7 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
   let handLandmarker = null;
   let rafId = null;
   let running = false;
-  let loading = false;
+  let loadingPromise = null;
   let startGeneration = 0;
   let lastVideoTime = -1;
   let wristHistory = [];
@@ -328,16 +346,20 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
     const rect = canvasEl.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
 
-    if (canvasEl.width !== width || canvasEl.height !== height) {
-      canvasEl.width = width;
-      canvasEl.height = height;
+    if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+      canvasEl.width = targetW;
+      canvasEl.height = targetH;
     }
 
     const ctx = canvasEl.getContext('2d');
     if (!ctx) {
       return;
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
     const vw = videoEl.videoWidth || width;
@@ -395,51 +417,51 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
     return maxX - minX > 0.085;
   }
 
-  async function ensureModelLoaded() {
+  function ensureModelLoaded() {
     if (handLandmarker) {
-      return { ok: true };
+      return Promise.resolve({ ok: true });
     }
-    if (loading) {
-      return { ok: false, reason: 'loading' };
+    if (loadingPromise) {
+      return loadingPromise;
     }
-    loading = true;
+
     emitStatus('loading', 'Đang tải bộ nhận diện bàn tay (chạy trực tiếp trên máy bạn)...');
 
-    try {
-      const visionModule = await import(MP_BUNDLE_URL);
-      const { FilesetResolver, HandLandmarker } = visionModule;
-      const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
-
-      const createWithDelegate = async (delegate) =>
-        HandLandmarker.createFromOptions(vision, {
-          baseOptions: {
-            modelAssetPath: MP_MODEL_URL,
-            delegate
-          },
-          runningMode: 'VIDEO',
-          numHands: 2,
-          minHandDetectionConfidence: 0.55,
-          minHandPresenceConfidence: 0.55,
-          minTrackingConfidence: 0.5
-        });
-
+    loadingPromise = (async () => {
       try {
-        handLandmarker = await createWithDelegate('GPU');
-      } catch {
-        // Fallback sang CPU nếu thiết bị không hỗ trợ WebGL GPU delegate
-        handLandmarker = await createWithDelegate('CPU');
-      }
+        const visionModule = await import(MP_BUNDLE_URL);
+        const { FilesetResolver, HandLandmarker } = visionModule;
+        const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
 
-      return { ok: true };
-    } catch {
-      emitStatus(
-        'error',
-        'Chưa tải được bộ nhận diện tay (cần kết nối mạng lần đầu). Bạn vẫn có thể soi Gương bình thường nhé!'
-      );
-      return { ok: false, reason: 'load-failed' };
-    } finally {
-      loading = false;
-    }
+        const createWithDelegate = async (delegate) =>
+          HandLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: MP_MODEL_URL,
+              delegate
+            },
+            runningMode: 'VIDEO',
+            numHands: 2,
+            minHandDetectionConfidence: 0.55,
+            minHandPresenceConfidence: 0.55,
+            minTrackingConfidence: 0.5
+          });
+
+        try {
+          handLandmarker = await createWithDelegate('GPU');
+        } catch {
+          // Fallback sang CPU nếu thiết bị không hỗ trợ WebGL GPU delegate
+          handLandmarker = await createWithDelegate('CPU');
+        }
+
+        return { ok: true };
+      } catch {
+        return { ok: false, reason: 'load-failed' };
+      } finally {
+        loadingPromise = null;
+      }
+    })();
+
+    return loadingPromise;
   }
 
   function loop(nowMs) {
@@ -454,7 +476,7 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
         const handsLandmarks = result?.landmarks || [];
         drawSkeleton(handsLandmarks);
 
-        const analyzedHands = handsLandmarks.map((lm) => analyzeSingleHand(lm));
+        const analyzedHands = handsLandmarks.map((lm) => analyzeSingleHand(lm)).filter(Boolean);
         const isWaving = detectWaving(analyzedHands, nowMs);
 
         if (typeof onFrameResult === 'function') {
@@ -482,8 +504,15 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
 
     const gen = ++startGeneration;
     const loaded = await ensureModelLoaded();
-    if (!loaded.ok || gen !== startGeneration) {
-      return loaded.ok ? { ok: false, reason: 'cancelled' } : loaded;
+    if (gen !== startGeneration) {
+      return { ok: false, reason: 'cancelled' };
+    }
+    if (!loaded.ok) {
+      emitStatus(
+        'error',
+        'Chưa tải được bộ nhận diện tay (cần kết nối mạng lần đầu). Bạn vẫn có thể soi Gương bình thường nhé!'
+      );
+      return loaded;
     }
 
     running = true;

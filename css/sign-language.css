@@ -51,6 +51,10 @@
   gap: var(--space-4);
 }
 
+.sign-stage > * {
+  min-width: 0;
+}
+
 .sign-card {
   display: flex;
   flex-direction: column;
@@ -189,7 +193,7 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--mod-sign-border);
+  background: var(--mod-sign-text);
   color: #ffffff;
   font-size: var(--text-sm);
   font-weight: 800;
@@ -358,6 +362,34 @@
   display: grid;
   grid-template-columns: repeat(5, 1fr);
   gap: 6px;
+}
+
+@media (max-width: 420px) {
+  .finger-pills {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .finger-pill {
+    flex: 1 1 auto;
+    min-width: 54px;
+    padding: 6px 8px;
+    white-space: nowrap;
+  }
+}
+
+html[data-font-scale="xlarge"] .finger-pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+html[data-font-scale="xlarge"] .finger-pill {
+  flex: 1 1 auto;
+  min-width: 58px;
+  padding: 6px 8px;
+  white-space: nowrap;
 }
 
 .finger-pill {

@@ -28,8 +28,28 @@ function openDb() {
     };
 
     request.onsuccess = () => resolve(request.result);
+    request.onblocked = () => reject(new Error('Bộ nhớ thẻ ảnh đang được mở ở thẻ khác.'));
     request.onerror = () => reject(request.error || new Error('Không mở được bộ nhớ thẻ ảnh.'));
   });
+}
+
+function finalizeDbTx(db, tx, reject, fallbackMsg) {
+  const close = () => {
+    try {
+      db.close();
+    } catch {
+      // Bỏ qua
+    }
+  };
+  tx.oncomplete = close;
+  tx.onerror = () => {
+    close();
+    reject(tx.error || new Error(fallbackMsg));
+  };
+  tx.onabort = () => {
+    close();
+    reject(tx.error || new Error(fallbackMsg));
+  };
 }
 
 export async function getAllCustomCards() {
@@ -45,7 +65,7 @@ export async function getAllCustomCards() {
       resolve(list);
     };
     req.onerror = () => reject(req.error || new Error('Không đọc được danh sách thẻ.'));
-    tx.oncomplete = () => db.close();
+    finalizeDbTx(db, tx, reject, 'Không đọc được danh sách thẻ.');
   });
 }
 
@@ -58,7 +78,7 @@ export async function addCustomCard(card) {
 
     req.onsuccess = () => resolve(card);
     req.onerror = () => reject(req.error || new Error('Không lưu được thẻ mới.'));
-    tx.oncomplete = () => db.close();
+    finalizeDbTx(db, tx, reject, 'Không lưu được thẻ mới.');
   });
 }
 
@@ -71,7 +91,7 @@ export async function deleteCustomCard(cardId) {
 
     req.onsuccess = () => resolve(true);
     req.onerror = () => reject(req.error || new Error('Không xóa được thẻ.'));
-    tx.oncomplete = () => db.close();
+    finalizeDbTx(db, tx, reject, 'Không xóa được thẻ.');
   });
 }
 

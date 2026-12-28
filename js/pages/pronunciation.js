@@ -359,7 +359,7 @@ function renderIllustration(item) {
     const img = createEl('img', {
       className: 'visual-box__img',
       src: item.image,
-      alt: `Hình minh họa cho ${item.text}`
+      alt: t(activeLang, 'illustrationAltFor').replace('{word}', item.text)
     });
     illustrationBoxEl.appendChild(img);
   } else {
@@ -478,7 +478,11 @@ async function handleListen() {
   if (result.source === 'none') {
     setStatus(t(activeLang, 'statusNoVoice'), 'warn');
   } else if (!result.stopped) {
-    setStatus(t(activeLang, 'statusYourTurn'), 'success');
+    if (result.ok) {
+      setStatus(t(activeLang, 'statusYourTurn'), 'success');
+    } else {
+      setStatus(t(activeLang, 'statusNoVoice'), 'warn');
+    }
   }
 }
 

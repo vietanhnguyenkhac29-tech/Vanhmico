@@ -12,7 +12,7 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 2px solid var(--border-subtle);
-  padding-top: env(safe-area-inset-top, 0);
+  padding-top: env(safe-area-inset-top, 0px);
 }
 
 .topbar__inner {
@@ -272,6 +272,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
+  min-width: 0;
   background: var(--bg-surface);
   border: 2.5px solid var(--border-subtle);
   border-radius: var(--radius-xl);
@@ -281,6 +282,7 @@
 
 .mirror-panel__header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
@@ -290,12 +292,14 @@
   font-weight: 800;
   font-size: var(--text-base);
   color: var(--text-primary);
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .mirror-stage {
   position: relative;
   width: 100%;
-  aspect-ratio: 4 / 3;
+  min-height: 210px;
   border-radius: var(--radius-lg);
   background: #edf1f4;
   border: 2px dashed var(--border-strong);
@@ -303,6 +307,10 @@
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.mirror-stage:has(video:not([hidden])) {
+  aspect-ratio: 4 / 3;
 }
 
 .mirror-stage video {
@@ -382,6 +390,17 @@
 
 .toast.is-visible {
   opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* Khi đang mở modal, giữ toast ở cạnh trên để không che nút Hủy/Lưu dưới đáy */
+body:has(.modal-backdrop:not([hidden])) .toast {
+  top: max(10px, env(safe-area-inset-top, 0px));
+  bottom: auto;
+  transform: translate(-50%, -12px);
+}
+
+body:has(.modal-backdrop:not([hidden])) .toast.is-visible {
   transform: translate(-50%, 0);
 }
 
@@ -672,7 +691,42 @@
   }
 }
 
+@media (max-width: 420px) {
+  .mirror-panel__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .mirror-panel__btns {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  .mirror-panel__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+}
+
+@media (max-height: 520px) {
+  .modal-card {
+    padding: var(--space-4);
+    gap: var(--space-3);
+  }
+}
+
 @media (max-width: 360px) {
+  .topbar__inner {
+    gap: var(--space-2);
+  }
+
+  .topbar__title {
+    overflow-wrap: normal;
+    font-size: clamp(0.92rem, 4.4vw, 1.1rem);
+  }
+
   .nav-pair .big-btn {
     padding: var(--space-2) var(--space-3);
     font-size: var(--text-sm);

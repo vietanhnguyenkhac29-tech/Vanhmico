@@ -7,7 +7,7 @@ import { loadSettings, saveSettings, resetSettings } from '../shared/storage.js'
 import { applyDisplayPreferences, t } from '../shared/i18n.js';
 import { clearApiCache } from '../shared/free-apis.js';
 import { registerServiceWorker, setupInstallPrompt } from '../shared/pwa.js';
-import { showToast } from '../shared/dom.js';
+import { showToast, trapModalFocus } from '../shared/dom.js';
 
 const lockBtn = document.getElementById('companionLockBtn');
 const modal = document.getElementById('companionModal');
@@ -87,8 +87,12 @@ closeBtn.addEventListener('click', closeModal);
 doneBtn.addEventListener('click', closeModal);
 
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !modal.hidden) {
-    closeModal();
+  if (!modal.hidden) {
+    if (event.key === 'Escape') {
+      closeModal();
+    } else {
+      trapModalFocus(modal, event);
+    }
   }
 });
 

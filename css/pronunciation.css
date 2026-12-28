@@ -60,6 +60,10 @@
   gap: var(--space-4);
 }
 
+.practice-stage > * {
+  min-width: 0;
+}
+
 .practice-stage.is-mirror-open {
   grid-template-columns: 1fr;
 }
@@ -326,7 +330,23 @@
   font-size: 0.82rem;
   font-weight: 900;
   color: var(--mod-pronounce-text);
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 420px) {
+  .mouth-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  html[data-font-scale="xlarge"] .mouth-metrics {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1023px) {
+  html[data-font-scale="xlarge"] .mouth-metrics {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .mouth-privacy-note {

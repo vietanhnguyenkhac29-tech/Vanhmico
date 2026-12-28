@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="48 ký hiệu tay sinh hoạt thiết yếu với chế độ chạy chậm tự lặp lại, gương soi camera trước và nhận diện tay thời gian thực.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>VANHMICO — Ký hiệu tay</title>
+  <title data-i18n-title="pageTitleSign">VANHMICO — Ký hiệu tay</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/sign-language.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến bài tập ký hiệu tay</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Chuyển đến bài tập ký hiệu tay</a>
 
   <header class="topbar">
     <div class="app-shell topbar__inner">
-      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ">
+      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ" data-i18n-aria="ariaBackHome">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6"></path>
         </svg>
@@ -35,7 +36,8 @@
           id="mirrorToggleBtn"
           class="big-btn big-btn--compact"
           aria-pressed="false"
-          aria-label="Bật hoặc tắt Gương soi">
+          aria-label="Bật hoặc tắt Gương soi"
+          data-i18n-aria="ariaMirrorToggle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="6" width="14" height="12" rx="2.5"></rect>
             <path d="M17 10l4-2.5v9L17 14"></path>
@@ -47,10 +49,10 @@
   </header>
 
   <main id="main-content" class="app-shell sign-main">
-    <div id="groupChips" class="group-chips" role="group" aria-label="Lọc theo nhóm ký hiệu"></div>
+    <div id="groupChips" class="group-chips" role="group" aria-label="Lọc theo nhóm ký hiệu" data-i18n-aria="ariaSignGroups"></div>
 
     <div class="control-strip">
-      <div class="speed-toggle" role="group" aria-label="Chọn tốc độ lặp ký hiệu">
+      <div class="speed-toggle" role="group" aria-label="Chọn tốc độ lặp ký hiệu" data-i18n-aria="ariaSignSpeed">
         <button type="button" class="speed-toggle__btn" data-speed="0.5" aria-pressed="false">0.5x</button>
         <button type="button" class="speed-toggle__btn" data-speed="0.75" aria-pressed="true">0.75x</button>
         <button type="button" class="speed-toggle__btn" data-speed="1.0" aria-pressed="false">1.0x</button>
@@ -72,7 +74,7 @@
 
         <div id="signDemoFrame" class="sign-demo-frame"></div>
 
-        <ol id="signSteps" class="sign-steps" aria-label="Các bước thực hiện ký hiệu"></ol>
+        <ol id="signSteps" class="sign-steps" aria-label="Các bước thực hiện ký hiệu" data-i18n-aria="ariaSignSteps"></ol>
 
         <p id="signTip" class="sign-tip"></p>
 
@@ -167,7 +169,7 @@
       </button>
     </div>
 
-    <section class="sign-list-section" aria-label="Danh sách ký hiệu">
+    <section class="sign-list-section" aria-label="Danh sách ký hiệu" data-i18n-aria="ariaSignList">
       <h2 class="sign-list-section__title" data-i18n="quickPickTitle">Chọn nhanh ký hiệu</h2>
       <div id="signGrid" class="sign-grid"></div>
     </section>

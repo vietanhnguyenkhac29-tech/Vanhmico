@@ -3,24 +3,25 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="60 bài luyện phát âm tiếng Việt nhẹ nhàng theo 3 nấc bài tập với hình khẩu hình, gương soi camera trước, AI nhận diện miệng và thu âm nghe lại.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
-  <title>VANHMICO — Luyện phát âm</title>
+  <title data-i18n-title="pageTitlePronounce">VANHMICO — Luyện phát âm</title>
   <link rel="stylesheet" href="css/theme.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css">
   <link rel="stylesheet" href="css/pronunciation.css">
 </head>
 <body>
-  <a class="skip-link" href="#main-content">Chuyển đến bài tập chính</a>
+  <a class="skip-link" href="#main-content" data-i18n="skipToMain">Chuyển đến bài tập chính</a>
 
   <header class="topbar">
     <div class="app-shell topbar__inner">
-      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ">
+      <a href="index.html" class="back-btn" aria-label="Quay lại trang chủ" data-i18n-aria="ariaBackHome">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6"></path>
         </svg>
@@ -35,7 +36,8 @@
           id="mirrorToggleBtn"
           class="big-btn big-btn--compact"
           aria-pressed="false"
-          aria-label="Bật hoặc tắt Gương soi camera trước">
+          aria-label="Bật hoặc tắt Gương soi camera trước"
+          data-i18n-aria="ariaMirrorToggle">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <rect x="3" y="6" width="14" height="12" rx="2.5"></rect>
             <path d="M17 10l4-2.5v9L17 14"></path>
@@ -48,11 +50,11 @@
 
   <main id="main-content" class="app-shell pronounce-main">
     <!-- 3 nấc bài tập -->
-    <div id="levelTabs" class="level-tabs" role="tablist" aria-label="Chọn nấc bài tập phát âm"></div>
+    <div id="levelTabs" class="level-tabs" role="tablist" aria-label="Chọn nấc bài tập phát âm" data-i18n-aria="ariaLevelTabs"></div>
 
     <!-- Thanh tốc độ và gợi ý -->
     <div class="control-strip">
-      <div class="speed-toggle" role="group" aria-label="Chọn tốc độ đọc mẫu">
+      <div class="speed-toggle" role="group" aria-label="Chọn tốc độ đọc mẫu" data-i18n-aria="ariaPronounceSpeed">
         <button type="button" class="speed-toggle__btn" data-speed="0.6" aria-pressed="false" data-i18n="speedSlow06">Chậm (0.6x)</button>
         <button type="button" class="speed-toggle__btn" data-speed="1.0" aria-pressed="true" data-i18n="speedNormal10">Thường (1.0x)</button>
       </div>
@@ -80,7 +82,7 @@
           </div>
 
           <div class="visual-box" id="mouthBox">
-            <div id="mouthVisual" aria-label="Minh họa khẩu hình miệng"></div>
+            <div id="mouthVisual"></div>
             <span class="visual-box__caption" data-i18n="mouthCaption">Khẩu hình mẫu</span>
           </div>
         </div>

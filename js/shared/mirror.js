@@ -4,6 +4,8 @@
  */
 
 import { registerCleanup } from './cleanup.js';
+import { t } from './i18n.js';
+import { loadSettings } from './storage.js';
 
 export function createMirrorController(videoEl, placeholderEl) {
   let stream = null;
@@ -53,7 +55,7 @@ export function createMirrorController(videoEl, placeholderEl) {
       return {
         ok: false,
         reason: 'unsupported',
-        message: 'Thiết bị hoặc trình duyệt này chưa hỗ trợ mở camera (cần chạy qua HTTPS hoặc localhost).'
+        message: t(loadSettings().language, 'mirrorUnsupported')
       };
     }
 
@@ -91,20 +93,20 @@ export function createMirrorController(videoEl, placeholderEl) {
         return {
           ok: false,
           reason: 'denied',
-          message: 'Bạn chưa cấp quyền camera. Bạn vẫn có thể luyện tập bình thường nhé!'
+          message: t(loadSettings().language, 'mirrorDenied')
         };
       }
       if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
         return {
           ok: false,
           reason: 'not-found',
-          message: 'Không tìm thấy camera trước trên thiết bị này.'
+          message: t(loadSettings().language, 'mirrorNotFound')
         };
       }
       return {
         ok: false,
         reason: 'error',
-        message: 'Chưa mở được camera lúc này. Bạn thử lại sau một chút nhé!'
+        message: t(loadSettings().language, 'mirrorError')
       };
     } finally {
       isOpening = false;

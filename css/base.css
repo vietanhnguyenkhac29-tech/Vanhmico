@@ -30,6 +30,14 @@ html[data-high-contrast="true"] {
   --text-muted: #334155;
   --border-subtle: #64748b;
   --border-strong: #1e293b;
+  --mod-pronounce-border: #1d5f8f;
+  --mod-sign-border: #1b6b4a;
+  --mod-aac-border: #9a5111;
+  --cat-core-border: #1b6b4a;
+  --cat-needs-border: #8a5e08;
+  --cat-emotion-border: #962f58;
+  --cat-health-border: #962c1e;
+  --cat-family-border: #553c9a;
 }
 
 body {
@@ -45,7 +53,7 @@ body {
     radial-gradient(circle at 8% 6%, rgba(204, 229, 246, 0.45), transparent 34%),
     radial-gradient(circle at 92% 10%, rgba(200, 235, 217, 0.42), transparent 32%),
     radial-gradient(circle at 50% 96%, rgba(253, 224, 191, 0.36), transparent 40%);
-  padding-bottom: env(safe-area-inset-bottom, 0);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
@@ -120,8 +128,20 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: none;
+  outline: 3px solid transparent;
   box-shadow: var(--focus-ring);
+}
+
+@media (forced-colors: active) {
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 3px solid Highlight;
+    outline-offset: 2px;
+  }
 }
 
 /* Skip link hỗ trợ truy cập bằng bàn phím / trình đọc màn hình */
@@ -146,8 +166,8 @@ textarea:focus-visible,
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-left: max(var(--space-4), env(safe-area-inset-left, 0));
-  padding-right: max(var(--space-4), env(safe-area-inset-right, 0));
+  padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
+  padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
 }
 
 .sr-only {

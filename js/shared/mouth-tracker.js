@@ -28,12 +28,19 @@ function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
 }
 
+function isFinitePoint(pt) {
+  return Boolean(pt && Number.isFinite(pt.x) && Number.isFinite(pt.y));
+}
+
 function getBlendshapeScore(blendshapes, name) {
   if (!Array.isArray(blendshapes)) {
     return 0;
   }
   const found = blendshapes.find((item) => item?.categoryName === name);
-  return found && typeof found.score === 'number' ? found.score : 0;
+  if (!found || typeof found.score !== 'number' || !Number.isFinite(found.score)) {
+    return 0;
+  }
+  return Math.max(0, Math.min(1, found.score));
 }
 
 /**
@@ -54,8 +61,27 @@ export function analyzeMouth(landmarks, blendshapes = []) {
   const cheekLeft = landmarks[234];
   const cheekRight = landmarks[454];
 
-  const faceWidth = Math.max(0.001, dist(cheekLeft, cheekRight));
-  const mouthWidth = Math.max(0.001, dist(leftCorner, rightCorner));
+  if (
+    !isFinitePoint(leftCorner) ||
+    !isFinitePoint(rightCorner) ||
+    !isFinitePoint(innerTop) ||
+    !isFinitePoint(innerBottom) ||
+    !isFinitePoint(outerTop) ||
+    !isFinitePoint(outerBottom) ||
+    !isFinitePoint(cheekLeft) ||
+    !isFinitePoint(cheekRight)
+  ) {
+    return null;
+  }
+
+  const rawFaceWidth = dist(cheekLeft, cheekRight);
+  const rawMouthWidth = dist(leftCorner, rightCorner);
+  if (!Number.isFinite(rawFaceWidth) || !Number.isFinite(rawMouthWidth) || rawFaceWidth < 0.01 || rawMouthWidth < 0.005) {
+    return null;
+  }
+
+  const faceWidth = rawFaceWidth;
+  const mouthWidth = rawMouthWidth;
   const innerOpen = dist(innerTop, innerBottom);
   const outerOpen = dist(outerTop, outerBottom);
 
@@ -320,7 +346,7 @@ export function createMouthTrackerController({ videoEl, canvasEl, onFrameResult,
   let faceLandmarker = null;
   let rafId = null;
   let running = false;
-  let loading = false;
+  let loadingPromise = null;
   let startGeneration = 0;
   let lastVideoTime = -1;
   let unregisterCleanup = null;
@@ -348,16 +374,20 @@ export function createMouthTrackerController({ videoEl, canvasEl, onFrameResult,
     const rect = canvasEl.getBoundingClientRect();
     const width = Math.max(1, Math.round(rect.width));
     const height = Math.max(1, Math.round(rect.height));
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const targetW = Math.round(width * dpr);
+    const targetH = Math.round(height * dpr);
 
-    if (canvasEl.width !== width || canvasEl.height !== height) {
-      canvasEl.width = width;
-      canvasEl.height = height;
+    if (canvasEl.width !== targetW || canvasEl.height !== targetH) {
+      canvasEl.width = targetW;
+      canvasEl.height = targetH;
     }
 
     const ctx = canvasEl.getContext('2d');
     if (!ctx) {
       return;
     }
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, width, height);
 
     const vw = videoEl.videoWidth || width;
@@ -381,48 +411,51 @@ export function createMouthTrackerController({ videoEl, canvasEl, onFrameResult,
     }
   }
 
-  async function ensureModelLoaded() {
+  function ensureModelLoaded() {
     if (faceLandmarker) {
-      return { ok: true };
+      return Promise.resolve({ ok: true });
     }
-    if (loading) {
-      return { ok: false, reason: 'loading' };
+    if (loadingPromise) {
+      return loadingPromise;
     }
-    loading = true;
+
     emitStatus('loading', 'mouthLoading');
 
-    try {
-      const visionModule = await import(MP_BUNDLE_URL);
-      const { FilesetResolver, FaceLandmarker } = visionModule;
-      const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
-
-      const createWithDelegate = async (delegate) =>
-        FaceLandmarker.createFromOptions(vision, {
-          baseOptions: {
-            modelAssetPath: MP_MODEL_URL,
-            delegate
-          },
-          outputFaceBlendshapes: true,
-          runningMode: 'VIDEO',
-          numFaces: 1,
-          minFaceDetectionConfidence: 0.55,
-          minFacePresenceConfidence: 0.55,
-          minTrackingConfidence: 0.5
-        });
-
+    loadingPromise = (async () => {
       try {
-        faceLandmarker = await createWithDelegate('GPU');
-      } catch {
-        faceLandmarker = await createWithDelegate('CPU');
-      }
+        const visionModule = await import(MP_BUNDLE_URL);
+        const { FilesetResolver, FaceLandmarker } = visionModule;
+        const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
 
-      return { ok: true };
-    } catch {
-      emitStatus('error', 'mouthLoadError');
-      return { ok: false, reason: 'load-failed' };
-    } finally {
-      loading = false;
-    }
+        const createWithDelegate = async (delegate) =>
+          FaceLandmarker.createFromOptions(vision, {
+            baseOptions: {
+              modelAssetPath: MP_MODEL_URL,
+              delegate
+            },
+            outputFaceBlendshapes: true,
+            runningMode: 'VIDEO',
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.55,
+            minFacePresenceConfidence: 0.55,
+            minTrackingConfidence: 0.5
+          });
+
+        try {
+          faceLandmarker = await createWithDelegate('GPU');
+        } catch {
+          faceLandmarker = await createWithDelegate('CPU');
+        }
+
+        return { ok: true };
+      } catch {
+        return { ok: false, reason: 'load-failed' };
+      } finally {
+        loadingPromise = null;
+      }
+    })();
+
+    return loadingPromise;
   }
 
   function loop(nowMs) {
@@ -438,10 +471,17 @@ export function createMouthTrackerController({ videoEl, canvasEl, onFrameResult,
         const blendshapes = result?.faceBlendshapes?.[0]?.categories || [];
 
         if (landmarks) {
-          drawLipsOverlay(landmarks);
           const mouthInfo = analyzeMouth(landmarks, blendshapes);
-          if (typeof onFrameResult === 'function') {
-            onFrameResult({ faceDetected: true, mouthInfo });
+          if (mouthInfo) {
+            drawLipsOverlay(landmarks);
+            if (typeof onFrameResult === 'function') {
+              onFrameResult({ faceDetected: true, mouthInfo });
+            }
+          } else {
+            clearCanvas();
+            if (typeof onFrameResult === 'function') {
+              onFrameResult({ faceDetected: false, mouthInfo: null });
+            }
           }
         } else {
           clearCanvas();
@@ -467,12 +507,13 @@ export function createMouthTrackerController({ videoEl, canvasEl, onFrameResult,
 
     const gen = ++startGeneration;
     const loaded = await ensureModelLoaded();
-    if (!loaded.ok) {
-      return loaded;
-    }
     // Chống race condition nếu người dùng đã bấm Tắt gương khi model đang tải
     if (gen !== startGeneration) {
       return { ok: false, reason: 'cancelled' };
+    }
+    if (!loaded.ok) {
+      emitStatus('error', 'mouthLoadError');
+      return loaded;
     }
 
     running = true;
