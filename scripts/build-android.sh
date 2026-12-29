@@ -5,9 +5,17 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 APP_DIR="${ROOT_DIR}/android-app"
 BUILD_DIR="${APP_DIR}/build"
 ASSETS_WWW="${APP_DIR}/assets/www"
-SDK_DIR="${ANDROID_HOME:-/opt/android-sdk}"
-BUILD_TOOLS="${SDK_DIR}/build-tools/35.0.0"
-PLATFORM_JAR="${SDK_DIR}/platforms/android-35/android.jar"
+SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
+if [ -d "${SDK_DIR}/build-tools/35.0.0" ]; then
+  BUILD_TOOLS="${SDK_DIR}/build-tools/35.0.0"
+else
+  BUILD_TOOLS="$(find "${SDK_DIR}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+fi
+if [ -f "${SDK_DIR}/platforms/android-35/android.jar" ]; then
+  PLATFORM_JAR="${SDK_DIR}/platforms/android-35/android.jar"
+else
+  PLATFORM_JAR="$(find "${SDK_DIR}/platforms" -mindepth 2 -maxdepth 2 -name "android.jar" | sort -V | tail -n 1)"
+fi
 
 OUT_APK="${1:-${BUILD_DIR}/VANHMICO-v1.1.0.apk}"
 KEYSTORE="${KEYSTORE_PATH:-${HOME}/.vanhmico-debug.jks}"
