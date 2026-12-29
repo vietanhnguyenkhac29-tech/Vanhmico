@@ -7,15 +7,16 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag to attach APK to (e.g. v1.1.0)'
+        description: 'Release tag to attach APK to (leave "all-v1.0" to backfill v1.0.0–v1.0.5)'
         required: true
-        default: 'v1.1.0'
+        default: 'all-v1.0'
 
 permissions:
   contents: write
 
 jobs:
-  build-apk:
+  build-single:
+    if: github.event_name == 'push' || github.event.inputs.tag != 'all-v1.0'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -42,3 +43,142 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release upload "${RELEASE_TAG}" "${APK_PATH}" --clobber
+
+  backfill-v1-0:
+    if: github.event_name == 'workflow_dispatch' && github.event.inputs.tag == 'all-v1.0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - tag: v1.0.0
+            version_name: '1.0.0'
+            version_code: '1'
+          - tag: v1.0.1
+            version_name: '1.0.1'
+            version_code: '2'
+          - tag: v1.0.2
+            version_name: '1.0.2'
+            version_code: '3'
+          - tag: v1.0.3
+            version_name: '1.0.3'
+            version_code: '4'
+          - tag: v1.0.4
+            version_name: '1.0.4'
+            version_code: '5'
+          - tag: v1.0.5
+            version_name: '1.0.5'
+            version_code: '6'
+    steps:
+      - name: Checkout main (Android wrapper)
+        uses: actions/checkout@v4
+        with:
+          path: wrapper
+
+      - name: Checkout release tag (${{ matrix.tag }})
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.tag }}
+          path: tag-src
+
+      - name: Setup Java 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '21'
+
+      - name: Build and sign APK for ${{ matrix.tag }}
+        env:
+          KEYSTORE_PATH: /tmp/vanhmico-release.jks
+        run: |
+          set -euo pipefail
+          SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/opt/android-sdk}}"
+          if [ -d "${SDK_DIR}/build-tools/35.0.0" ]; then
+            BUILD_TOOLS="${SDK_DIR}/build-tools/35.0.0"
+          else
+            BUILD_TOOLS="$(find "${SDK_DIR}/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
+          fi
+          if [ -f "${SDK_DIR}/platforms/android-35/android.jar" ]; then
+            PLATFORM_JAR="${SDK_DIR}/platforms/android-35/android.jar"
+          else
+            PLATFORM_JAR="$(find "${SDK_DIR}/platforms" -mindepth 2 -maxdepth 2 -name "android.jar" | sort -V | tail -n 1)"
+          fi
+
+          APP_DIR="${PWD}/wrapper/android-app"
+          TAG_DIR="${PWD}/tag-src"
+          BUILD_DIR="/tmp/build-${{ matrix.tag }}"
+          ASSETS_WWW="${BUILD_DIR}/assets/www"
+          OUT_APK="/tmp/VANHMICO-${{ matrix.tag }}.apk"
+
+          rm -rf "${BUILD_DIR}"
+          mkdir -p "${BUILD_DIR}/compiled" "${BUILD_DIR}/gen" "${BUILD_DIR}/classes" "${BUILD_DIR}/dex" "${ASSETS_WWW}" "${BUILD_DIR}/res/mipmap-xxhdpi" "${BUILD_DIR}/res/mipmap-xxxhdpi"
+
+          cp -r "${APP_DIR}/res/"* "${BUILD_DIR}/res/"
+          cp "${TAG_DIR}/assets/icons/icon-192.png" "${BUILD_DIR}/res/mipmap-xxhdpi/ic_launcher.png"
+          cp "${TAG_DIR}/assets/icons/icon-512.png" "${BUILD_DIR}/res/mipmap-xxxhdpi/ic_launcher.png"
+
+          cp "${APP_DIR}/AndroidManifest.xml" "${BUILD_DIR}/AndroidManifest.xml"
+          sed -i "s/android:versionCode=\"[0-9]*\"/android:versionCode=\"${{ matrix.version_code }}\"/" "${BUILD_DIR}/AndroidManifest.xml"
+          sed -i "s/android:versionName=\"[^\"]*\"/android:versionName=\"${{ matrix.version_name }}\"/" "${BUILD_DIR}/AndroidManifest.xml"
+
+          cp "${TAG_DIR}/index.html" "${TAG_DIR}/pronunciation.html" "${TAG_DIR}/sign-language.html" \
+             "${TAG_DIR}/aac-board.html" "${TAG_DIR}/manifest.json" "${TAG_DIR}/sw.js" "${ASSETS_WWW}/"
+          cp -r "${TAG_DIR}/css" "${TAG_DIR}/js" "${TAG_DIR}/data" "${ASSETS_WWW}/"
+          mkdir -p "${ASSETS_WWW}/assets"
+          for sub in icons images media audio; do
+            if [ -d "${TAG_DIR}/assets/${sub}" ]; then
+              cp -r "${TAG_DIR}/assets/${sub}" "${ASSETS_WWW}/assets/"
+            fi
+          done
+
+          "${BUILD_TOOLS}/aapt2" compile --dir "${BUILD_DIR}/res" -o "${BUILD_DIR}/compiled/res.zip"
+          "${BUILD_TOOLS}/aapt2" link \
+            -o "${BUILD_DIR}/unaligned.apk" \
+            -I "${PLATFORM_JAR}" \
+            --manifest "${BUILD_DIR}/AndroidManifest.xml" \
+            --java "${BUILD_DIR}/gen" \
+            -A "${BUILD_DIR}/assets" \
+            --auto-add-overlay \
+            "${BUILD_DIR}/compiled/res.zip"
+
+          javac --release 11 \
+            -cp "${PLATFORM_JAR}" \
+            -d "${BUILD_DIR}/classes" \
+            "${BUILD_DIR}/gen/io/github/vietanhnguyenkhac29tech/vanhmico/R.java" \
+            "${APP_DIR}/src/io/github/vietanhnguyenkhac29tech/vanhmico/MainActivity.java"
+
+          find "${BUILD_DIR}/classes" -name "*.class" > "${BUILD_DIR}/classes.list"
+          "${BUILD_TOOLS}/d8" --lib "${PLATFORM_JAR}" --min-api 24 --output "${BUILD_DIR}/dex" @"${BUILD_DIR}/classes.list"
+
+          python3 -c "
+          import zipfile
+          with zipfile.ZipFile('${BUILD_DIR}/unaligned.apk', 'a', compression=zipfile.ZIP_DEFLATED) as zf:
+              zf.write('${BUILD_DIR}/dex/classes.dex', 'classes.dex')
+          "
+
+          "${BUILD_TOOLS}/zipalign" -f -p 4 "${BUILD_DIR}/unaligned.apk" "${BUILD_DIR}/aligned.apk"
+
+          keytool -genkeypair -v \
+            -keystore "${KEYSTORE_PATH}" \
+            -storepass android123 \
+            -keypass android123 \
+            -alias vanhmico \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -dname "CN=VANHMICO, OU=App, O=VANHMICO, L=Hanoi, ST=VN, C=VN" >/dev/null 2>&1
+
+          "${BUILD_TOOLS}/apksigner" sign \
+            --ks "${KEYSTORE_PATH}" \
+            --ks-key-alias vanhmico \
+            --ks-pass pass:android123 \
+            --key-pass pass:android123 \
+            --out "${OUT_APK}" \
+            "${BUILD_DIR}/aligned.apk"
+
+          "${BUILD_TOOLS}/apksigner" verify --print-certs "${OUT_APK}"
+          ls -lh "${OUT_APK}"
+
+      - name: Upload APK to Release ${{ matrix.tag }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release upload "${{ matrix.tag }}" "/tmp/VANHMICO-${{ matrix.tag }}.apk" --clobber
