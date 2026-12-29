@@ -6,11 +6,14 @@ import android.app.Activity;
 import android.content.Intent;
 import android.content.pm.PackageManager;
 import android.graphics.Color;
+import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
 import android.view.View;
+import android.view.WindowInsets;
 import android.webkit.DownloadListener;
+import android.webkit.JavascriptInterface;
 import android.webkit.MimeTypeMap;
 import android.webkit.PermissionRequest;
 import android.webkit.ValueCallback;
@@ -35,10 +38,13 @@ public class MainActivity extends Activity {
     private static final String START_URL = "https://" + APP_HOST + "/index.html";
     private static final int REQ_FILE_CHOOSER = 1001;
     private static final int REQ_MEDIA_PERMS = 1002;
+    private static final int REQ_NOTIF_PERM = 1003;
 
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingWebPermission;
+    private String pendingTestTitle;
+    private String pendingTestBody;
 
     @SuppressLint("SetJavaScriptEnabled")
     @Override
@@ -48,6 +54,22 @@ public class MainActivity extends Activity {
         webView = new WebView(this);
         webView.setBackgroundColor(Color.parseColor("#faf7f0"));
         webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+
+        // Apply safe-area padding on Android 11–15+ edge-to-edge screens & notches
+        webView.setOnApplyWindowInsetsListener((view, insets) -> {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                Insets bars = insets.getInsets(
+                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+            } else {
+                view.setPadding(
+                        insets.getSystemWindowInsetLeft(),
+                        insets.getSystemWindowInsetTop(),
+                        insets.getSystemWindowInsetRight(),
+                        insets.getSystemWindowInsetBottom());
+            }
+            return insets;
+        });
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -68,8 +90,10 @@ public class MainActivity extends Activity {
         webView.setWebViewClient(new LocalAssetWebViewClient());
         webView.setWebChromeClient(new AppWebChromeClient());
         webView.setDownloadListener(new AppDownloadListener());
+        webView.addJavascriptInterface(new VanhmicoJsBridge(), "VanhmicoNative");
 
         setContentView(webView);
+        webView.requestApplyInsets();
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
@@ -326,6 +350,67 @@ public class MainActivity extends Activity {
             } catch (Exception ignored) {
                 // Ignore safely
             }
+        }
+    }
+
+    private boolean isTrustedAppPage() {
+        if (webView == null) return false;
+        String currentUrl = webView.getUrl();
+        if (currentUrl == null) return false;
+        Uri uri = Uri.parse(currentUrl);
+        return "https".equalsIgnoreCase(uri.getScheme()) && APP_HOST.equalsIgnoreCase(uri.getHost());
+    }
+
+    private class VanhmicoJsBridge {
+        @JavascriptInterface
+        public void setDailyReminder(final boolean enabled, final int hour, final int minute, final String lang) {
+            runOnUiThread(() -> {
+                if (!isTrustedAppPage()) return;
+                String safeLang = DailyReminderHelper.sanitizeLang(lang);
+                DailyReminderHelper.saveConfig(MainActivity.this, enabled, hour, minute, safeLang);
+                DailyReminderHelper.ensureChannel(MainActivity.this, safeLang);
+                if (enabled) {
+                    DailyReminderHelper.scheduleNextAlarm(
+                            MainActivity.this,
+                            Math.max(0, Math.min(23, hour)),
+                            Math.max(0, Math.min(59, minute)));
+                } else {
+                    DailyReminderHelper.cancelAlarm(MainActivity.this);
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void requestNotificationPermission() {
+            runOnUiThread(() -> {
+                if (!isTrustedAppPage()) return;
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                    if (checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                            != PackageManager.PERMISSION_GRANTED) {
+                        requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
+                    }
+                }
+            });
+        }
+
+        @JavascriptInterface
+        public void showTestNotification(final String title, final String body) {
+            runOnUiThread(() -> {
+                if (!isTrustedAppPage()) return;
+                String safeTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "VANHMICO";
+                String safeBody = (body != null && !body.trim().isEmpty()) ? body.trim() : "";
+                String lang = DailyReminderHelper.prefs(MainActivity.this).getString("lang", "vi");
+
+                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                        && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                        != PackageManager.PERMISSION_GRANTED) {
+                    pendingTestTitle = safeTitle;
+                    pendingTestBody = safeBody;
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
+                    return;
+                }
+                DailyReminderHelper.showNotification(MainActivity.this, safeTitle, safeBody, lang, true);
+            });
         }
     }
 }

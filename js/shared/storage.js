@@ -19,7 +19,10 @@ export const DEFAULT_SETTINGS = Object.freeze({
   showThemeBg: true,
   reduceMotion: false,
   enableLearningApi: true,
-  voiceMode: 'ai'
+  voiceMode: 'ai',
+  dailyReminderEnabled: false,
+  dailyReminderTime: '09:00',
+  showDailyEncouragement: true
 });
 
 function isValidNumber(value, allowed) {
@@ -74,6 +77,15 @@ function sanitizeSettings(raw) {
   }
   if (isOneOf(raw.voiceMode, ['ai', 'device'])) {
     safe.voiceMode = raw.voiceMode;
+  }
+  if (typeof raw.dailyReminderEnabled === 'boolean') {
+    safe.dailyReminderEnabled = raw.dailyReminderEnabled;
+  }
+  if (typeof raw.dailyReminderTime === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(raw.dailyReminderTime)) {
+    safe.dailyReminderTime = raw.dailyReminderTime;
+  }
+  if (typeof raw.showDailyEncouragement === 'boolean') {
+    safe.showDailyEncouragement = raw.showDailyEncouragement;
   }
 
   return safe;

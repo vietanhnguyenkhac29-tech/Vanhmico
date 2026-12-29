@@ -18,12 +18,31 @@
   gap: 8px;
 }
 
+@media (max-width: 640px) {
+  .group-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: 4px;
+    margin-left: calc(var(--space-1) * -1);
+    margin-right: calc(var(--space-1) * -1);
+    padding-left: var(--space-1);
+    padding-right: var(--space-1);
+  }
+
+  .group-chips::-webkit-scrollbar {
+    display: none;
+  }
+}
+
 .group-chip {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   min-height: 44px;
   padding: 6px 12px;
+  flex-shrink: 0;
   border-radius: var(--radius-pill);
   border: 2px solid var(--border-subtle);
   background: var(--bg-surface);

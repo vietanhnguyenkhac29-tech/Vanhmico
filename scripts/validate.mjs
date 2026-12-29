@@ -170,6 +170,44 @@ if (bad.ok || !good.ok || good.cards.length !== 2 || good.cards[1].image !== nul
   pass('aac-backup sanitization & validation unit check');
 }
 
+// 8. Daily AI encouragement reminders validation & unit test
+const drData = jsonMap['data/daily-reminders.json'];
+const drLangs = ['vi', 'en', 'ja'];
+let drOk = true;
+for (const lang of drLangs) {
+  const list = drData?.messages?.[lang];
+  if (!Array.isArray(list) || list.length < 28) {
+    fail(`daily-reminders.json '${lang}' should have >= 28 messages (got ${list?.length || 0})`);
+    drOk = false;
+    continue;
+  }
+  const seen = new Set();
+  for (const item of list) {
+    if (!item?.id || !item?.title?.trim() || !item?.body?.trim() || seen.has(item.id)) {
+      fail(`daily-reminders.json invalid or duplicate entry in '${lang}': ${JSON.stringify(item)}`);
+      drOk = false;
+      break;
+    }
+    seen.add(item.id);
+  }
+}
+if (drOk) {
+  pass(`daily-reminders.json valid (${drLangs.map((l) => `${l}=${drData.messages[l].length}`).join(', ')})`);
+}
+
+const drMod = await import(pathToFileURL(path.join(ROOT, 'js/shared/daily-reminder.js')).href);
+const sample = [{ id: 'a', title: 'A', body: 'a' }, { id: 'b', title: 'B', body: 'b' }];
+const r1 = drMod.pickDailyMessage(sample, null, '2026-12-29', { random: () => 0 });
+const r2 = drMod.pickDailyMessage(sample, r1.nextState, '2026-12-29', { random: () => 0.99 });
+const r3 = drMod.pickDailyMessage(sample, r2.nextState, '2026-12-30', { random: () => 0 });
+const r4 = drMod.pickDailyMessage(sample, r3.nextState, '2026-12-31', { random: () => 0 });
+const tOk = drMod.parseTimeHHMM('08:30').value === '08:30' && drMod.parseTimeHHMM('99:99').value === '09:00';
+if (r1.message.id !== 'a' || r2.message.id !== 'a' || r3.message.id !== 'b' || r4.message.id !== 'a' || !tOk) {
+  fail('daily-reminder pickDailyMessage / parseTimeHHMM unit check failed');
+} else {
+  pass('daily-reminder anti-repeat cycling & time parser unit check');
+}
+
 if (failures > 0) {
   console.error(`\nValidation failed with ${failures} issue(s).`);
   process.exit(1);

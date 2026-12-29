@@ -56,11 +56,12 @@ fi
   "${BUILD_DIR}/compiled/res.zip"
 
 # 3. Compile Java sources
+find "${APP_DIR}/src" -name "*.java" > "${BUILD_DIR}/sources.list"
+echo "${BUILD_DIR}/gen/io/github/vietanhnguyenkhac29tech/vanhmico/R.java" >> "${BUILD_DIR}/sources.list"
 javac --release 11 \
   -cp "${PLATFORM_JAR}" \
   -d "${BUILD_DIR}/classes" \
-  "${BUILD_DIR}/gen/io/github/vietanhnguyenkhac29tech/vanhmico/R.java" \
-  "${APP_DIR}/src/io/github/vietanhnguyenkhac29tech/vanhmico/MainActivity.java"
+  @"${BUILD_DIR}/sources.list"
 
 # 4. Convert bytecode to DEX
 find "${BUILD_DIR}/classes" -name "*.class" > "${BUILD_DIR}/classes.list"

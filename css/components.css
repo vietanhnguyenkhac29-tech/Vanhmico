@@ -641,20 +641,28 @@ body:has(.modal-backdrop:not([hidden])) .toast.is-visible {
   color: var(--text-secondary);
 }
 
-/* === Tối ưu Responsive cho thanh tốc độ & nút nhỏ trên màn hình rất hẹp === */
-@media (max-width: 400px) {
+/* === Tối ưu Responsive cho thanh tốc độ & modal trên điện thoại hẹp === */
+@media (max-width: 480px) {
   .speed-toggle {
     flex-wrap: wrap;
     justify-content: center;
     border-radius: var(--radius-lg);
+    max-width: 100%;
   }
 
   .speed-toggle__btn {
     padding: 0 var(--space-3);
+    font-size: clamp(0.78rem, 3.2vw, var(--text-sm));
   }
 
   .modal-card {
     padding: var(--space-4);
+    border-radius: var(--radius-lg);
+  }
+
+  .modal-card__title {
+    font-size: clamp(1.06rem, 4.8vw, 1.3rem);
+    line-height: 1.25;
   }
 }
 

@@ -281,7 +281,21 @@ export const UI_STRINGS = Object.freeze({
     manageCardsOpenToast: 'Đã mở quản lý thẻ ảnh thật',
     manageCardsClosedToast: 'Đã đóng quản lý thẻ',
     manageCardsToolbarTitle: 'Quản lý thẻ ảnh thật (lưu cục bộ)',
-    manageCardsCloseBtn: 'Đóng quản lý'
+    manageCardsCloseBtn: 'Đóng quản lý',
+    dailyCardBadge: 'Lời khích lệ hôm nay',
+    dailyCardShuffle: 'Lời khác',
+    dailyReminderSectionTitle: 'Thông báo khích lệ hằng ngày',
+    dailyReminderToggleLabel: 'Nhắc nhẹ mỗi ngày',
+    dailyReminderTimeLabel: 'Giờ nhắc',
+    dailyReminderShowCardLabel: 'Hiện thẻ lời khen ở trang chủ',
+    dailyReminderTestBtn: 'Gửi thử thông báo',
+    dailyReminderHint: 'Mỗi ngày 1 lời khích lệ & khen ngợi do AI viết, chọn ngẫu nhiên không lặp lại để bạn vào học tự nguyện. Trên app Android sẽ hiện thông báo nền mỗi ngày; trên iPhone/máy tính hãy cài ra Màn hình chính hoặc xem ngay thẻ ở trang chủ.',
+    dailyReminderEnabledToast: 'Đã bật thông báo khích lệ hằng ngày',
+    dailyReminderDisabledToast: 'Đã tắt thông báo khích lệ hằng ngày',
+    dailyReminderTestNativeToast: 'Đã gửi thông báo thử trên Android',
+    dailyReminderTestWebToast: 'Đã hiện thông báo thử',
+    dailyReminderTestDeniedToast: 'Trình duyệt đang chặn thông báo — hiển thị lời nhắn ngay trong ứng dụng',
+    dailyReminderTestFallbackToast: 'Đang hiển thị lời khích lệ hôm nay'
   },
   en: {
     brandTagline: 'Gentle communication companion',
@@ -560,7 +574,21 @@ export const UI_STRINGS = Object.freeze({
     manageCardsOpenToast: 'Photo card manager opened',
     manageCardsClosedToast: 'Photo card manager closed',
     manageCardsToolbarTitle: 'Photo card manager (saved locally)',
-    manageCardsCloseBtn: 'Close'
+    manageCardsCloseBtn: 'Close',
+    dailyCardBadge: 'Today’s encouragement',
+    dailyCardShuffle: 'Another note',
+    dailyReminderSectionTitle: 'Daily encouraging notifications',
+    dailyReminderToggleLabel: 'Gentle daily reminder',
+    dailyReminderTimeLabel: 'Time',
+    dailyReminderShowCardLabel: 'Show daily card on Home',
+    dailyReminderTestBtn: 'Send test notification',
+    dailyReminderHint: 'One random AI-written encouraging note each day (no repeats, zero pressure). Works in the background on the Android app and via notifications on supported browsers / Home Screen apps.',
+    dailyReminderEnabledToast: 'Daily encouraging reminders turned on',
+    dailyReminderDisabledToast: 'Daily encouraging reminders turned off',
+    dailyReminderTestNativeToast: 'Sent Android test notification',
+    dailyReminderTestWebToast: 'Test notification shown',
+    dailyReminderTestDeniedToast: 'Notifications are blocked — showing today’s note inside the app instead',
+    dailyReminderTestFallbackToast: 'Showing today’s encouraging note'
   },
   ja: {
     brandTagline: 'やさしいコミュニケーション支援',
@@ -839,6 +867,20 @@ export const UI_STRINGS = Object.freeze({
     manageCardsOpenToast: 'しゃしんカードかんりをひらきました',
     manageCardsClosedToast: 'しゃしんカードかんりをとじました',
     manageCardsToolbarTitle: 'しゃしんカードかんり（たんまつないほぞん）',
-    manageCardsCloseBtn: 'とじる'
+    manageCardsCloseBtn: 'とじる',
+    dailyCardBadge: 'きょうの おうえん',
+    dailyCardShuffle: 'ほかの ことば',
+    dailyReminderSectionTitle: 'まいにちの おうえんつうち',
+    dailyReminderToggleLabel: 'まいにち やさしく しらせる',
+    dailyReminderTimeLabel: 'じかん',
+    dailyReminderShowCardLabel: 'ホームに おうえんカード',
+    dailyReminderTestBtn: 'つうちを ためす',
+    dailyReminderHint: 'AIが かいた やさしい おうえんメッセージを、まいにち ランダムで 1つ おとどけします（かぶりなし・むりなし）。Androidアプリでは バックグラウンドでも とどきます。',
+    dailyReminderEnabledToast: 'まいにちの おうえんつうちを オンにしました',
+    dailyReminderDisabledToast: 'まいにちの おうえんつうちを オフにしました',
+    dailyReminderTestNativeToast: 'Androidつうちを おくりました',
+    dailyReminderTestWebToast: 'つうちを ひょうじしました',
+    dailyReminderTestDeniedToast: 'つうちが きょかされていないため、がめんないに ひょうじします',
+    dailyReminderTestFallbackToast: 'きょうの ことばを ひょうじしました'
   }
 });

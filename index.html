@@ -57,6 +57,15 @@
         <p class="home-intro__subtitle" data-i18n="homeSubtitle">Chạm vào một ô bên dưới để bắt đầu</p>
       </div>
 
+      <section id="dailyCheerCard" class="daily-cheer" aria-live="polite" hidden>
+        <div class="daily-cheer__top">
+          <span class="daily-cheer__badge" data-i18n="dailyCardBadge">Lời khích lệ hôm nay</span>
+          <button type="button" id="shuffleDailyCheerBtn" class="daily-cheer__btn" data-i18n="dailyCardShuffle">Lời khác</button>
+        </div>
+        <p id="dailyCheerTitle" class="daily-cheer__title"></p>
+        <p id="dailyCheerBody" class="daily-cheer__body"></p>
+      </section>
+
       <nav aria-label="Chọn chức năng luyện tập" data-i18n-aria="ariaNavModules">
         <div class="module-grid">
           <a href="pronunciation.html" class="module-card module-card--pronounce">
@@ -266,6 +275,32 @@
             <span data-i18n="downloadMobile">Tải nền Mobile</span>
           </a>
         </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group__title" data-i18n="dailyReminderSectionTitle">Thông báo khích lệ hằng ngày</h3>
+        <div class="settings-row">
+          <span data-i18n="dailyReminderToggleLabel">Nhắc nhẹ mỗi ngày</span>
+          <div class="speed-toggle" role="group" aria-label="Bật tắt thông báo khích lệ hằng ngày">
+            <button type="button" class="speed-toggle__btn" data-setting="dailyReminderEnabled" data-value="false" data-type="boolean" aria-pressed="true" data-i18n="optOff">Tắt</button>
+            <button type="button" class="speed-toggle__btn" data-setting="dailyReminderEnabled" data-value="true" data-type="boolean" aria-pressed="false" data-i18n="optOn">Bật</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <label for="dailyReminderTimeInput" data-i18n="dailyReminderTimeLabel">Giờ nhắc</label>
+          <input id="dailyReminderTimeInput" type="time" class="reminder-time-input" value="09:00">
+        </div>
+        <div class="settings-row">
+          <span data-i18n="dailyReminderShowCardLabel">Hiện thẻ lời khen ở trang chủ</span>
+          <div class="speed-toggle" role="group" aria-label="Bật tắt thẻ lời khích lệ ở trang chủ">
+            <button type="button" class="speed-toggle__btn" data-setting="showDailyEncouragement" data-value="true" data-type="boolean" aria-pressed="true" data-i18n="optOn">Bật</button>
+            <button type="button" class="speed-toggle__btn" data-setting="showDailyEncouragement" data-value="false" data-type="boolean" aria-pressed="false" data-i18n="optOff">Tắt</button>
+          </div>
+        </div>
+        <div class="settings-row">
+          <button type="button" id="testDailyReminderBtn" class="big-btn big-btn--compact big-btn--soft-blue" data-i18n="dailyReminderTestBtn">Gửi thử thông báo</button>
+        </div>
+        <p class="field__hint" data-i18n="dailyReminderHint">Mỗi ngày 1 lời khích lệ &amp; khen ngợi do AI viết, chọn ngẫu nhiên không lặp lại để bạn vào học tự nguyện. Trên app Android sẽ hiện thông báo nền mỗi ngày; trên iPhone/máy tính hãy cài ra Màn hình chính hoặc xem ngay thẻ ở trang chủ.</p>
       </div>
 
       <div class="settings-group">

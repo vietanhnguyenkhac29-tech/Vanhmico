@@ -14,6 +14,12 @@ import {
   precacheOfflineAiModels
 } from '../shared/mediapipe-loader.js';
 import { downloadBackupFile, importBackupFile } from './aac-backup.js';
+import {
+  getTodayEncouragement,
+  requestReminderPermission,
+  sendTestReminderNotification,
+  syncNativeReminder
+} from '../shared/daily-reminder.js';
 
 const lockBtn = document.getElementById('companionLockBtn');
 const modal = document.getElementById('companionModal');
@@ -30,6 +36,12 @@ const importBackupBtn = document.getElementById('importBackupBtn');
 const importBackupInput = document.getElementById('importBackupInput');
 const installBar = document.getElementById('installBar');
 const installPwaBtn = document.getElementById('installPwaBtn');
+const dailyCheerCard = document.getElementById('dailyCheerCard');
+const dailyCheerTitle = document.getElementById('dailyCheerTitle');
+const dailyCheerBody = document.getElementById('dailyCheerBody');
+const shuffleDailyCheerBtn = document.getElementById('shuffleDailyCheerBtn');
+const dailyReminderTimeInput = document.getElementById('dailyReminderTimeInput');
+const testDailyReminderBtn = document.getElementById('testDailyReminderBtn');
 
 function parseSettingValue(raw, type) {
   if (type === 'number') {
@@ -49,6 +61,31 @@ function syncSettingButtons(settings) {
     const active = settings[key] === value;
     btn.setAttribute('aria-pressed', active ? 'true' : 'false');
   });
+  if (dailyReminderTimeInput && settings.dailyReminderTime) {
+    dailyReminderTimeInput.value = settings.dailyReminderTime;
+  }
+}
+
+async function renderDailyEncouragement(settings = loadSettings(), { forceShuffle = false } = {}) {
+  if (!dailyCheerCard || !dailyCheerTitle || !dailyCheerBody) {
+    return;
+  }
+  if (settings.showDailyEncouragement === false) {
+    dailyCheerCard.hidden = true;
+    return;
+  }
+  try {
+    const msg = await getTodayEncouragement(settings.language || 'vi', { forceShuffle });
+    if (!msg) {
+      dailyCheerCard.hidden = true;
+      return;
+    }
+    dailyCheerTitle.textContent = msg.title;
+    dailyCheerBody.textContent = msg.body;
+    dailyCheerCard.hidden = false;
+  } catch {
+    dailyCheerCard.hidden = true;
+  }
 }
 
 async function refreshAiCacheStatus() {
@@ -141,7 +178,48 @@ resetBtn.addEventListener('click', () => {
   syncSettingButtons(defaults);
   applyDisplayPreferences(defaults);
   refreshAiCacheStatus();
+  renderDailyEncouragement(defaults);
+  syncNativeReminder(defaults);
   showToast(t(defaults.language, 'toastReset'));
+});
+
+shuffleDailyCheerBtn?.addEventListener('click', () => {
+  renderDailyEncouragement(loadSettings(), { forceShuffle: true });
+});
+
+dailyReminderTimeInput?.addEventListener('change', () => {
+  const raw = dailyReminderTimeInput.value;
+  if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(raw)) {
+    return;
+  }
+  const updated = saveSettings({ dailyReminderTime: raw });
+  syncNativeReminder(updated);
+  showToast(t(updated.language, 'toastSaved'));
+});
+
+testDailyReminderBtn?.addEventListener('click', async () => {
+  const current = loadSettings();
+  const lang = current.language || 'vi';
+  testDailyReminderBtn.disabled = true;
+  try {
+    const res = await sendTestReminderNotification(lang);
+    if (res.delivered === 'native') {
+      showToast(t(lang, 'dailyReminderTestNativeToast'));
+    } else if (res.delivered === 'web') {
+      showToast(t(lang, 'dailyReminderTestWebToast'));
+    } else if (res.delivered === 'denied') {
+      showToast(t(lang, 'dailyReminderTestDeniedToast'));
+    } else {
+      showToast(`${res.message.title} — ${res.message.body}`);
+    }
+    if (dailyCheerCard && current.showDailyEncouragement !== false && res.message) {
+      dailyCheerTitle.textContent = res.message.title;
+      dailyCheerBody.textContent = res.message.body;
+      dailyCheerCard.hidden = false;
+    }
+  } finally {
+    testDailyReminderBtn.disabled = false;
+  }
 });
 
 exportBackupBtn?.addEventListener('click', async () => {
@@ -174,6 +252,8 @@ importBackupInput?.addEventListener('change', async () => {
     const current = res.settings || loadSettings();
     syncSettingButtons(current);
     applyDisplayPreferences(current);
+    renderDailyEncouragement(current);
+    syncNativeReminder(current);
     showToast(t(current.language, 'toastBackupImported').replace('{n}', String(res.cardCount)));
   } catch {
     showToast(t(lang, 'toastBackupError'));
@@ -217,5 +297,8 @@ clearAiCacheBtn?.addEventListener('click', async () => {
   showToast(t(lang, 'aiCacheCleared'));
 });
 
+const initialSettings = loadSettings();
+renderDailyEncouragement(initialSettings);
+syncNativeReminder(initialSettings);
 registerServiceWorker(offlineStatusText);
 setupInstallPrompt(installBar, installPwaBtn);

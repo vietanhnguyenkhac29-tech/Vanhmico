@@ -148,6 +148,27 @@
   min-width: 0;
 }
 
+@media (max-width: 640px) {
+  .aac-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    width: 100%;
+    padding-bottom: 4px;
+  }
+
+  .aac-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .aac-filter-btn {
+    flex-shrink: 0;
+    white-space: nowrap;
+    padding: 0 var(--space-3);
+  }
+}
+
 .manage-cards-btn {
   flex-shrink: 0;
   font-size: var(--text-sm);
