@@ -3,10 +3,12 @@
  */
 
 import { playSample, playSequence, stopAllAudio } from '../shared/audio.js';
-import { attachLongPress } from '../shared/long-press.js';
+import { createMirrorController } from '../shared/mirror.js';
+import { createAacHolisticController } from '../shared/aac-holistic-tracker.js';
+import { registerCleanup } from '../shared/cleanup.js';
 import { loadSettings } from '../shared/storage.js';
 import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../shared/i18n.js';
-import { createEl, fetchLocalJson, isSafeLocalMediaUrl, renderScienceNote, showToast, trapModalFocus } from '../shared/dom.js';
+import { createEl, fetchLocalJson, hideToast, isSafeLocalMediaUrl, renderScienceNote, showToast, trapModalFocus } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
 
@@ -16,15 +18,39 @@ const sentenceStripEl = document.getElementById('sentenceStrip');
 const speakSentenceBtn = document.getElementById('speakSentenceBtn');
 const undoCardBtn = document.getElementById('undoCardBtn');
 const clearSentenceBtn = document.getElementById('clearSentenceBtn');
+const aacStageEl = document.getElementById('aacStage');
+const statusBannerEl = document.getElementById('statusBanner');
 const aacFiltersEl = document.getElementById('aacFilters');
 const aacGridEl = document.getElementById('aacGrid');
 const scienceNoteContainerEl = document.getElementById('scienceNoteContainer');
 
-const companionLockBtn = document.getElementById('companionLockBtn');
-const companionLockText = document.getElementById('companionLockText');
+const toggleManageCardsBtn = document.getElementById('toggleManageCardsBtn');
+const toggleManageCardsLabel = document.getElementById('toggleManageCardsLabel');
 const companionToolbar = document.getElementById('companionToolbar');
 const openAddCardBtn = document.getElementById('openAddCardBtn');
 const lockCompanionBtn = document.getElementById('lockCompanionBtn');
+
+const mirrorToggleBtn = document.getElementById('mirrorToggleBtn');
+const mirrorPanelEl = document.getElementById('mirrorPanel');
+const mirrorVideoEl = document.getElementById('mirrorVideo');
+const holisticCanvasEl = document.getElementById('holisticCanvas');
+const mirrorPlaceholderEl = document.getElementById('mirrorPlaceholder');
+const holisticTrackToggleBtn = document.getElementById('holisticTrackToggleBtn');
+const closeMirrorBtn = document.getElementById('closeMirrorBtn');
+const holisticFeedbackBoxEl = document.getElementById('holisticFeedbackBox');
+const holisticFaceBadgeEl = document.getElementById('holisticFaceBadge');
+const holisticHandBadgeEl = document.getElementById('holisticHandBadge');
+const emotionBannerEl = document.getElementById('emotionBanner');
+const emotionEmojiEl = document.getElementById('emotionEmoji');
+const emotionNameEl = document.getElementById('emotionName');
+const emotionScoreTextEl = document.getElementById('emotionScoreText');
+const emotionMeterFillEl = document.getElementById('emotionMeterFill');
+const suggestEmotionCardBtn = document.getElementById('suggestEmotionCardBtn');
+const suggestEmotionCardLabel = document.getElementById('suggestEmotionCardLabel');
+const holisticFeedbackHintEl = document.getElementById('holisticFeedbackHint');
+const metricEmotionValueEl = document.getElementById('metricEmotionValue');
+const metricMouthValueEl = document.getElementById('metricMouthValue');
+const metricHandsValueEl = document.getElementById('metricHandsValue');
 
 const addCardModal = document.getElementById('addCardModal');
 const closeAddCardModal = document.getElementById('closeAddCardModal');
@@ -63,6 +89,177 @@ let pendingDeleteCard = null;
 let photoSeq = 0;
 let lastAddModalTrigger = null;
 let lastDeleteModalTrigger = null;
+let currentSuggestedCard = null;
+
+const mirror = createMirrorController(mirrorVideoEl, mirrorPlaceholderEl);
+
+function setStatus(message, variant = 'info') {
+  if (!statusBannerEl) {
+    return;
+  }
+  if (!message) {
+    statusBannerEl.hidden = true;
+    return;
+  }
+  statusBannerEl.hidden = false;
+  statusBannerEl.textContent = message;
+  statusBannerEl.className = 'status-banner';
+  if (variant === 'warn') {
+    statusBannerEl.classList.add('status-banner--warn');
+  } else if (variant === 'success') {
+    statusBannerEl.classList.add('status-banner--success');
+  }
+}
+
+function setHolisticTrackBtnLabel(key) {
+  const span = holisticTrackToggleBtn.querySelector('span');
+  if (span) {
+    span.setAttribute('data-i18n', key);
+    span.textContent = t(activeLang, key);
+  } else {
+    holisticTrackToggleBtn.textContent = t(activeLang, key);
+  }
+}
+
+function describeMouthShort(mouthInfo) {
+  if (!mouthInfo) return '—';
+  if (mouthInfo.shapeState === 'pucker') return t(activeLang, 'shapePucker');
+  if (mouthInfo.shapeState === 'round') return t(activeLang, 'shapeRound');
+  if (mouthInfo.shapeState === 'smile') return t(activeLang, 'shapeSmile');
+  if (mouthInfo.openLevel === 'open') return t(activeLang, 'openWide');
+  if (mouthInfo.openLevel === 'closed') return t(activeLang, 'openClosed');
+  return t(activeLang, 'shapeNeutral');
+}
+
+function describeHandsShort(analyzedHands, isWaving) {
+  if (!Array.isArray(analyzedHands) || analyzedHands.length === 0) {
+    return '—';
+  }
+  const h1 = analyzedHands[0];
+  if (isWaving && h1.palmOpen) return t(activeLang, 'handGestureWave');
+  if (h1.thumbUp && !h1.fingers.middle && !h1.fingers.ring && !h1.fingers.pinky) {
+    return t(activeLang, 'handGestureThumbUp');
+  }
+  if (h1.fingers.index && !h1.fingers.middle && !h1.fingers.ring && !h1.fingers.pinky) {
+    return t(activeLang, 'handGesturePoint');
+  }
+  if (h1.pinched) return t(activeLang, 'handGesturePinch');
+  if (h1.palmOpen) return t(activeLang, 'handGestureOpen');
+  return t(activeLang, 'handGestureCount').replace('{n}', String(h1.extendedCount));
+}
+
+function resetHolisticFeedback() {
+  holisticFaceBadgeEl.textContent = t(activeLang, 'noFaceDetected');
+  holisticHandBadgeEl.textContent = t(activeLang, 'handsCountNone');
+  emotionBannerEl.dataset.emotion = 'neutral';
+  emotionEmojiEl.textContent = '🙂';
+  emotionNameEl.textContent = t(activeLang, 'emotionNeutral');
+  emotionScoreTextEl.textContent = '—';
+  emotionMeterFillEl.style.width = '0%';
+  metricEmotionValueEl.textContent = '—';
+  metricMouthValueEl.textContent = '—';
+  metricHandsValueEl.textContent = '—';
+  currentSuggestedCard = null;
+  suggestEmotionCardBtn.hidden = true;
+  holisticFeedbackHintEl.textContent = t(activeLang, 'holisticStartHint');
+  holisticFeedbackBoxEl.classList.remove('has-detection');
+}
+
+const holisticTracker = createAacHolisticController({
+  videoEl: mirrorVideoEl,
+  canvasEl: holisticCanvasEl,
+  onStatusChange: ({ state, messageKey }) => {
+    if (state === 'loading') {
+      holisticFeedbackBoxEl.hidden = false;
+      holisticFeedbackHintEl.textContent = t(activeLang, messageKey || 'holisticLoading');
+      holisticTrackToggleBtn.disabled = true;
+    } else if (state === 'running') {
+      holisticTrackToggleBtn.disabled = false;
+      holisticTrackToggleBtn.setAttribute('aria-pressed', 'true');
+      holisticTrackToggleBtn.classList.add('big-btn--active');
+      setHolisticTrackBtnLabel('holisticTrackStopBtn');
+      holisticCanvasEl.hidden = false;
+      holisticFeedbackBoxEl.hidden = false;
+      holisticFeedbackHintEl.textContent = t(activeLang, messageKey || 'holisticRunning');
+    } else if (state === 'error') {
+      holisticTrackToggleBtn.disabled = false;
+      holisticTrackToggleBtn.setAttribute('aria-pressed', 'false');
+      holisticTrackToggleBtn.classList.remove('big-btn--active');
+      setHolisticTrackBtnLabel('holisticTrackBtn');
+      holisticCanvasEl.hidden = true;
+      holisticFeedbackBoxEl.hidden = false;
+      holisticFeedbackHintEl.textContent = t(activeLang, messageKey || 'holisticLoadError');
+    }
+  },
+  onFrameResult: ({ faceDetected, mouthInfo, emotion, handCount, analyzedHands, isWaving, stopped }) => {
+    if (stopped) {
+      resetHolisticFeedback();
+      return;
+    }
+
+    holisticFaceBadgeEl.textContent = faceDetected
+      ? t(activeLang, 'faceDetected')
+      : t(activeLang, 'noFaceDetected');
+    holisticHandBadgeEl.textContent = handCount === 0
+      ? t(activeLang, 'handsCountNone')
+      : handCount === 1
+        ? t(activeLang, 'oneHandDetected')
+        : t(activeLang, 'twoHandsDetected');
+
+    holisticFeedbackBoxEl.classList.toggle('has-detection', faceDetected || handCount > 0);
+
+    if (faceDetected && emotion) {
+      const label = t(activeLang, emotion.labelKey);
+      emotionBannerEl.dataset.emotion = emotion.key;
+      emotionEmojiEl.textContent = emotion.emoji;
+      emotionNameEl.textContent = label;
+      emotionScoreTextEl.textContent = `${emotion.confidence}%`;
+      emotionMeterFillEl.style.width = `${emotion.confidence}%`;
+      metricEmotionValueEl.textContent = label;
+
+      const matchedCard = emotion.cardId
+        ? defaultCards.find((card) => card.id === emotion.cardId) || null
+        : null;
+      if (matchedCard && emotion.key !== 'neutral') {
+        currentSuggestedCard = matchedCard;
+        suggestEmotionCardLabel.textContent = `${t(activeLang, 'addSuggestedCard')}: ${matchedCard.emoji} ${matchedCard.label}`;
+        suggestEmotionCardBtn.hidden = false;
+      } else {
+        currentSuggestedCard = null;
+        suggestEmotionCardBtn.hidden = true;
+      }
+    } else {
+      emotionBannerEl.dataset.emotion = 'neutral';
+      emotionEmojiEl.textContent = '🙂';
+      emotionNameEl.textContent = t(activeLang, 'emotionNeutral');
+      emotionScoreTextEl.textContent = '—';
+      emotionMeterFillEl.style.width = '0%';
+      metricEmotionValueEl.textContent = '—';
+      currentSuggestedCard = null;
+      suggestEmotionCardBtn.hidden = true;
+    }
+
+    metricMouthValueEl.textContent = faceDetected ? describeMouthShort(mouthInfo) : '—';
+    metricHandsValueEl.textContent = describeHandsShort(analyzedHands, isWaving);
+  }
+});
+
+function stopHolisticTrackingUi() {
+  holisticTracker.stop();
+  holisticCanvasEl.hidden = true;
+  holisticTrackToggleBtn.disabled = false;
+  holisticTrackToggleBtn.setAttribute('aria-pressed', 'false');
+  holisticTrackToggleBtn.classList.remove('big-btn--active');
+  setHolisticTrackBtnLabel('holisticTrackBtn');
+  resetHolisticFeedback();
+}
+
+function setMirrorUi(open) {
+  mirrorPanelEl.hidden = !open;
+  aacStageEl.classList.toggle('is-mirror-open', open);
+  mirrorToggleBtn.setAttribute('aria-pressed', open ? 'true' : 'false');
+  mirrorToggleBtn.classList.toggle('big-btn--active', open);
+}
 
 function getCombinedCards() {
   return [...customCards, ...defaultCards];
@@ -79,9 +276,11 @@ function getVisibleCards() {
 function setCompanionMode(unlocked) {
   companionUnlocked = unlocked;
   companionToolbar.hidden = !unlocked;
-  companionLockBtn.classList.toggle('is-unlocked', unlocked);
-  companionLockBtn.setAttribute('aria-pressed', unlocked ? 'true' : 'false');
-  companionLockText.textContent = unlocked ? t(activeLang, 'unlocked') : t(activeLang, 'hold3s');
+  toggleManageCardsBtn.classList.toggle('big-btn--active', unlocked);
+  toggleManageCardsBtn.setAttribute('aria-pressed', unlocked ? 'true' : 'false');
+  toggleManageCardsLabel.textContent = unlocked
+    ? t(activeLang, 'manageCardsDoneBtn')
+    : t(activeLang, 'manageCardsBtn');
   renderGrid();
 }
 
@@ -166,6 +365,7 @@ function handleTapCard(card) {
 }
 
 function openDeleteConfirm(card, triggerEl = null) {
+  hideToast();
   pendingDeleteCard = card;
   lastDeleteModalTrigger = triggerEl || document.activeElement;
   deleteConfirmText.textContent = t(activeLang, 'deleteConfirmQuestion').replace('{label}', card.label);
@@ -255,6 +455,7 @@ function resetAddForm() {
 }
 
 function openAddModal() {
+  hideToast();
   lastAddModalTrigger = document.activeElement;
   resetAddForm();
   addCardModal.hidden = false;
@@ -270,34 +471,81 @@ function closeAddModal() {
   lastAddModalTrigger = null;
 }
 
-attachLongPress(companionLockBtn, {
-  durationMs: 3000,
-  onComplete: () => {
-    if (companionUnlocked) {
-      setCompanionMode(false);
-      showToast(t(activeLang, 'toastCompanionClosed'));
-    } else {
-      setCompanionMode(true);
-      showToast(t(activeLang, 'toastCompanionOpen'));
-    }
-  },
-  onCancel: () => {
-    if (!companionUnlocked) {
-      showToast(t(activeLang, 'toastHold3sUnlock'));
-    }
-  }
-});
-
-companionLockBtn.addEventListener('click', () => {
-  if (companionUnlocked) {
-    setCompanionMode(false);
-    showToast(t(activeLang, 'toastCompanionClosed'));
-  }
+toggleManageCardsBtn.addEventListener('click', () => {
+  const nextState = !companionUnlocked;
+  setCompanionMode(nextState);
+  showToast(t(activeLang, nextState ? 'manageCardsOpenToast' : 'manageCardsClosedToast'));
 });
 
 lockCompanionBtn.addEventListener('click', () => {
   setCompanionMode(false);
-  showToast(t(activeLang, 'toastCompanionRelocked'));
+  showToast(t(activeLang, 'manageCardsClosedToast'));
+});
+
+mirrorToggleBtn.addEventListener('click', async () => {
+  const res = await mirror.toggle();
+  if (!res.ok) {
+    stopHolisticTrackingUi();
+    holisticFeedbackBoxEl.hidden = true;
+    setMirrorUi(false);
+    setStatus(res.message, 'warn');
+    showToast(res.message);
+    return;
+  }
+  setStatus('');
+  setMirrorUi(res.active);
+  if (res.active) {
+    holisticFeedbackBoxEl.hidden = false;
+    resetHolisticFeedback();
+    showToast(t(activeLang, 'toastMirrorOn'));
+  } else {
+    stopHolisticTrackingUi();
+    holisticFeedbackBoxEl.hidden = true;
+  }
+});
+
+holisticTrackToggleBtn.addEventListener('click', async () => {
+  if (!mirror.isActive()) {
+    const camRes = await mirror.start();
+    if (!camRes.ok) {
+      setStatus(camRes.message, 'warn');
+      showToast(camRes.message);
+      return;
+    }
+    setStatus('');
+    setMirrorUi(true);
+  }
+
+  if (holisticTracker.isRunning()) {
+    stopHolisticTrackingUi();
+    holisticFeedbackHintEl.textContent = t(activeLang, 'holisticPausedHint');
+    return;
+  }
+
+  await holisticTracker.start();
+});
+
+closeMirrorBtn.addEventListener('click', () => {
+  stopHolisticTrackingUi();
+  holisticFeedbackBoxEl.hidden = true;
+  mirror.stop();
+  setMirrorUi(false);
+});
+
+suggestEmotionCardBtn.addEventListener('click', () => {
+  if (currentSuggestedCard) {
+    handleTapCard(currentSuggestedCard);
+  }
+});
+
+registerCleanup((reason) => {
+  stopHolisticTrackingUi();
+  holisticFeedbackBoxEl.hidden = true;
+  mirror.stop();
+  setMirrorUi(false);
+  if (reason === 'unload') {
+    holisticTracker.destroy();
+  }
 });
 
 openAddCardBtn.addEventListener('click', openAddModal);

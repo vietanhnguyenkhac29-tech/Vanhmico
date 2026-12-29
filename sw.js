@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.6.0';
+const CACHE_VERSION = 'vanhmico-cache-v1.7.0';
 
 const CORE_ASSETS = [
   './',
@@ -31,6 +31,7 @@ const CORE_ASSETS = [
   './js/shared/mirror.js',
   './js/shared/hand-tracker.js',
   './js/shared/mouth-tracker.js',
+  './js/shared/aac-holistic-tracker.js',
   './js/shared/recorder.js',
   './js/shared/long-press.js',
   './js/shared/pwa.js',

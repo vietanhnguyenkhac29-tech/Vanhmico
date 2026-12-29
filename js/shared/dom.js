@@ -4,6 +4,17 @@
 
 let toastTimer = null;
 
+export function hideToast() {
+  const el = document.getElementById('toast');
+  if (toastTimer) {
+    window.clearTimeout(toastTimer);
+    toastTimer = null;
+  }
+  if (el) {
+    el.classList.remove('is-visible');
+  }
+}
+
 export function showToast(message, durationMs = 2600) {
   const el = document.getElementById('toast');
   if (!el || !message) {

@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
-  <meta name="description" content="Bảng giao tiếp chạm AAC gồm 48 thẻ từ cốt lõi và sinh hoạt màu pastel, thanh ghép câu có giọng đọc và chế độ Người đồng hành thêm ảnh thật.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta name="description" content="Bảng giao tiếp chạm AAC gồm 48 thẻ từ cốt lõi và sinh hoạt màu pastel, thanh ghép câu có giọng đọc, gương soi AI nhận diện gương mặt, cảm xúc, môi và tay.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
   <link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
@@ -33,19 +33,16 @@
       <div class="topbar__actions">
         <button
           type="button"
-          id="companionLockBtn"
-          class="companion-lock"
+          id="mirrorToggleBtn"
+          class="big-btn big-btn--compact"
           aria-pressed="false"
-          aria-label="Chế độ Người đồng hành. Nhấn giữ 3 giây để mở khóa."
-          data-i18n-aria="ariaCompanionBoardLock">
-          <span class="companion-lock__progress" aria-hidden="true"></span>
-          <span class="companion-lock__content">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <rect x="5" y="11" width="14" height="10" rx="2.5"></rect>
-              <path d="M8 11V7a4 4 0 0 1 8 0v4"></path>
-            </svg>
-            <span id="companionLockText" class="companion-lock__text" data-i18n="hold3s">Giữ 3s</span>
-          </span>
+          aria-label="Bật hoặc tắt Gương soi camera trước"
+          data-i18n-aria="ariaMirrorToggle">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="6" width="14" height="12" rx="2.5"></rect>
+            <path d="M17 10l4-2.5v9L17 14"></path>
+          </svg>
+          <span data-i18n="mirror">Gương soi</span>
         </button>
       </div>
     </div>
@@ -78,21 +75,102 @@
       </div>
     </section>
 
-    <!-- Thanh công cụ Chế độ Người đồng hành -->
-    <section id="companionToolbar" class="companion-toolbar" hidden aria-label="Quản lý thẻ giao tiếp">
-      <span class="companion-toolbar__info" data-i18n="companionToolbarTitle">Đang mở Chế độ Người đồng hành</span>
+    <!-- Thanh công cụ quản lý thẻ ảnh thật (mở trực tiếp 1 chạm) -->
+    <section id="companionToolbar" class="companion-toolbar" hidden aria-label="Quản lý thẻ ảnh thật" data-i18n-aria="manageCardsToolbarTitle">
+      <span class="companion-toolbar__info" data-i18n="manageCardsToolbarTitle">Quản lý thẻ ảnh thật (lưu cục bộ)</span>
       <div class="companion-toolbar__actions">
         <button type="button" id="openAddCardBtn" class="big-btn big-btn--compact big-btn--primary" data-i18n="addCustomCardBtn">+ Thêm thẻ ảnh thật</button>
-        <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact" data-i18n="lockAgainBtn">Khóa lại</button>
+        <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact" data-i18n="manageCardsCloseBtn">Đóng quản lý</button>
       </div>
     </section>
 
-    <!-- Lọc nhóm pastel -->
-    <div id="aacFilters" class="aac-filters" role="group" aria-label="Lọc nhóm thẻ giao tiếp" data-i18n-aria="ariaAacFilters"></div>
+    <div id="statusBanner" class="status-banner" role="status" aria-live="polite" hidden></div>
 
-    <!-- Lưới thẻ giao tiếp lớn -->
-    <section aria-label="Các thẻ giao tiếp" data-i18n-aria="ariaAacGrid">
-      <div id="aacGrid" class="aac-grid"></div>
+    <!-- Khu vực chính: chia đôi khi bật gương soi toàn diện trên tablet/desktop -->
+    <section id="aacStage" class="aac-stage" aria-label="Khu vực bảng giao tiếp và gương soi" data-i18n-aria="ariaAacStage">
+      <div class="aac-board-col">
+        <!-- Hàng lọc nhóm pastel + nút quản lý thẻ ảnh thật -->
+        <div class="aac-toolbar-row">
+          <div id="aacFilters" class="aac-filters" role="group" aria-label="Lọc nhóm thẻ giao tiếp" data-i18n-aria="ariaAacFilters"></div>
+          <button type="button" id="toggleManageCardsBtn" class="big-btn big-btn--compact manage-cards-btn" aria-pressed="false">
+            <span aria-hidden="true">🖼️</span>
+            <span id="toggleManageCardsLabel" data-i18n="manageCardsBtn">Quản lý thẻ</span>
+          </button>
+        </div>
+
+        <!-- Lưới thẻ giao tiếp lớn -->
+        <section aria-label="Các thẻ giao tiếp" data-i18n-aria="ariaAacGrid">
+          <div id="aacGrid" class="aac-grid"></div>
+        </section>
+      </div>
+
+      <aside id="mirrorPanel" class="mirror-panel aac-mirror-panel" hidden aria-label="Gương soi nhận diện toàn diện" data-i18n-aria="ariaAacMirrorPanel">
+        <div class="mirror-panel__header">
+          <h2 class="mirror-panel__label" data-i18n="mirrorTitle">Gương soi của bạn</h2>
+          <div class="mirror-panel__btns">
+            <button type="button" id="holisticTrackToggleBtn" class="big-btn big-btn--compact big-btn--primary" aria-pressed="false">
+              <span data-i18n="holisticTrackBtn">Nhận diện toàn diện</span>
+            </button>
+            <button type="button" id="closeMirrorBtn" class="big-btn big-btn--compact" data-i18n="closeMirror">Tắt gương</button>
+          </div>
+        </div>
+
+        <div class="mirror-stage">
+          <video id="mirrorVideo" autoplay playsinline muted hidden></video>
+          <canvas id="holisticCanvas" class="holistic-overlay-canvas" hidden aria-hidden="true"></canvas>
+          <div id="mirrorPlaceholder" class="mirror-stage__placeholder">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"></circle>
+              <path d="M5 20c1.5-4 4-6 7-6s5.5 2 7 6"></path>
+            </svg>
+            <p data-i18n="mirrorPrivacy">Hình ảnh camera chỉ xử lý trực tiếp trên thiết bị của bạn, không lưu và không gửi đi đâu.</p>
+          </div>
+        </div>
+
+        <div id="holisticFeedbackBox" class="holistic-feedback" hidden aria-live="polite">
+          <div class="holistic-feedback__top">
+            <span id="holisticFaceBadge" class="holistic-badge" data-i18n="noFaceDetected">Chưa thấy khuôn mặt</span>
+            <span id="holisticHandBadge" class="holistic-badge holistic-badge--hand" data-i18n="handsCountNone">Chưa thấy tay</span>
+          </div>
+
+          <div id="emotionBanner" class="emotion-banner" data-emotion="neutral">
+            <span id="emotionEmoji" class="emotion-banner__emoji" aria-hidden="true">🙂</span>
+            <div class="emotion-banner__body">
+              <span class="emotion-banner__caption" data-i18n="emotionLabel">Gợi ý biểu cảm</span>
+              <strong id="emotionName" class="emotion-banner__name" data-i18n="emotionNeutral">Bình thường</strong>
+            </div>
+            <span id="emotionScoreText" class="emotion-banner__score">—</span>
+          </div>
+
+          <div class="emotion-meter" aria-hidden="true">
+            <div id="emotionMeterFill" class="emotion-meter__fill"></div>
+          </div>
+
+          <button type="button" id="suggestEmotionCardBtn" class="big-btn big-btn--compact suggest-card-btn" hidden>
+            <span id="suggestEmotionCardLabel">+ Thêm thẻ</span>
+          </button>
+
+          <p id="holisticFeedbackHint" class="holistic-feedback__hint" data-i18n="holisticStartHint">Bấm "Nhận diện toàn diện" để theo dõi gương mặt, cảm xúc, môi và tay trực tiếp nhé.</p>
+
+          <div class="holistic-metrics" aria-label="Thông số gương mặt, miệng và tay" data-i18n-aria="ariaHolisticMetrics">
+            <div class="holistic-metric-pill">
+              <span class="holistic-metric-pill__label" data-i18n="metricEmotion">Cảm xúc</span>
+              <span id="metricEmotionValue" class="holistic-metric-pill__value">—</span>
+            </div>
+            <div class="holistic-metric-pill">
+              <span class="holistic-metric-pill__label" data-i18n="metricMouth">Miệng</span>
+              <span id="metricMouthValue" class="holistic-metric-pill__value">—</span>
+            </div>
+            <div class="holistic-metric-pill">
+              <span class="holistic-metric-pill__label" data-i18n="metricHands">Tay</span>
+              <span id="metricHandsValue" class="holistic-metric-pill__value">—</span>
+            </div>
+          </div>
+
+          <p class="field__hint holistic-privacy-note" data-i18n="holisticDisclaimer">Chỉ mang tính gợi ý biểu cảm tham khảo — hãy luôn hỏi lại cảm xúc thật của người dùng.</p>
+          <p class="field__hint holistic-privacy-note" data-i18n="holisticPrivacyNote">AI nhận diện toàn diện chạy ngay trong trình duyệt, không gửi ảnh/video lên mạng.</p>
+        </div>
+      </aside>
     </section>
 
     <div id="scienceNoteContainer"></div>

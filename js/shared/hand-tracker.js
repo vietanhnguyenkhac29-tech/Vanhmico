@@ -18,7 +18,7 @@ const MP_MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
 
 // 21 điểm khớp bàn tay MediaPipe nối thành bộ khung xương trực quan
-const HAND_CONNECTIONS = [
+export const HAND_CONNECTIONS = [
   [0, 1], [1, 2], [2, 3], [3, 4],       // Ngón cái
   [0, 5], [5, 6], [6, 7], [7, 8],       // Ngón trỏ
   [5, 9], [9, 10], [10, 11], [11, 12],  // Ngón giữa

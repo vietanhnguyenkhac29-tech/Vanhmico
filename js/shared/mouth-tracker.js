@@ -19,10 +19,10 @@ const MP_MODEL_URL =
   'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
 
 // Thứ tự các điểm môi ngoài & môi trong theo MediaPipe Face Mesh (478 landmarks)
-const OUTER_LIPS = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
-const INNER_LIPS = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95];
+export const OUTER_LIPS = [61, 185, 40, 39, 37, 0, 267, 269, 270, 409, 291, 375, 321, 405, 314, 17, 84, 181, 91, 146];
+export const INNER_LIPS = [78, 191, 80, 81, 82, 13, 312, 311, 310, 415, 308, 324, 318, 402, 317, 14, 87, 178, 88, 95];
 
-const KEY_LIP_POINTS = [61, 291, 13, 14, 0, 17];
+export const KEY_LIP_POINTS = [61, 291, 13, 14, 0, 17];
 
 function dist(a, b) {
   return Math.hypot(a.x - b.x, a.y - b.y);
@@ -32,7 +32,7 @@ function isFinitePoint(pt) {
   return Boolean(pt && Number.isFinite(pt.x) && Number.isFinite(pt.y));
 }
 
-function getBlendshapeScore(blendshapes, name) {
+export function getBlendshapeScore(blendshapes, name) {
   if (!Array.isArray(blendshapes)) {
     return 0;
   }
@@ -296,7 +296,7 @@ export function evaluateMouthShape(targetShape, mouthInfo, lang = 'vi') {
  * Chuyển tọa độ chuẩn hóa [0..1] của video sang tọa độ canvas hiển thị
  * khớp chính xác với CSS `object-fit: cover`.
  */
-function mapLandmarkToCoverCanvas(lm, videoW, videoH, canvasW, canvasH) {
+export function mapLandmarkToCoverCanvas(lm, videoW, videoH, canvasW, canvasH) {
   const videoAspect = videoW / videoH;
   const canvasAspect = canvasW / canvasH;
 

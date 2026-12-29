@@ -131,11 +131,245 @@
   gap: var(--space-2);
 }
 
-/* === Lọc nhóm màu pastel === */
+/* === Hàng lọc nhóm màu pastel + nút quản lý thẻ === */
+.aac-toolbar-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .aac-filters {
   display: flex;
   flex-wrap: wrap;
   gap: var(--space-2);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.manage-cards-btn {
+  flex-shrink: 0;
+  font-size: var(--text-sm);
+}
+
+/* === Khu vực chính: chia đôi khi bật gương soi trên tablet/desktop === */
+.aac-stage {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.aac-stage > * {
+  min-width: 0;
+}
+
+.aac-board-col {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.aac-stage.is-mirror-open .aac-mirror-panel {
+  order: -1;
+}
+
+.aac-mirror-panel {
+  min-width: 0;
+}
+
+.holistic-overlay-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  transform: scaleX(-1);
+}
+
+/* === Khung phản hồi gương mặt, cảm xúc, môi & tay === */
+.holistic-feedback {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface-soft);
+  border: 2px solid var(--border-subtle);
+}
+
+.holistic-feedback.has-detection {
+  border-color: var(--mod-aac-border);
+}
+
+.holistic-feedback__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.holistic-badge {
+  font-size: 0.82rem;
+  font-weight: 800;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--cat-family-bg);
+  color: var(--cat-family-text);
+  border: 1.5px solid var(--cat-family-border);
+}
+
+.holistic-badge--hand {
+  background: var(--cat-core-bg);
+  color: var(--cat-core-text);
+  border-color: var(--cat-core-border);
+}
+
+.emotion-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 2px solid var(--border-strong);
+  min-width: 0;
+}
+
+.emotion-banner[data-emotion="happy"] {
+  background: var(--cat-needs-bg);
+  border-color: var(--cat-needs-border);
+  color: var(--cat-needs-text);
+}
+
+.emotion-banner[data-emotion="sad"],
+.emotion-banner[data-emotion="worried"] {
+  background: var(--cat-family-bg);
+  border-color: var(--cat-family-border);
+  color: var(--cat-family-text);
+}
+
+.emotion-banner[data-emotion="angry"] {
+  background: var(--cat-health-bg);
+  border-color: var(--cat-health-border);
+  color: var(--cat-health-text);
+}
+
+.emotion-banner[data-emotion="tired"] {
+  background: var(--cat-emotion-bg);
+  border-color: var(--cat-emotion-border);
+  color: var(--cat-emotion-text);
+}
+
+.emotion-banner[data-emotion="surprised"] {
+  background: var(--mod-pronounce-bg);
+  border-color: var(--mod-pronounce-border);
+  color: var(--mod-pronounce-text);
+}
+
+.emotion-banner__emoji {
+  font-size: 1.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.emotion-banner__body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.emotion-banner__caption {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.emotion-banner__name {
+  font-size: var(--text-base);
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: break-word;
+}
+
+.emotion-banner__score {
+  font-size: var(--text-sm);
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.emotion-meter {
+  width: 100%;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.emotion-meter__fill {
+  width: 0%;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(90deg, var(--mod-aac-border), var(--mod-sign-border));
+  transition: width 160ms ease;
+}
+
+.suggest-card-btn {
+  width: 100%;
+  justify-content: center;
+  background: var(--cat-emotion-bg);
+  border-color: var(--cat-emotion-border);
+  color: var(--cat-emotion-text);
+}
+
+.holistic-feedback__hint {
+  margin: 0;
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-secondary);
+  line-height: 1.35;
+}
+
+.holistic-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.holistic-metric-pill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 8px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  border: 1.5px solid var(--border-subtle);
+  text-align: center;
+  min-width: 0;
+}
+
+.holistic-metric-pill__label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--text-muted);
+}
+
+.holistic-metric-pill__value {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.holistic-privacy-note {
+  margin: 0;
+  font-size: 0.76rem;
+  line-height: 1.35;
 }
 
 .aac-filter-btn {
@@ -354,11 +588,41 @@
   font-weight: 700;
 }
 
-/* Tablet: 3 cột */
+/* Tablet: 3 cột (khi mở gương soi chia đôi gọn gàng) */
 @media (min-width: 768px) {
+  .aac-stage.is-mirror-open {
+    display: grid;
+    grid-template-columns: minmax(0, 1.25fr) minmax(290px, 0.9fr);
+    align-items: start;
+    gap: var(--space-4);
+  }
+
+  .aac-stage.is-mirror-open .aac-mirror-panel {
+    order: 0;
+    position: sticky;
+    top: calc(var(--topbar-height) + 12px + env(safe-area-inset-top, 0px));
+  }
+
+  .aac-stage.is-mirror-open .mirror-panel__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .aac-stage.is-mirror-open .mirror-panel__btns {
+    width: 100%;
+  }
+
+  .aac-stage.is-mirror-open .mirror-panel__btns .big-btn {
+    flex: 1 1 auto;
+  }
+
   .aac-grid {
     grid-template-columns: repeat(3, 1fr);
     gap: var(--space-4);
+  }
+
+  .aac-stage.is-mirror-open .aac-grid {
+    grid-template-columns: repeat(2, 1fr);
   }
 
   .aac-card {
@@ -371,11 +635,19 @@
   }
 }
 
-/* Màn lớn: 4 cột */
+/* Màn lớn: 4 cột (3 cột khi mở gương soi) */
 @media (min-width: 1100px) {
   .aac-grid {
     grid-template-columns: repeat(4, 1fr);
     gap: var(--space-4);
+  }
+
+  .aac-stage.is-mirror-open {
+    grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.9fr);
+  }
+
+  .aac-stage.is-mirror-open .aac-grid {
+    grid-template-columns: repeat(3, 1fr);
   }
 }
 
@@ -386,6 +658,25 @@
 
   .sentence-actions .big-btn--primary {
     grid-column: 1 / -1;
+  }
+
+  .holistic-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .holistic-metrics .holistic-metric-pill:last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 420px) {
+  html[data-font-scale="xlarge"] .holistic-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .manage-cards-btn {
+    width: 100%;
+    justify-content: center;
   }
 }
 
