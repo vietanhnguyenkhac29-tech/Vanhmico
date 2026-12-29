@@ -31,12 +31,30 @@ jobs:
       - name: Build and sign Android APK
         env:
           KEYSTORE_PATH: /tmp/vanhmico-release.jks
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASS: ${{ secrets.ANDROID_KEYSTORE_PASS }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+          REQUIRE_EXISTING_KEYSTORE: '1'
         run: |
+          set -euo pipefail
+          if [ -z "${ANDROID_KEYSTORE_BASE64}" ] || [ -z "${KEYSTORE_PASS}" ] || [ -z "${KEY_ALIAS}" ] || [ -z "${KEY_PASS}" ]; then
+            echo "ERROR: Missing permanent Android signing secrets (ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASS, ANDROID_KEY_ALIAS, ANDROID_KEY_PASS)." >&2
+            exit 1
+          fi
+          printf '%s' "${ANDROID_KEYSTORE_BASE64}" | base64 -d > "${KEYSTORE_PATH}"
+          chmod 600 "${KEYSTORE_PATH}"
+
           TAG="${{ github.event.inputs.tag || github.ref_name }}"
           APK_NAME="VANHMICO-${TAG}.apk"
           bash scripts/build-android.sh "/tmp/${APK_NAME}"
           echo "APK_PATH=/tmp/${APK_NAME}" >> "$GITHUB_ENV"
           echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+
+      - name: Clean up temporary release keystore
+        if: always()
+        run: |
+          rm -f /tmp/vanhmico-release.jks
 
       - name: Upload APK to GitHub Release
         env:

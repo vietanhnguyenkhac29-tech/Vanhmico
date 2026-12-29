@@ -17,10 +17,12 @@ else
   PLATFORM_JAR="$(find "${SDK_DIR}/platforms" -mindepth 2 -maxdepth 2 -name "android.jar" | sort -V | tail -n 1)"
 fi
 
-OUT_APK="${1:-${BUILD_DIR}/VANHMICO-v1.1.0.apk}"
+OUT_APK="${1:-${BUILD_DIR}/VANHMICO-v1.0.6.apk}"
 KEYSTORE="${KEYSTORE_PATH:-${HOME}/.vanhmico-debug.jks}"
 KEY_ALIAS="${KEY_ALIAS:-vanhmico}"
-KEY_PASS="${KEY_PASS:-android123}"
+KEYSTORE_PASS="${KEYSTORE_PASS:-${KEY_PASS:-android123}}"
+KEY_PASS="${KEY_PASS:-${KEYSTORE_PASS}}"
+export KEYSTORE_PASS KEY_PASS
 
 rm -rf "${BUILD_DIR}" "${APP_DIR}/assets" "${APP_DIR}/res/mipmap-xxhdpi" "${APP_DIR}/res/mipmap-xxxhdpi"
 mkdir -p "${BUILD_DIR}/compiled" "${BUILD_DIR}/gen" "${BUILD_DIR}/classes" "${BUILD_DIR}/dex" \
@@ -74,12 +76,16 @@ with zipfile.ZipFile('${BUILD_DIR}/unaligned.apk', 'a', compression=zipfile.ZIP_
 # 6. Zipalign
 "${BUILD_TOOLS}/zipalign" -f -p 4 "${BUILD_DIR}/unaligned.apk" "${BUILD_DIR}/aligned.apk"
 
-# 7. Generate local signing keystore if missing
+# 7. Generate local signing keystore if missing (blocked in release CI)
 if [ ! -f "${KEYSTORE}" ]; then
+  if [ "${REQUIRE_EXISTING_KEYSTORE:-0}" = "1" ]; then
+    echo "ERROR: Required release keystore not found at ${KEYSTORE}" >&2
+    exit 1
+  fi
   keytool -genkeypair -v \
     -keystore "${KEYSTORE}" \
-    -storepass "${KEY_PASS}" \
-    -keypass "${KEY_PASS}" \
+    -storepass:env KEYSTORE_PASS \
+    -keypass:env KEY_PASS \
     -alias "${KEY_ALIAS}" \
     -keyalg RSA -keysize 2048 -validity 10000 \
     -dname "CN=VANHMICO, OU=App, O=VANHMICO, L=Hanoi, ST=VN, C=VN" >/dev/null 2>&1
@@ -89,8 +95,8 @@ fi
 "${BUILD_TOOLS}/apksigner" sign \
   --ks "${KEYSTORE}" \
   --ks-key-alias "${KEY_ALIAS}" \
-  --ks-pass "pass:${KEY_PASS}" \
-  --key-pass "pass:${KEY_PASS}" \
+  --ks-pass env:KEYSTORE_PASS \
+  --key-pass env:KEY_PASS \
   --out "${OUT_APK}" \
   "${BUILD_DIR}/aligned.apk"
 
