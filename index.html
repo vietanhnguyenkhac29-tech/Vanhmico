@@ -6,7 +6,7 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
   <meta name="description" content="VANHMICO — Ứng dụng web tối giản, thân thiện hỗ trợ luyện phát âm, ngôn ngữ ký hiệu và bảng giao tiếp chạm (AAC) chạy offline, hỗ trợ VI/EN/JA.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -91,7 +91,7 @@
             </div>
             <div class="module-card__body">
               <h2 class="module-card__title" data-i18n="modSignTitle">Ký hiệu tay</h2>
-              <p class="module-card__desc" data-i18n="modSignDesc">48 ký hiệu sinh hoạt thiết yếu + AI nhận diện tay trực tiếp</p>
+              <p class="module-card__desc" data-i18n="modSignDesc">60 ký hiệu sinh hoạt &amp; xã hội + AI nhận diện tay trực tiếp</p>
             </div>
             <span class="module-card__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -112,7 +112,7 @@
             </div>
             <div class="module-card__body">
               <h2 class="module-card__title" data-i18n="modAacTitle">Bảng giao tiếp</h2>
-              <p class="module-card__desc" data-i18n="modAacDesc">48 thẻ từ cốt lõi &amp; sinh hoạt để ghép câu dễ dàng</p>
+              <p class="module-card__desc" data-i18n="modAacDesc">60 thẻ từ cốt lõi, sinh hoạt &amp; nơi chốn để ghép câu dễ dàng</p>
             </div>
             <span class="module-card__arrow" aria-hidden="true">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -265,6 +265,25 @@
             <img src="assets/images/shenhe-mobile.jpg" alt="Hình nền điện thoại Shenhe" width="120" height="120">
             <span data-i18n="downloadMobile">Tải nền Mobile</span>
           </a>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group__title" data-i18n="settingsBackupTitle">Sao lưu &amp; Khôi phục dữ liệu</h3>
+        <p class="field__hint" data-i18n="settingsBackupHint">Xuất cài đặt và các thẻ ảnh AAC tự thêm ra tệp JSON để mang sang máy khác.</p>
+        <div class="settings-row">
+          <button type="button" id="exportBackupBtn" class="big-btn big-btn--compact big-btn--primary" data-i18n="exportBackupBtn">Xuất sao lưu (.json)</button>
+          <button type="button" id="importBackupBtn" class="big-btn big-btn--compact" data-i18n="importBackupBtn">Nhập sao lưu (.json)</button>
+          <input id="importBackupInput" type="file" accept="application/json,.json" hidden>
+        </div>
+      </div>
+
+      <div class="settings-group">
+        <h3 class="settings-group__title" data-i18n="aiCacheTitle">Mô hình AI ngoại tuyến (Gương soi)</h3>
+        <p id="aiCacheStatusText" class="field__hint" data-i18n="aiCacheChecking">Đang kiểm tra bộ nhớ đệm AI...</p>
+        <div class="settings-row">
+          <button type="button" id="precacheAiBtn" class="big-btn big-btn--compact" data-i18n="aiCacheBtn">Tải sẵn AI dùng Offline</button>
+          <button type="button" id="clearAiCacheBtn" class="big-btn big-btn--compact" data-i18n="aiCacheClearBtn">Xóa đệm AI</button>
         </div>
       </div>
 

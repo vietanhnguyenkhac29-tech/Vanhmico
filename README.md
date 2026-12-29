@@ -8,8 +8,8 @@
 
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
-  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.5"><img src="https://img.shields.io/badge/Release-v1.0.5-4ea57f?style=for-the-badge" alt="Release v1.0.5" /></a>
-  <img src="https://img.shields.io/badge/Practice_Library-156_Guided_Items-df8f48?style=for-the-badge" alt="156 Guided Items" />
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Release-v1.1.0-4ea57f?style=for-the-badge" alt="Release v1.1.0" /></a>
+  <img src="https://img.shields.io/badge/Practice_Library-180_Guided_Items-df8f48?style=for-the-badge" alt="180 Guided Items" />
 </p>
 
 <p>
@@ -22,10 +22,10 @@
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Open Web App</strong></a> ·
   <a href="#why-vanhmico">Why VANHMICO</a> ·
-  <a href="#visual-showcase">Screenshots</a> ·
-  <a href="#what-you-can-do">Features</a> ·
-  <a href="#comfort--accessibility">Accessibility</a> ·
-  <a href="#roadmap">Roadmap</a>
+  <a href="#video-gioi-thieu">Video Showcase</a> ·
+  <a href="#anh-gioi-thieu">Screenshots</a> ·
+  <a href="#chuc-nang">Features</a> ·
+  <a href="#phan-hoi">Feedback</a>
 </p>
 
 </div>
@@ -40,105 +40,112 @@ Every detail is intentionally kept simple so users can focus on expressing thems
 
 | Focused & Simple | Friendly to Touch | Ready Everywhere | Respects Privacy |
 | :--- | :--- | :--- | :--- |
-| One clear task per screen with soothing pastel colors and high readability. | Oversized buttons, soft rounded corners, and generous spacing help prevent accidental taps. | Works seamlessly across phones, tablets, and desktops — installable straight to your home screen. | Use immediately without signing up or sharing personal information. |
+| One clear task per screen with soothing pastel colors and high readability. | Oversized buttons, soft rounded corners, and generous spacing help prevent accidental taps. | Works seamlessly across phones, tablets, and desktops — installable as a mobile app. | Use immediately without signing up or sharing personal information. |
 
 ---
 
-## Visual Showcase
+<a id="video-gioi-thieu"></a>
+## Video giới thiệu & Cách sử dụng
 
-<p align="center"><sub><strong>Home Experience — Desktop &amp; Mobile</strong></sub></p>
+<p align="center">
+  <img src="assets/showcase/vanhmico-demo.gif" alt="Video hướng dẫn sử dụng VANHMICO qua 3 mô-đun chính, cài đặt đa ngôn ngữ và sao lưu dữ liệu" width="100%" />
+  <br /><sub><strong>Hướng dẫn nhanh:</strong> Màn hình chính → Cài đặt Người đồng hành (VI / EN / JA, sao lưu, AI offline) → Luyện phát âm → Ký hiệu tay → Bảng giao tiếp AAC &amp; ghép câu</sub>
+</p>
+
+---
+
+<a id="anh-gioi-thieu"></a>
+## Ảnh giới thiệu
+
+<p align="center"><sub><strong>Giao diện trang chủ — Máy tính &amp; Điện thoại</strong></sub></p>
 
 <table width="100%">
   <tr>
     <td align="center" valign="top" width="79%">
-      <img src="assets/showcase/preview-home.png" alt="VANHMICO Desktop Home Hub" width="100%" />
-      <br /><strong>Desktop Home Hub</strong>
-      <br /><sub>Three clear choices to start practicing in one tap</sub>
+      <img src="assets/showcase/preview-home.png" alt="Trang chủ VANHMICO trên máy tính" width="100%" />
+      <br /><strong>Trang chủ máy tính</strong>
+      <br /><sub>Ba lựa chọn rõ ràng để bắt đầu chỉ với một chạm</sub>
     </td>
     <td align="center" valign="top" width="21%">
-      <img src="assets/showcase/preview-mobile.png" alt="VANHMICO Mobile Home" width="100%" />
-      <br /><strong>Mobile View</strong>
-      <br /><sub>Thumb-friendly layout</sub>
+      <img src="assets/showcase/preview-mobile.png" alt="Trang chủ VANHMICO trên điện thoại" width="100%" />
+      <br /><strong>Giao diện điện thoại</strong>
+      <br /><sub>Tối ưu thao tác một tay</sub>
     </td>
   </tr>
 </table>
 
-<p align="center"><sub><strong>Core Modules</strong></sub></p>
+<p align="center"><sub><strong>Các mô-đun luyện tập chính</strong></sub></p>
 
 <table width="100%">
   <tr>
     <td align="center" valign="top" width="50%">
-      <img src="assets/showcase/preview-pronunciation.png" alt="VANHMICO Pronunciation Practice" width="100%" />
-      <br /><strong>Pronunciation Practice</strong>
-      <br /><sub>Large words, visual mouth guide, slow mode &amp; clear AI voice</sub>
+      <img src="assets/showcase/preview-pronunciation.png" alt="Mô-đun Luyện phát âm" width="100%" />
+      <br /><strong>Luyện phát âm</strong>
+      <br /><sub>Chữ lớn, khẩu hình minh họa, đọc chậm &amp; thu âm nghe lại</sub>
     </td>
     <td align="center" valign="top" width="50%">
-      <img src="assets/showcase/preview-aac.png" alt="VANHMICO Touch AAC Board" width="100%" />
-      <br /><strong>Touch AAC Board</strong>
-      <br /><sub>Color-coded picture cards to build and speak sentences</sub>
+      <img src="assets/showcase/preview-aac.png" alt="Mô-đun Bảng giao tiếp AAC" width="100%" />
+      <br /><strong>Bảng giao tiếp chạm AAC</strong>
+      <br /><sub>Thẻ màu pastel trực quan để ghép câu và đọc thành tiếng</sub>
     </td>
   </tr>
 </table>
 
 <p align="center">
-  <img src="assets/showcase/preview-sign.png" alt="VANHMICO Daily Sign Language" width="72%" />
-  <br /><strong>Daily Sign Language</strong>
-  <br /><sub>Clear looping steps with gentle pacing and tips</sub>
+  <img src="assets/showcase/preview-sign.png" alt="Mô-đun Ký hiệu tay sinh hoạt và xã hội" width="72%" />
+  <br /><strong>Ký hiệu tay hằng ngày</strong>
+  <br /><sub>Các bước minh họa lặp lại chậm rãi kèm mẹo thực hành rõ ràng</sub>
 </p>
 
 ---
 
-## What You Can Do
+<a id="chuc-nang"></a>
+## Các chức năng của VANHMICO
 
-| Experience | Library | Highlights |
-| :--- | :---: | :--- |
-| **Pronunciation Practice** | **60 guided exercises** | Progress from single sounds and familiar words to everyday short phrases, with visual mouth-shape guidance, slow/normal playback, a practice mirror with live mouth tracking, and self-replay. |
-| **Daily Sign Language** | **48 everyday signs** | Essential daily signs organized by life topic with step-by-step visual pacing, adjustable slow speed, spoken word pairing, and live hand-practice support. |
-| **Touch AAC Board** | **48 starter cards** | Express needs, feelings, health, and people effortlessly. Tap cards to build and speak full sentences, add familiar real photos, and use the live mirror with on-device face, expression, lip, and hand guidance. |
+### 1. Luyện phát âm (60 bài tập)
+- Sắp xếp theo 3 nấc tăng dần: **âm đơn & nguyên âm (22 bài)**, **từ quen thuộc (20 bài)** và **câu ngắn giao tiếp (18 bài)**.
+- Mỗi bài hiển thị **chữ lớn dễ nhìn**, hình minh họa gợi nhớ, sơ đồ **khẩu hình mẫu** và hướng dẫn ngắn gọn.
+- Tùy chọn tốc độ **Chậm (0.6x)** hoặc **Thường (1.0x)** cùng nút nghe mẫu rõ ràng.
+- Tích hợp **thu âm & nghe lại** ngay trên thiết bị để người tập tự đối chiếu giọng nói.
+- **Gương soi camera trước** có tùy chọn **nhận diện khẩu hình trực tiếp** để hỗ trợ quan sát độ mở miệng khi tập.
 
----
+### 2. Ký hiệu tay sinh hoạt & xã hội (60 ký hiệu)
+- Chia theo 5 nhóm chủ đề thiết thực: **Chào hỏi – Giao tiếp**, **Ăn uống – Sinh hoạt**, **Cảm xúc**, **Đau ốm – Khẩn cấp** và **Trường học – Xã hội**.
+- Hiển thị **các bước thực hiện theo nhịp lặp lại tự động** kèm mẹo thực hành nhẹ nhàng, có thể **tạm dừng / tiếp tục** và chỉnh tốc độ (**0.5x / 0.75x / 1.0x**).
+- Kết hợp nút **nghe từ mẫu** song song với thao tác tay để tăng hiệu quả ghi nhớ.
+- Hỗ trợ **gương soi tập tay** kèm tính năng **nhận diện bàn tay trực tiếp** trên thiết bị.
 
-## Comfort & Accessibility
+### 3. Bảng giao tiếp chạm AAC (60 thẻ mặc định + thẻ ảnh thật tự thêm)
+- Bộ thẻ màu pastel phân theo 6 nhóm rõ ràng: **Từ cốt lõi**, **Nhu cầu**, **Cảm xúc**, **Sức khỏe**, **Người thân** và **Nơi chốn**.
+- Chạm vào từng thẻ để **ghép câu trên thanh giao tiếp**, hỗ trợ đọc từng thẻ, **đọc cả câu**, **lùi 1 thẻ** hoặc **xóa hết**.
+- Cho phép **quản lý thẻ ảnh thật** trực tiếp (chụp hoặc chọn ảnh từ máy, tự thu nhỏ và lưu cục bộ trên trình duyệt).
+- Tích hợp **gương soi toàn diện** theo dõi đồng thời gương mặt, gợi ý biểu cảm tham khảo, khẩu hình miệng và cử chỉ bàn tay trực tiếp trên thiết bị — có nút gợi ý thêm thẻ cảm xúc bằng 1 chạm (không tự chèn khi người dùng chưa chọn).
 
-A protected **Companion Mode** (hold the lock icon for 3 seconds) lets caregivers tailor the experience without risk of accidental changes:
+### 4. Cài đặt Người đồng hành & Trợ năng
+- Bảo vệ bằng thao tác **nhấn giữ biểu tượng khóa 3 giây** trên trang chủ để tránh thay đổi nhầm khi đang sử dụng.
+- **Đa ngôn ngữ đồng bộ (`VI / EN / JA`):** chuyển đổi toàn bộ giao diện, bài tập phát âm, ký hiệu tay, thẻ AAC và hướng dẫn giữa **Tiếng Việt**, **English** và **日本語**.
+- **Tùy chỉnh đọc & hiển thị:** chọn chế độ giọng đọc (**AI tự nhiên** hoặc **giọng thiết bị offline**), tốc độ đọc mặc định cho từng mô-đun, **cỡ chữ (Vừa / Lớn / Rất lớn)**, **tương phản cao**, **giảm chuyển động** và bật/tắt **ảnh nền Shenhe pastel**.
+- **Bộ ảnh Shenhe:** tải trực tiếp avatar, hình nền máy tính và hình nền điện thoại ngay trong phần cài đặt.
 
-- **Multilingual Learning:** switch effortlessly between **Vietnamese**, **English**, and **Japanese** — every lesson, sign guide, AAC card, prompt, and modal updates in sync.
-- **Clear AI Voice:** smooth, natural **AI Voice** guidance across all three languages, with automatic fallback to your device's best available voice when offline.
-- **Flexible Reading & Motion:** adjustable text sizes, high-contrast mode, reduced-motion option, and customizable playback speeds.
-- **Personal Calm Theme:** toggle the gentle chibi **Shenhe** backdrop on or off anytime — and keep the matching avatar, desktop, and mobile wallpapers if you love the aesthetic.
-- **Gentle Feedback:** encouraging prompts designed to build confidence, never harsh error messages.
-
----
-
-## Grounded in Good Practice
-
-VANHMICO's learning flow is thoughtfully shaped around widely recognized principles in speech support and accessible communication — including gradual sound progression, short low-fatigue sessions, generous thinking time, pairing signs with spoken words, and combining high-frequency core words with everyday needs.
-
----
-
-## Roadmap
-
-- [x] Three core communication modules with 156 guided items
-- [x] Cross-platform mobile, tablet & desktop experience with offline readiness
-- [x] Multilingual interface (`VI / EN / JA`) & customizable accessibility settings
-- [x] Live hand-tracking mirror option for sign-language practice
-- [x] Live mouth-shape tracking mirror option for pronunciation practice
-- [x] Full-face, expression cue, lip, and hand mirror option for the AAC board
-- [ ] Real-voice studio audio packs for even warmer speech models
-- [ ] Expanded sign library for advanced everyday scenarios
-- [ ] Easy personal board backup & restore for caregivers
+### 5. Dùng ngoại tuyến, Sao lưu dữ liệu & Ứng dụng điện thoại
+- **Hoạt động offline:** tự động lưu đệm khung ứng dụng để mở nhanh ngay cả khi không có mạng; có nút **tải sẵn mô hình AI ngoại tuyến** ngay trong Cài đặt.
+- **Sao lưu & khôi phục (`.json`):** xuất và nhập lại toàn bộ cài đặt cùng các thẻ ảnh AAC tự thêm để an toàn giữ dữ liệu khi đổi thiết bị.
+- **Cài đặt như ứng dụng thật:** có thể cài đặt trực tiếp ra màn hình chính trên trình duyệt (PWA) hoặc tải tệp **`.apk` Android** trực tiếp trong mục [Releases](https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/latest).
+- **Tôn trọng quyền riêng tư:** không cần đăng nhập, không quảng cáo; hình ảnh camera, bản thu âm và thẻ ảnh cá nhân đều được xử lý và lưu cục bộ ngay trên thiết bị.
 
 > [!IMPORTANT]
-> **Clinical Note:** VANHMICO is a supportive home practice and communication tool. It does **not** replace diagnosis, therapy, or personalized care plans from doctors or speech-language pathologists.
+> **Lưu ý chuyên môn:** VANHMICO là công cụ hỗ trợ luyện tập và giao tiếp tại nhà, không thay thế chẩn đoán, điều trị hoặc phác đồ cá nhân hóa từ bác sĩ và chuyên gia âm ngữ trị liệu.
 
 ---
 
+<a id="phan-hoi"></a>
+## Phản hồi
+
+Mọi góp ý, báo lỗi hoặc chia sẻ trải nghiệm sử dụng xin vui lòng gửi về:
+
+- **Email (Gmail):** [anh586264@gmail.com](mailto:anh586264@gmail.com)
+- **GitHub Issues:** [Báo lỗi hoặc góp ý tại đây](https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues)
+
 <div align="center">
-
-<a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><strong>Launch Live App</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.5"><strong>Release v1.0.5</strong></a> ·
-<a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/issues"><strong>Feedback &amp; Issues</strong></a>
-
-<sub>Designed with warmth for calm, accessible everyday communication.</sub>
-
+  <sub>Thiết kế nhẹ nhàng, dễ tiếp cận cho giao tiếp hằng ngày.</sub>
 </div>

@@ -438,7 +438,9 @@ speakSignBtn.addEventListener('click', async () => {
     text: item.label,
     audioUrl: item.audio || null,
     rate: Math.min(currentSpeed, 1.0),
-    lang: activeLangMeta.speechLang
+    lang: activeLangMeta.speechLang,
+    moduleName: 'signLanguage',
+    itemId: item.id
   });
 });
 
@@ -482,7 +484,6 @@ mirrorToggleBtn.addEventListener('click', async () => {
     handFeedbackBoxEl.hidden = true;
     setMirrorUi(false);
     setStatus(res.message, 'warn');
-    showToast(res.message);
     return;
   }
   setMirrorUi(res.active);

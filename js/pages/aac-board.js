@@ -11,6 +11,7 @@ import { applyDisplayPreferences, getLangMeta, loadLocalizedData, t } from '../s
 import { createEl, fetchLocalJson, hideToast, isSafeLocalMediaUrl, renderScienceNote, showToast, trapModalFocus } from '../shared/dom.js';
 import { registerServiceWorker } from '../shared/pwa.js';
 import { getAllCustomCards, addCustomCard, deleteCustomCard, compressImageFile } from './aac-db.js';
+import { downloadBackupFile, importBackupFile } from './aac-backup.js';
 
 const MAX_SENTENCE_ITEMS = 12;
 
@@ -28,6 +29,9 @@ const toggleManageCardsBtn = document.getElementById('toggleManageCardsBtn');
 const toggleManageCardsLabel = document.getElementById('toggleManageCardsLabel');
 const companionToolbar = document.getElementById('companionToolbar');
 const openAddCardBtn = document.getElementById('openAddCardBtn');
+const exportBackupBtn = document.getElementById('exportBackupBtn');
+const importBackupBtn = document.getElementById('importBackupBtn');
+const importBackupInput = document.getElementById('importBackupInput');
 const lockCompanionBtn = document.getElementById('lockCompanionBtn');
 
 const mirrorToggleBtn = document.getElementById('mirrorToggleBtn');
@@ -359,7 +363,15 @@ function handleTapCard(card) {
       text: card.speakText || card.label,
       audioUrl: card.audio || null,
       rate: speechRate,
-      lang: activeLangMeta.speechLang
+      lang: activeLangMeta.speechLang,
+      moduleName: 'aac',
+      itemId: card.id
+    }).then((res) => {
+      if (res?.fallbackReason === 'offline') {
+        showToast(t(activeLang, 'toastVoiceFallbackOffline'));
+      } else if (res?.fallbackReason === 'ai_unavailable') {
+        showToast(t(activeLang, 'toastVoiceFallbackAi'));
+      }
     });
   }
 }
@@ -489,7 +501,6 @@ mirrorToggleBtn.addEventListener('click', async () => {
     holisticFeedbackBoxEl.hidden = true;
     setMirrorUi(false);
     setStatus(res.message, 'warn');
-    showToast(res.message);
     return;
   }
   setStatus('');
@@ -549,6 +560,42 @@ registerCleanup((reason) => {
 });
 
 openAddCardBtn.addEventListener('click', openAddModal);
+
+exportBackupBtn?.addEventListener('click', async () => {
+  try {
+    const res = await downloadBackupFile({ includeSettings: true });
+    showToast(t(activeLang, 'toastBackupExported').replace('{n}', String(res.cardCount)));
+  } catch {
+    showToast(t(activeLang, 'toastBackupError'));
+  }
+});
+
+importBackupBtn?.addEventListener('click', () => {
+  importBackupInput?.click();
+});
+
+importBackupInput?.addEventListener('change', async () => {
+  const file = importBackupInput.files?.[0];
+  importBackupInput.value = '';
+  if (!file) {
+    return;
+  }
+  try {
+    const res = await importBackupFile(file, { restoreSettings: false });
+    if (!res.ok) {
+      showToast(t(activeLang, 'toastBackupError'));
+      return;
+    }
+    customCards = res.cards || [];
+    sentence = [];
+    renderSentence();
+    renderGrid();
+    showToast(t(activeLang, 'toastBackupImported').replace('{n}', String(res.cardCount)));
+  } catch {
+    showToast(t(activeLang, 'toastBackupError'));
+  }
+});
+
 closeAddCardModal.addEventListener('click', closeAddModal);
 cancelAddCardBtn.addEventListener('click', closeAddModal);
 addCardModal.addEventListener('click', (event) => {
@@ -629,7 +676,7 @@ addCardForm.addEventListener('submit', async (event) => {
     return;
   }
 
-  const allowedCategories = ['cot-loi', 'nhu-cau', 'cam-xuc', 'suc-khoe', 'nguoi-than'];
+  const allowedCategories = ['cot-loi', 'nhu-cau', 'cam-xuc', 'suc-khoe', 'nguoi-than', 'noi-chon'];
   const category = allowedCategories.includes(cardCategoryInput.value) ? cardCategoryInput.value : 'nhu-cau';
   const emoji = cardEmojiInput.value.trim().slice(0, 6) || '⭐';
 
@@ -670,6 +717,13 @@ speakSentenceBtn.addEventListener('click', async () => {
       sentenceStripEl.querySelectorAll('.sentence-chip').forEach((chip, i) => {
         chip.classList.toggle('is-speaking', i === index);
       });
+    },
+    onFallback: (reason) => {
+      if (reason === 'offline') {
+        showToast(t(activeLang, 'toastVoiceFallbackOffline'));
+      } else if (reason === 'ai_unavailable') {
+        showToast(t(activeLang, 'toastVoiceFallbackAi'));
+      }
     },
     onDone: () => {
       sentenceStripEl.querySelectorAll('.sentence-chip').forEach((chip) => {

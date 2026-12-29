@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#faf7f0">
-  <meta name="description" content="Bảng giao tiếp chạm AAC gồm 48 thẻ từ cốt lõi và sinh hoạt màu pastel, thanh ghép câu có giọng đọc, gương soi AI nhận diện gương mặt, cảm xúc, môi và tay.">
+  <meta name="description" content="Bảng giao tiếp chạm AAC gồm 60 thẻ từ cốt lõi, sinh hoạt và nơi chốn màu pastel, thanh ghép câu có giọng đọc, gương soi AI nhận diện gương mặt, cảm xúc, môi và tay.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob: https://api.dictionaryapi.dev https://translate.googleapis.com; style-src 'self' 'unsafe-inline'; script-src 'self' 'wasm-unsafe-eval' https://cdn.jsdelivr.net; connect-src 'self' https://cdn.jsdelivr.net https://storage.googleapis.com https://api.mymemory.translated.net https://api.dictionaryapi.dev; font-src 'self' data:; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="assets/icons/icon-192.png">
@@ -80,6 +80,9 @@
       <span class="companion-toolbar__info" data-i18n="manageCardsToolbarTitle">Quản lý thẻ ảnh thật (lưu cục bộ)</span>
       <div class="companion-toolbar__actions">
         <button type="button" id="openAddCardBtn" class="big-btn big-btn--compact big-btn--primary" data-i18n="addCustomCardBtn">+ Thêm thẻ ảnh thật</button>
+        <button type="button" id="exportBackupBtn" class="big-btn big-btn--compact" data-i18n="exportBackupBtn">Xuất sao lưu (.json)</button>
+        <button type="button" id="importBackupBtn" class="big-btn big-btn--compact" data-i18n="importBackupBtn">Nhập sao lưu (.json)</button>
+        <input id="importBackupInput" type="file" accept="application/json,.json" hidden>
         <button type="button" id="lockCompanionBtn" class="big-btn big-btn--compact" data-i18n="manageCardsCloseBtn">Đóng quản lý</button>
       </div>
     </section>
@@ -202,6 +205,7 @@
             <option value="cam-xuc" data-i18n="catOptEmotion">Cảm xúc (Hồng đào)</option>
             <option value="suc-khoe" data-i18n="catOptHealth">Sức khỏe (San hô)</option>
             <option value="nguoi-than" data-i18n="catOptFamily">Người thân (Tím dịu)</option>
+            <option value="noi-chon" data-i18n="catOptPlaces">Nơi chốn (Xanh dương)</option>
           </select>
         </div>
 

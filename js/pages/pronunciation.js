@@ -468,7 +468,9 @@ async function handleListen() {
     text: item.speakText || item.text,
     audioUrl: item.audio,
     rate: currentSpeed,
-    lang: activeLangMeta.speechLang
+    lang: activeLangMeta.speechLang,
+    moduleName: 'pronunciation',
+    itemId: item.id
   });
 
   if (svg) {
@@ -479,7 +481,13 @@ async function handleListen() {
     setStatus(t(activeLang, 'statusNoVoice'), 'warn');
   } else if (!result.stopped) {
     if (result.ok) {
-      setStatus(t(activeLang, 'statusYourTurn'), 'success');
+      if (result.fallbackReason === 'offline') {
+        setStatus(t(activeLang, 'toastVoiceFallbackOffline'), 'warn');
+      } else if (result.fallbackReason === 'ai_unavailable') {
+        setStatus(t(activeLang, 'toastVoiceFallbackAi'), 'warn');
+      } else {
+        setStatus(t(activeLang, 'statusYourTurn'), 'success');
+      }
     } else {
       setStatus(t(activeLang, 'statusNoVoice'), 'warn');
     }
@@ -496,7 +504,6 @@ async function handleRecordToggle() {
   const res = await recorder.startRecording(12);
   if (!res.ok) {
     setStatus(res.message, 'warn');
-    showToast(res.message);
   }
 }
 
@@ -522,7 +529,6 @@ async function handleToggleMirror() {
     mouthFeedbackBoxEl.hidden = true;
     setMirrorUi(false);
     setStatus(res.message, 'warn');
-    showToast(res.message);
     return;
   }
   setMirrorUi(res.active);

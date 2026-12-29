@@ -1,0 +1,21 @@
+{
+  "version": "1.0.0",
+  "description": "Optional local studio-recorded audio pack manifest for VANHMICO. Map language code (vi, en, ja) and item id to a local relative audio path under assets/audio/.",
+  "packs": {
+    "vi": {
+      "pronunciation": {},
+      "signLanguage": {},
+      "aac": {}
+    },
+    "en": {
+      "pronunciation": {},
+      "signLanguage": {},
+      "aac": {}
+    },
+    "ja": {
+      "pronunciation": {},
+      "signLanguage": {},
+      "aac": {}
+    }
+  }
+}

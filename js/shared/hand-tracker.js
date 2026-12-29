@@ -10,12 +10,12 @@
  */
 
 import { registerCleanup } from './cleanup.js';
-
-const MP_VERSION = '0.10.21';
-const MP_BUNDLE_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/vision_bundle.mjs`;
-const MP_WASM_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`;
-const MP_MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+import {
+  MP_HAND_MODEL_URL,
+  createVisionResolver,
+  loadVisionModule,
+  resolveModelAssetPath
+} from './mediapipe-loader.js';
 
 // 21 điểm khớp bàn tay MediaPipe nối thành bộ khung xương trực quan
 export const HAND_CONNECTIONS = [
@@ -429,14 +429,17 @@ export function createHandTrackerController({ videoEl, canvasEl, onFrameResult, 
 
     loadingPromise = (async () => {
       try {
-        const visionModule = await import(MP_BUNDLE_URL);
+        const visionModule = await loadVisionModule();
         const { FilesetResolver, HandLandmarker } = visionModule;
-        const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
+        const [vision, modelAssetPath] = await Promise.all([
+          createVisionResolver(FilesetResolver),
+          resolveModelAssetPath(MP_HAND_MODEL_URL)
+        ]);
 
         const createWithDelegate = async (delegate) =>
           HandLandmarker.createFromOptions(vision, {
             baseOptions: {
-              modelAssetPath: MP_MODEL_URL,
+              modelAssetPath,
               delegate
             },
             runningMode: 'VIDEO',

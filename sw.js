@@ -6,7 +6,7 @@
  *   riêng file JSON/HTML dùng stale-while-revalidate để luôn cập nhật bản mới khi có mạng.
  */
 
-const CACHE_VERSION = 'vanhmico-cache-v1.7.0';
+const CACHE_VERSION = 'vanhmico-cache-v1.8.0';
 
 const CORE_ASSETS = [
   './',
@@ -24,6 +24,8 @@ const CORE_ASSETS = [
   './css/aac-board.css',
   './js/shared/storage.js',
   './js/shared/i18n.js',
+  './js/shared/i18n-strings.js',
+  './js/shared/mediapipe-loader.js',
   './js/shared/free-apis.js',
   './js/shared/cleanup.js',
   './js/shared/dom.js',
@@ -39,10 +41,12 @@ const CORE_ASSETS = [
   './js/pages/pronunciation.js',
   './js/pages/sign-language.js',
   './js/pages/aac-board.js',
+  './js/pages/aac-backup.js',
   './js/pages/aac-db.js',
   './data/pronunciation.json',
   './data/sign-language.json',
   './data/aac-cards.json',
+  './data/audio-manifest.json',
   './data/i18n/en.json',
   './data/i18n/ja.json',
   './assets/icons/icon.svg',

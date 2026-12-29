@@ -15,21 +15,22 @@
 .group-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--space-2);
+  gap: 8px;
 }
 
 .group-chip {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  min-height: var(--touch-min);
-  padding: var(--space-2) var(--space-4);
+  gap: 5px;
+  min-height: 44px;
+  padding: 6px 12px;
   border-radius: var(--radius-pill);
   border: 2px solid var(--border-subtle);
   background: var(--bg-surface);
   color: var(--text-secondary);
-  font-size: var(--text-sm);
+  font-size: clamp(0.8rem, 2.6vw, var(--text-sm));
   font-weight: 800;
+  white-space: nowrap;
   transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 

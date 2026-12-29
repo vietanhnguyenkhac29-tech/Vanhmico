@@ -129,13 +129,20 @@ export function renderScienceNote(
     body.appendChild(srcWrap);
   }
 
+  const summaryEl = createEl('summary', {
+    className: 'science-note__summary',
+    'aria-expanded': 'false',
+    text: methodology.title || 'Cơ sở khoa học & Mẹo luyện tập'
+  });
+
   const details = createEl('details', { className: 'science-note' }, [
-    createEl('summary', {
-      className: 'science-note__summary',
-      text: methodology.title || 'Cơ sở khoa học & Mẹo luyện tập'
-    }),
+    summaryEl,
     body
   ]);
+
+  details.addEventListener('toggle', () => {
+    summaryEl.setAttribute('aria-expanded', details.open ? 'true' : 'false');
+  });
 
   container.replaceChildren(details);
 }

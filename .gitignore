@@ -16,3 +16,12 @@ temp/
 .env
 .env.*
 node_modules/
+
+# Android build & signing artifacts
+android-app/build/
+android-app/assets/
+*.apk
+*.aab
+*.jks
+*.keystore
+

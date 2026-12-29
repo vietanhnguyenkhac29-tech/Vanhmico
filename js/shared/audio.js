@@ -289,20 +289,48 @@ function speakWithTts(text, rate, token, speechLang = 'vi-VN') {
   });
 }
 
+let audioManifestPromise = null;
+
+async function loadAudioManifest() {
+  if (!audioManifestPromise) {
+    audioManifestPromise = fetch('data/audio-manifest.json', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.json() : null))
+      .catch(() => null);
+  }
+  return audioManifestPromise;
+}
+
+async function resolveManifestAudioUrl({ lang, moduleName, itemId }) {
+  if (!moduleName || !itemId) {
+    return null;
+  }
+  const manifest = await loadAudioManifest();
+  const baseLang = toShortTtsLang(lang);
+  const candidate = manifest?.packs?.[baseLang]?.[moduleName]?.[itemId];
+  return typeof candidate === 'string' && isSafeLocalMediaUrl(candidate) ? candidate : null;
+}
+
 /**
  * Phát âm mẫu rõ ràng cho một từ/câu.
+ * Thứ tự ưu tiên:
+ * 1. Audio cục bộ (item.audio hoặc data/audio-manifest.json)
+ * 2. AI Voice trực tuyến (khi bật chế độ AI và có mạng)
+ * 3. Web Speech API tốt nhất trên thiết bị
  */
-export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi-VN' }) {
+export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi-VN', moduleName = null, itemId = null }) {
   stopAllAudio();
   const token = currentSpeakToken;
   const cleanText = String(text || '').trim();
   const settings = loadSettings();
   const useAiVoice = settings.voiceMode !== 'device';
 
+  const manifestUrl = audioUrl ? null : await resolveManifestAudioUrl({ lang, moduleName, itemId });
+  const preferredUrl = audioUrl || manifestUrl;
+
   // 1. Ưu tiên file thu âm thật (.mp3) hoặc Dictionary API audio
-  if (audioUrl && (isSafeLocalMediaUrl(audioUrl) || isAllowedRemoteAudioUrl(audioUrl))) {
+  if (preferredUrl && (isSafeLocalMediaUrl(preferredUrl) || isAllowedRemoteAudioUrl(preferredUrl))) {
     try {
-      const result = await playAudioFile(audioUrl, rate, token);
+      const result = await playAudioFile(preferredUrl, rate, token);
       return { ok: !result.stopped, ...result };
     } catch {
       if (token !== currentSpeakToken) {
@@ -311,31 +339,43 @@ export async function playSample({ text, audioUrl = null, rate = 1.0, lang = 'vi
     }
   }
 
+  let fallbackReason = null;
+
   // 2. AI Voice trực tuyến rõ mượt (khi bật chế độ AI Voice)
-  if (useAiVoice && cleanText && navigator.onLine !== false) {
-    const aiUrl = buildAiTtsUrl(cleanText, lang, rate);
-    try {
-      const result = await playAudioFile(aiUrl, rate, token, { timeoutMs: 6000, isAiTts: true });
-      return { ok: !result.stopped, ...result };
-    } catch {
-      if (token !== currentSpeakToken) {
-        return { ok: false, source: 'stopped', stopped: true };
+  if (useAiVoice && cleanText) {
+    if (navigator.onLine === false) {
+      fallbackReason = 'offline';
+    } else {
+      const aiUrl = buildAiTtsUrl(cleanText, lang, rate);
+      try {
+        const result = await playAudioFile(aiUrl, rate, token, { timeoutMs: 6000, isAiTts: true });
+        return { ok: !result.stopped, ...result };
+      } catch {
+        if (token !== currentSpeakToken) {
+          return { ok: false, source: 'stopped', stopped: true };
+        }
+        fallbackReason = 'ai_unavailable';
       }
     }
   }
 
   // 3. Dự phòng thông minh bằng giọng Natural/Online tốt nhất trên thiết bị
-  return speakWithTts(cleanText, rate, token, lang);
+  const ttsResult = await speakWithTts(cleanText, rate, token, lang);
+  if (!ttsResult.ok && !fallbackReason) {
+    fallbackReason = 'no_voice';
+  }
+  return { ...ttsResult, fallbackReason };
 }
 
 /**
  * Đọc tuần tự nhiều thẻ trên thanh ghép câu AAC, có callback đánh dấu thẻ đang đọc.
  */
-export async function playSequence(items, { rate = 1.0, lang = 'vi-VN', onItemStart, onDone } = {}) {
+export async function playSequence(items, { rate = 1.0, lang = 'vi-VN', onItemStart, onDone, onFallback } = {}) {
   stopAllAudio();
   const token = currentSpeakToken;
   const settings = loadSettings();
   const useAiVoice = settings.voiceMode !== 'device';
+  let notifiedFallback = false;
 
   for (let i = 0; i < items.length; i += 1) {
     if (token !== currentSpeakToken) {
@@ -347,23 +387,36 @@ export async function playSequence(items, { rate = 1.0, lang = 'vi-VN', onItemSt
     }
 
     const spokenText = String(item.speakText || item.label || '').trim();
+    const manifestUrl = item.audio ? null : await resolveManifestAudioUrl({ lang, moduleName: 'aac', itemId: item.id });
+    const preferredUrl = item.audio || manifestUrl;
 
-    if (item.audio && isSafeLocalMediaUrl(item.audio)) {
+    if (preferredUrl && isSafeLocalMediaUrl(preferredUrl)) {
       try {
-        await playAudioFile(item.audio, rate, token);
+        await playAudioFile(preferredUrl, rate, token);
         continue;
       } catch {
         if (token !== currentSpeakToken) break;
       }
     }
 
-    if (useAiVoice && spokenText && navigator.onLine !== false) {
-      const aiUrl = buildAiTtsUrl(spokenText, lang, rate);
-      try {
-        await playAudioFile(aiUrl, rate, token, { timeoutMs: 6000, isAiTts: true });
-        continue;
-      } catch {
-        if (token !== currentSpeakToken) break;
+    if (useAiVoice && spokenText) {
+      if (navigator.onLine === false) {
+        if (!notifiedFallback && typeof onFallback === 'function') {
+          notifiedFallback = true;
+          onFallback('offline');
+        }
+      } else {
+        const aiUrl = buildAiTtsUrl(spokenText, lang, rate);
+        try {
+          await playAudioFile(aiUrl, rate, token, { timeoutMs: 6000, isAiTts: true });
+          continue;
+        } catch {
+          if (token !== currentSpeakToken) break;
+          if (!notifiedFallback && typeof onFallback === 'function') {
+            notifiedFallback = true;
+            onFallback('ai_unavailable');
+          }
+        }
       }
     }
 

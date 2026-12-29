@@ -21,14 +21,13 @@ import {
   mapLandmarkToCoverCanvas
 } from './mouth-tracker.js';
 import { HAND_CONNECTIONS, analyzeSingleHand } from './hand-tracker.js';
-
-const MP_VERSION = '0.10.21';
-const MP_BUNDLE_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/vision_bundle.mjs`;
-const MP_WASM_URL = `https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VERSION}/wasm`;
-const MP_FACE_MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
-const MP_HAND_MODEL_URL =
-  'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task';
+import {
+  MP_FACE_MODEL_URL,
+  MP_HAND_MODEL_URL,
+  createVisionResolver,
+  loadVisionModule,
+  resolveModelAssetPath
+} from './mediapipe-loader.js';
 
 // Đường nối toàn bộ gương mặt chuẩn MediaPipe Face Mesh (478 điểm)
 export const FACE_OVAL = [
@@ -400,14 +399,18 @@ export function createAacHolisticController({ videoEl, canvasEl, onFrameResult, 
 
     loadingPromise = (async () => {
       try {
-        const visionModule = await import(MP_BUNDLE_URL);
+        const visionModule = await loadVisionModule();
         const { FilesetResolver, FaceLandmarker, HandLandmarker } = visionModule;
-        const vision = await FilesetResolver.forVisionTasks(MP_WASM_URL);
+        const [vision, faceModelPath, handModelPath] = await Promise.all([
+          createVisionResolver(FilesetResolver),
+          resolveModelAssetPath(MP_FACE_MODEL_URL),
+          resolveModelAssetPath(MP_HAND_MODEL_URL)
+        ]);
 
         const loadFace = async () => {
           const create = (delegate) =>
             FaceLandmarker.createFromOptions(vision, {
-              baseOptions: { modelAssetPath: MP_FACE_MODEL_URL, delegate },
+              baseOptions: { modelAssetPath: faceModelPath, delegate },
               outputFaceBlendshapes: true,
               runningMode: 'VIDEO',
               numFaces: 1,
@@ -425,7 +428,7 @@ export function createAacHolisticController({ videoEl, canvasEl, onFrameResult, 
         const loadHand = async () => {
           const create = (delegate) =>
             HandLandmarker.createFromOptions(vision, {
-              baseOptions: { modelAssetPath: MP_HAND_MODEL_URL, delegate },
+              baseOptions: { modelAssetPath: handModelPath, delegate },
               runningMode: 'VIDEO',
               numHands: 2,
               minHandDetectionConfidence: 0.55,

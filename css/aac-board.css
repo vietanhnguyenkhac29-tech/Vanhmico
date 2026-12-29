@@ -424,6 +424,12 @@
   color: var(--cat-family-text);
 }
 
+.aac-filter-btn--noi-chon[aria-pressed="true"] {
+  background: #e6f2fa;
+  border-color: #7ab0d4;
+  color: #174c6b;
+}
+
 /* === Lưới thẻ hình ảnh lớn: 2 cột (điện thoại), 3 cột (tablet), 4 cột (màn lớn) === */
 .aac-grid {
   display: grid;
@@ -531,6 +537,12 @@
   background: var(--cat-family-bg);
   border-color: var(--cat-family-border);
   color: var(--cat-family-text);
+}
+
+.cat-noi-chon {
+  background: #e6f2fa;
+  border-color: #7ab0d4;
+  color: #174c6b;
 }
 
 /* Nút xóa thẻ tự thêm (chỉ hiện trong Chế độ Người đồng hành) */

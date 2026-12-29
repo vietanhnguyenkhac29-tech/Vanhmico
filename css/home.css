@@ -146,6 +146,7 @@
   font-weight: 600;
   color: var(--text-secondary);
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .module-card--pronounce {

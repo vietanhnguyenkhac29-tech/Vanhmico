@@ -95,6 +95,45 @@ export async function deleteCustomCard(cardId) {
   });
 }
 
+export async function replaceAllCustomCards(cards) {
+  const safeList = Array.isArray(cards) ? cards : [];
+  const db = await openDb();
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(STORE_NAME, 'readwrite');
+    const store = tx.objectStore(STORE_NAME);
+    store.clear();
+    for (const card of safeList) {
+      if (card && typeof card === 'object' && card.id) {
+        store.put(card);
+      }
+    }
+    tx.oncomplete = () => {
+      try {
+        db.close();
+      } catch {
+        // Bỏ qua
+      }
+      resolve(safeList.length);
+    };
+    tx.onerror = () => {
+      try {
+        db.close();
+      } catch {
+        // Bỏ qua
+      }
+      reject(tx.error || new Error('Không khôi phục được danh sách thẻ.'));
+    };
+    tx.onabort = () => {
+      try {
+        db.close();
+      } catch {
+        // Bỏ qua
+      }
+      reject(tx.error || new Error('Không khôi phục được danh sách thẻ.'));
+    };
+  });
+}
+
 /**
  * Kiểm tra an toàn và nén ảnh người nhà chọn/chụp xuống tối đa 512px trước khi lưu IndexedDB.
  * Giúp ứng dụng chạy nhẹ trên cả điện thoại cấu hình thấp.

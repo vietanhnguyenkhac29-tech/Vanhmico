@@ -8,6 +8,12 @@ import { applyDisplayPreferences, t } from '../shared/i18n.js';
 import { clearApiCache } from '../shared/free-apis.js';
 import { registerServiceWorker, setupInstallPrompt } from '../shared/pwa.js';
 import { showToast, trapModalFocus } from '../shared/dom.js';
+import {
+  clearOfflineAiCache,
+  getOfflineAiCacheStatus,
+  precacheOfflineAiModels
+} from '../shared/mediapipe-loader.js';
+import { downloadBackupFile, importBackupFile } from './aac-backup.js';
 
 const lockBtn = document.getElementById('companionLockBtn');
 const modal = document.getElementById('companionModal');
@@ -16,6 +22,12 @@ const doneBtn = document.getElementById('doneCompanionModal');
 const clearCacheBtn = document.getElementById('clearCacheBtn');
 const resetBtn = document.getElementById('resetSettingsBtn');
 const offlineStatusText = document.getElementById('offlineStatusText');
+const aiCacheStatusText = document.getElementById('aiCacheStatusText');
+const precacheAiBtn = document.getElementById('precacheAiBtn');
+const clearAiCacheBtn = document.getElementById('clearAiCacheBtn');
+const exportBackupBtn = document.getElementById('exportBackupBtn');
+const importBackupBtn = document.getElementById('importBackupBtn');
+const importBackupInput = document.getElementById('importBackupInput');
 const installBar = document.getElementById('installBar');
 const installPwaBtn = document.getElementById('installPwaBtn');
 
@@ -39,10 +51,32 @@ function syncSettingButtons(settings) {
   });
 }
 
+async function refreshAiCacheStatus() {
+  if (!aiCacheStatusText) {
+    return;
+  }
+  const lang = loadSettings().language;
+  const status = await getOfflineAiCacheStatus();
+  if (!status.supported) {
+    aiCacheStatusText.textContent = t(lang, 'aiCacheUnsupported');
+    return;
+  }
+  if (status.ready) {
+    aiCacheStatusText.textContent = t(lang, 'aiCacheStatusReady').replace('{total}', String(status.totalCount));
+  } else if (status.cachedCount > 0) {
+    aiCacheStatusText.textContent = t(lang, 'aiCacheStatusPartial')
+      .replace('{done}', String(status.cachedCount))
+      .replace('{total}', String(status.totalCount));
+  } else {
+    aiCacheStatusText.textContent = t(lang, 'aiCacheStatusEmpty');
+  }
+}
+
 function openModal() {
   syncSettingButtons(loadSettings());
   modal.hidden = false;
   closeBtn.focus();
+  refreshAiCacheStatus();
 }
 
 function closeModal() {
@@ -80,6 +114,7 @@ modal.addEventListener('click', (event) => {
   const updated = saveSettings({ [key]: value });
   syncSettingButtons(updated);
   applyDisplayPreferences(updated);
+  refreshAiCacheStatus();
   showToast(t(updated.language, 'toastSaved'));
 });
 
@@ -105,7 +140,81 @@ resetBtn.addEventListener('click', () => {
   const defaults = resetSettings();
   syncSettingButtons(defaults);
   applyDisplayPreferences(defaults);
+  refreshAiCacheStatus();
   showToast(t(defaults.language, 'toastReset'));
+});
+
+exportBackupBtn?.addEventListener('click', async () => {
+  const lang = loadSettings().language;
+  try {
+    const res = await downloadBackupFile({ includeSettings: true });
+    showToast(t(lang, 'toastBackupExported').replace('{n}', String(res.cardCount)));
+  } catch {
+    showToast(t(lang, 'toastBackupError'));
+  }
+});
+
+importBackupBtn?.addEventListener('click', () => {
+  importBackupInput?.click();
+});
+
+importBackupInput?.addEventListener('change', async () => {
+  const file = importBackupInput.files?.[0];
+  importBackupInput.value = '';
+  if (!file) {
+    return;
+  }
+  const lang = loadSettings().language;
+  try {
+    const res = await importBackupFile(file, { restoreSettings: true });
+    if (!res.ok) {
+      showToast(t(lang, 'toastBackupError'));
+      return;
+    }
+    const current = res.settings || loadSettings();
+    syncSettingButtons(current);
+    applyDisplayPreferences(current);
+    showToast(t(current.language, 'toastBackupImported').replace('{n}', String(res.cardCount)));
+  } catch {
+    showToast(t(lang, 'toastBackupError'));
+  }
+});
+
+precacheAiBtn?.addEventListener('click', async () => {
+  const lang = loadSettings().language;
+  if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+    showToast(t(lang, 'aiCacheOffline'));
+    return;
+  }
+  precacheAiBtn.disabled = true;
+  try {
+    const res = await precacheOfflineAiModels({
+      onProgress: ({ index, total }) => {
+        if (aiCacheStatusText) {
+          aiCacheStatusText.textContent = t(lang, 'aiCacheDownloading')
+            .replace('{done}', String(index))
+            .replace('{total}', String(total));
+        }
+      }
+    });
+    if (res.ok) {
+      showToast(t(lang, 'aiCacheDone'));
+    } else if (res.reason === 'unsupported') {
+      showToast(t(lang, 'aiCacheUnsupported'));
+    } else if (res.reason === 'offline') {
+      showToast(t(lang, 'aiCacheOffline'));
+    }
+  } finally {
+    precacheAiBtn.disabled = false;
+    await refreshAiCacheStatus();
+  }
+});
+
+clearAiCacheBtn?.addEventListener('click', async () => {
+  const lang = loadSettings().language;
+  await clearOfflineAiCache();
+  await refreshAiCacheStatus();
+  showToast(t(lang, 'aiCacheCleared'));
 });
 
 registerServiceWorker(offlineStatusText);
