@@ -17,7 +17,7 @@ else
   PLATFORM_JAR="$(find "${SDK_DIR}/platforms" -mindepth 2 -maxdepth 2 -name "android.jar" | sort -V | tail -n 1)"
 fi
 
-OUT_APK="${1:-${BUILD_DIR}/VANHMICO-v1.0.6.apk}"
+OUT_APK="${1:-${BUILD_DIR}/VANHMICO-v1.0.7.apk}"
 KEYSTORE="${KEYSTORE_PATH:-${HOME}/.vanhmico-debug.jks}"
 KEY_ALIAS="${KEY_ALIAS:-vanhmico}"
 KEYSTORE_PASS="${KEYSTORE_PASS:-${KEY_PASS:-android123}}"
