@@ -181,4 +181,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release upload "${{ matrix.tag }}" "/tmp/VANHMICO-${{ matrix.tag }}.apk" --clobber
+          gh release upload "${{ matrix.tag }}" "/tmp/VANHMICO-${{ matrix.tag }}.apk" --repo "${{ github.repository }}" --clobber
