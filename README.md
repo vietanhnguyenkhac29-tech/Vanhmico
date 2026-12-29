@@ -8,7 +8,7 @@
 
 <p>
   <a href="https://vietanhnguyenkhac29-tech.github.io/Vanhmico/"><img src="https://img.shields.io/badge/Try_Now-Live_Web_App-1f648a?style=for-the-badge&logo=githubpages&logoColor=white" alt="Try Live Web App" /></a>
-  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.1.0"><img src="https://img.shields.io/badge/Release-v1.1.0-4ea57f?style=for-the-badge" alt="Release v1.1.0" /></a>
+  <a href="https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/tag/v1.0.5"><img src="https://img.shields.io/badge/Release-v1.0.5-4ea57f?style=for-the-badge" alt="Release v1.0.5" /></a>
   <img src="https://img.shields.io/badge/Practice_Library-180_Guided_Items-df8f48?style=for-the-badge" alt="180 Guided Items" />
 </p>
 
