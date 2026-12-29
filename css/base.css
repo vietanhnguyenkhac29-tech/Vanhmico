@@ -166,8 +166,8 @@ textarea:focus-visible,
   width: 100%;
   max-width: var(--container-max);
   margin: 0 auto;
-  padding-left: max(var(--space-4), env(safe-area-inset-left, 0px));
-  padding-right: max(var(--space-4), env(safe-area-inset-right, 0px));
+  padding-left: max(18px, env(safe-area-inset-left, 0px));
+  padding-right: max(18px, env(safe-area-inset-right, 0px));
 }
 
 .sr-only {

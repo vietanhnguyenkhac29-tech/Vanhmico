@@ -10,8 +10,12 @@ import android.graphics.Insets;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowInsets;
+import android.view.WindowInsetsController;
 import android.webkit.DownloadListener;
 import android.webkit.JavascriptInterface;
 import android.webkit.MimeTypeMap;
@@ -23,6 +27,7 @@ import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 
 import java.io.IOException;
@@ -40,6 +45,7 @@ public class MainActivity extends Activity {
     private static final int REQ_MEDIA_PERMS = 1002;
     private static final int REQ_NOTIF_PERM = 1003;
 
+    private FrameLayout rootContainer;
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
     private PermissionRequest pendingWebPermission;
@@ -51,25 +57,36 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        webView = new WebView(this);
-        webView.setBackgroundColor(Color.parseColor("#faf7f0"));
-        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
+        // Enable Duolingo-style outside-the-app daily reminders by default once on Android APK
+        DailyReminderHelper.ensureDefaultEnabledOnce(this);
 
-        // Apply safe-area padding on Android 11–15+ edge-to-edge screens & notches
-        webView.setOnApplyWindowInsetsListener((view, insets) -> {
+        // Wrap WebView in a FrameLayout so Android 15 edge-to-edge WindowInsets are reliably honored
+        // (Chromium WebView ignores View.setPadding() when used as the direct Activity content view).
+        rootContainer = new FrameLayout(this);
+        rootContainer.setBackgroundColor(Color.parseColor("#faf7f0"));
+        rootContainer.setFitsSystemWindows(false);
+
+        rootContainer.setOnApplyWindowInsetsListener((view, insets) -> {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
                 Insets bars = insets.getInsets(
-                        WindowInsets.Type.systemBars() | WindowInsets.Type.displayCutout());
+                        WindowInsets.Type.systemBars()
+                                | WindowInsets.Type.displayCutout()
+                                | WindowInsets.Type.ime());
                 view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
+                return WindowInsets.CONSUMED;
             } else {
                 view.setPadding(
                         insets.getSystemWindowInsetLeft(),
                         insets.getSystemWindowInsetTop(),
                         insets.getSystemWindowInsetRight(),
                         insets.getSystemWindowInsetBottom());
+                return insets.consumeSystemWindowInsets();
             }
-            return insets;
         });
+
+        webView = new WebView(this);
+        webView.setBackgroundColor(Color.parseColor("#faf7f0"));
+        webView.setOverScrollMode(View.OVER_SCROLL_NEVER);
 
         WebSettings settings = webView.getSettings();
         settings.setJavaScriptEnabled(true);
@@ -92,13 +109,47 @@ public class MainActivity extends Activity {
         webView.setDownloadListener(new AppDownloadListener());
         webView.addJavascriptInterface(new VanhmicoJsBridge(), "VanhmicoNative");
 
-        setContentView(webView);
-        webView.requestApplyInsets();
+        rootContainer.addView(webView, new FrameLayout.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.MATCH_PARENT));
+
+        setContentView(rootContainer);
+        applyLightSystemBars();
+        rootContainer.requestApplyInsets();
 
         if (savedInstanceState != null) {
             webView.restoreState(savedInstanceState);
         } else {
             webView.loadUrl(START_URL);
+        }
+
+        // Gently prompt for notification permission once on Android 13+ so outside-the-app reminders work immediately
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
+                && DailyReminderHelper.isEnabled(this)
+                && DailyReminderHelper.shouldAskPermissionOnLaunch(this)
+                && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
+                != PackageManager.PERMISSION_GRANTED) {
+            new Handler(Looper.getMainLooper()).postDelayed(() -> {
+                if (!isFinishing() && !isDestroyed()) {
+                    DailyReminderHelper.markPermissionAsked(MainActivity.this);
+                    requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
+                }
+            }, 1200L);
+        }
+    }
+
+    private void applyLightSystemBars() {
+        getWindow().setStatusBarColor(Color.parseColor("#faf7f0"));
+        getWindow().setNavigationBarColor(Color.parseColor("#faf7f0"));
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowInsetsController ctrl = getWindow().getInsetsController();
+            if (ctrl != null) {
+                ctrl.setSystemBarsAppearance(
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS,
+                        WindowInsetsController.APPEARANCE_LIGHT_STATUS_BARS
+                                | WindowInsetsController.APPEARANCE_LIGHT_NAVIGATION_BARS);
+            }
         }
     }
 
@@ -133,6 +184,8 @@ public class MainActivity extends Activity {
         if (webView != null) {
             webView.onResume();
         }
+        applyLightSystemBars();
+        DailyReminderHelper.rescheduleFromPrefs(this);
     }
 
     @Override
@@ -363,6 +416,11 @@ public class MainActivity extends Activity {
 
     private class VanhmicoJsBridge {
         @JavascriptInterface
+        public boolean isDailyReminderEnabled() {
+            return DailyReminderHelper.isEnabled(MainActivity.this);
+        }
+
+        @JavascriptInterface
         public void setDailyReminder(final boolean enabled, final int hour, final int minute, final String lang) {
             runOnUiThread(() -> {
                 if (!isTrustedAppPage()) return;
@@ -399,7 +457,6 @@ public class MainActivity extends Activity {
                 if (!isTrustedAppPage()) return;
                 String safeTitle = (title != null && !title.trim().isEmpty()) ? title.trim() : "VANHMICO";
                 String safeBody = (body != null && !body.trim().isEmpty()) ? body.trim() : "";
-                String lang = DailyReminderHelper.prefs(MainActivity.this).getString("lang", "vi");
 
                 if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
                         && checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS)
@@ -409,7 +466,8 @@ public class MainActivity extends Activity {
                     requestPermissions(new String[]{Manifest.permission.POST_NOTIFICATIONS}, REQ_NOTIF_PERM);
                     return;
                 }
-                DailyReminderHelper.showNotification(MainActivity.this, safeTitle, safeBody, lang, true);
+                // Delay 3 seconds so user can press Home/lock screen and see the banner pop up outside the app
+                DailyReminderHelper.scheduleTestNotification(MainActivity.this, safeTitle, safeBody, 3);
             });
         }
     }

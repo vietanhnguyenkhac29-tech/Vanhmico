@@ -142,6 +142,21 @@ export function hasNativeBridge() {
   );
 }
 
+export function getNativeReminderEnabled() {
+  if (
+    typeof window !== 'undefined' &&
+    window.VanhmicoNative &&
+    typeof window.VanhmicoNative.isDailyReminderEnabled === 'function'
+  ) {
+    try {
+      return Boolean(window.VanhmicoNative.isDailyReminderEnabled());
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 export function isWebNotificationSupported() {
   return typeof window !== 'undefined' && 'Notification' in window;
 }

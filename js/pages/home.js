@@ -15,6 +15,7 @@ import {
 } from '../shared/mediapipe-loader.js';
 import { downloadBackupFile, importBackupFile } from './aac-backup.js';
 import {
+  getNativeReminderEnabled,
   getTodayEncouragement,
   requestReminderPermission,
   sendTestReminderNotification,
@@ -298,7 +299,11 @@ clearAiCacheBtn?.addEventListener('click', async () => {
 });
 
 const initialSettings = loadSettings();
-renderDailyEncouragement(initialSettings);
-syncNativeReminder(initialSettings);
+const nativeEnabled = getNativeReminderEnabled();
+const startupSettings = nativeEnabled !== null && nativeEnabled !== initialSettings.dailyReminderEnabled
+  ? saveSettings({ dailyReminderEnabled: nativeEnabled })
+  : initialSettings;
+renderDailyEncouragement(startupSettings);
+syncNativeReminder(startupSettings);
 registerServiceWorker(offlineStatusText);
 setupInstallPrompt(installBar, installPwaBtn);

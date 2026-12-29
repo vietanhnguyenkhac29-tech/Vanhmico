@@ -292,7 +292,7 @@ export const UI_STRINGS = Object.freeze({
     dailyReminderHint: 'Mỗi ngày 1 lời khích lệ & khen ngợi do AI viết, chọn ngẫu nhiên không lặp lại để bạn vào học tự nguyện. Trên app Android sẽ hiện thông báo nền mỗi ngày; trên iPhone/máy tính hãy cài ra Màn hình chính hoặc xem ngay thẻ ở trang chủ.',
     dailyReminderEnabledToast: 'Đã bật thông báo khích lệ hằng ngày',
     dailyReminderDisabledToast: 'Đã tắt thông báo khích lệ hằng ngày',
-    dailyReminderTestNativeToast: 'Đã gửi thông báo thử trên Android',
+    dailyReminderTestNativeToast: 'Thoát ra màn hình chính — thông báo sẽ hiện ngoài app sau 3 giây!',
     dailyReminderTestWebToast: 'Đã hiện thông báo thử',
     dailyReminderTestDeniedToast: 'Trình duyệt đang chặn thông báo — hiển thị lời nhắn ngay trong ứng dụng',
     dailyReminderTestFallbackToast: 'Đang hiển thị lời khích lệ hôm nay'
@@ -585,7 +585,7 @@ export const UI_STRINGS = Object.freeze({
     dailyReminderHint: 'One random AI-written encouraging note each day (no repeats, zero pressure). Works in the background on the Android app and via notifications on supported browsers / Home Screen apps.',
     dailyReminderEnabledToast: 'Daily encouraging reminders turned on',
     dailyReminderDisabledToast: 'Daily encouraging reminders turned off',
-    dailyReminderTestNativeToast: 'Sent Android test notification',
+    dailyReminderTestNativeToast: 'Go to your Home screen — the reminder pops up outside the app in 3 seconds!',
     dailyReminderTestWebToast: 'Test notification shown',
     dailyReminderTestDeniedToast: 'Notifications are blocked — showing today’s note inside the app instead',
     dailyReminderTestFallbackToast: 'Showing today’s encouraging note'
@@ -878,7 +878,7 @@ export const UI_STRINGS = Object.freeze({
     dailyReminderHint: 'AIが かいた やさしい おうえんメッセージを、まいにち ランダムで 1つ おとどけします（かぶりなし・むりなし）。Androidアプリでは バックグラウンドでも とどきます。',
     dailyReminderEnabledToast: 'まいにちの おうえんつうちを オンにしました',
     dailyReminderDisabledToast: 'まいにちの おうえんつうちを オフにしました',
-    dailyReminderTestNativeToast: 'Androidつうちを おくりました',
+    dailyReminderTestNativeToast: 'ホームがめんに もどって 3びょうまつと、アプリの そとにつうちが とどきます！',
     dailyReminderTestWebToast: 'つうちを ひょうじしました',
     dailyReminderTestDeniedToast: 'つうちが きょかされていないため、がめんないに ひょうじします',
     dailyReminderTestFallbackToast: 'きょうの ことばを ひょうじしました'
