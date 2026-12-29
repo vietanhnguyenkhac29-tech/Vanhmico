@@ -10,6 +10,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
 
   const progressEl = element.querySelector('.companion-lock__progress');
   let rafId = null;
+  let timerId = null;
   let startTime = 0;
   let pressing = false;
   let completed = false;
@@ -23,15 +24,42 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
     progressEl.style.transform = `scaleX(${clamped})`;
   }
 
+  function clearTimers() {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+    if (timerId) {
+      window.clearTimeout(timerId);
+      timerId = null;
+    }
+  }
+
+  function complete() {
+    if (!pressing || completed) {
+      return;
+    }
+    completed = true;
+    pressing = false;
+    ignoreNextClick = true;
+    clearTimers();
+    setProgress(0);
+    if (navigator.vibrate) {
+      try {
+        navigator.vibrate(40);
+      } catch {
+        // Bỏ qua
+      }
+    }
+    onComplete();
+  }
+
   function stop(cancelled = false) {
     if (!pressing) {
       return;
     }
     pressing = false;
-    if (rafId) {
-      window.cancelAnimationFrame(rafId);
-      rafId = null;
-    }
+    clearTimers();
     setProgress(0);
     if (cancelled && !completed && typeof onCancel === 'function') {
       onCancel();
@@ -47,19 +75,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
     setProgress(ratio);
 
     if (elapsed >= durationMs) {
-      completed = true;
-      pressing = false;
-      ignoreNextClick = true;
-      rafId = null;
-      setProgress(0);
-      if (navigator.vibrate) {
-        try {
-          navigator.vibrate(40);
-        } catch {
-          // Bỏ qua
-        }
-      }
-      onComplete();
+      complete();
       return;
     }
     rafId = window.requestAnimationFrame(tick);
@@ -76,6 +92,7 @@ export function attachLongPress(element, { durationMs = 3000, onComplete, onCanc
     ignoreNextClick = false;
     pressing = true;
     startTime = performance.now();
+    timerId = window.setTimeout(complete, durationMs);
     rafId = window.requestAnimationFrame(tick);
   }
 

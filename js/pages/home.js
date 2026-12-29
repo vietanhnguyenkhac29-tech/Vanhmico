@@ -153,7 +153,26 @@ modal.addEventListener('click', (event) => {
   syncSettingButtons(updated);
   applyDisplayPreferences(updated);
   refreshAiCacheStatus();
-  showToast(t(updated.language, 'toastSaved'));
+
+  if (key === 'language' || key === 'showDailyEncouragement') {
+    renderDailyEncouragement(updated);
+  }
+  if (key === 'dailyReminderEnabled' || key === 'language') {
+    if (key === 'dailyReminderEnabled' && value === true) {
+      requestReminderPermission().finally(() => {
+        syncNativeReminder(updated);
+      });
+      showToast(t(updated.language, 'dailyReminderEnabledToast'));
+    } else if (key === 'dailyReminderEnabled' && value === false) {
+      syncNativeReminder(updated);
+      showToast(t(updated.language, 'dailyReminderDisabledToast'));
+    } else {
+      syncNativeReminder(updated);
+      showToast(t(updated.language, 'toastSaved'));
+    }
+  } else {
+    showToast(t(updated.language, 'toastSaved'));
+  }
 });
 
 closeBtn.addEventListener('click', closeModal);
