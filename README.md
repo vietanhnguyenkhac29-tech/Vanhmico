@@ -122,16 +122,29 @@ Every detail is intentionally kept simple so users can focus on expressing thems
 - Tích hợp **gương soi toàn diện** theo dõi đồng thời gương mặt, gợi ý biểu cảm tham khảo, khẩu hình miệng và cử chỉ bàn tay trực tiếp trên thiết bị — có nút gợi ý thêm thẻ cảm xúc bằng 1 chạm (không tự chèn khi người dùng chưa chọn).
 
 ### 4. Cài đặt Người đồng hành & Trợ năng
-- Bảo vệ bằng thao tác **nhấn giữ biểu tượng khóa 3 giây** trên trang chủ để tránh thay đổi nhầm khi đang sử dụng.
-- **Đa ngôn ngữ đồng bộ (`VI / EN / JA`):** chuyển đổi toàn bộ giao diện, bài tập phát âm, ký hiệu tay, thẻ AAC và hướng dẫn giữa **Tiếng Việt**, **English** và **日本語**.
+- Bảo vệ bằng thao tác **nhấn giữ biểu tượng khóa 3 giây** trên trang chủ để tránh thay đổi nhầm khi đang sử dụng (kết hợp bộ đếm kép giúp phản hồi ổn định cả khi bật tiết kiệm pin).
+- **Đa ngôn ngữ đồng bộ (`VI / EN / JA`):** chuyển đổi toàn bộ giao diện, bài tập phát âm, ký hiệu tay, thẻ AAC, lời khích lệ hằng ngày và hướng dẫn giữa **Tiếng Việt**, **English** và **日本語**.
 - **Tùy chỉnh đọc & hiển thị:** chọn chế độ giọng đọc (**AI tự nhiên** hoặc **giọng thiết bị offline**), tốc độ đọc mặc định cho từng mô-đun, **cỡ chữ (Vừa / Lớn / Rất lớn)**, **tương phản cao**, **giảm chuyển động** và bật/tắt **ảnh nền Shenhe pastel**.
 - **Bộ ảnh Shenhe:** tải trực tiếp avatar, hình nền máy tính và hình nền điện thoại ngay trong phần cài đặt.
 
-### 5. Dùng ngoại tuyến, Sao lưu dữ liệu & Ứng dụng điện thoại
-- **Hoạt động offline:** tự động lưu đệm khung ứng dụng để mở nhanh ngay cả khi không có mạng; có nút **tải sẵn mô hình AI ngoại tuyến** ngay trong Cài đặt.
+### 5. Thông báo khích lệ hằng ngày (tự nguyện, không áp lực)
+- Ngân hàng **90 lời khen & khích lệ nhẹ nhàng do AI viết** (**30 `VI` / 30 `EN` / 30 `JA`**), chọn ngẫu nhiên mỗi ngày **không lặp lại** cho đến khi đi hết chu kỳ 30 ngày.
+- Hiển thị **dải lời khích lệ** thoáng mắt nằm dưới 3 ô chính trên trang chủ (có nút **Lời khác** và tùy chọn bật/tắt trong Cài đặt).
+- Trên **Android APK**: tích hợp **thông báo nổi ngoài app** hằng ngày (mặc định bật lúc 09:00, kèm nút **Vào học ngay**, tự giữ lịch sau khi khởi động lại máy hoặc cập nhật app). Có thể đổi giờ, tắt hoặc bấm **Gửi thử thông báo** (trễ 3 giây để thoát ra màn hình chính xem thử).
+- Trên **trình duyệt / PWA**: hỗ trợ Web Notification API (chạm thông báo để mở lại ứng dụng) và thẻ lời nhắn ngay trong trang chủ trên mọi thiết bị.
+
+### 6. Dùng ngoại tuyến, Sao lưu dữ liệu & Cài đặt trên mọi thiết bị
+- **Hoạt động offline:** tự động lưu đệm khung ứng dụng (`vanhmico-cache-v1.10.1`) để mở nhanh ngay cả khi không có mạng; có nút **tải sẵn mô hình AI ngoại tuyến** ngay trong Cài đặt.
 - **Sao lưu & khôi phục (`.json`):** xuất và nhập lại toàn bộ cài đặt cùng các thẻ ảnh AAC tự thêm để an toàn giữ dữ liệu khi đổi thiết bị.
-- **Cài đặt như ứng dụng thật:** có thể cài đặt trực tiếp ra màn hình chính trên trình duyệt (PWA) hoặc tải tệp **`.apk` Android** trực tiếp trong mục [Releases](https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/latest).
+- **Tối ưu đa thiết bị & Android 15:** thanh chip lọc ở **Ký hiệu tay** và **Bảng AAC** hỗ trợ vuốt ngang 1 hàng trên điện thoại nhỏ; bản Android chừa vùng an toàn cho thanh trạng thái/tai thỏ/thanh điều hướng (`WindowInsets`) với icon thanh hệ thống rõ nét; thông báo ngắn (`toast`) neo ở cạnh dưới để không che tiêu đề.
 - **Tôn trọng quyền riêng tư:** không cần đăng nhập, không quảng cáo; hình ảnh camera, bản thu âm và thẻ ảnh cá nhân đều được xử lý và lưu cục bộ ngay trên thiết bị.
+
+| Thiết bị / Hệ điều hành | Cách cài đặt & sử dụng |
+| :--- | :--- |
+| **Android (Samsung, Xiaomi, Oppo, Vivo, Pixel, Realme, tablet, ChromeOS)** | Tải **`VANHMICO-v1.0.9.apk`** trong mục [Releases](https://github.com/vietanhnguyenkhac29-tech/Vanhmico/releases/latest) (Android 7.0+ / cài đè giữ dữ liệu từ `v1.0.6` trở lên), **hoặc** cài PWA qua Chrome / Samsung Internet. |
+| **iPhone / iPad (iOS / iPadOS)** | Mở [VANHMICO Web App](https://vietanhnguyenkhac29-tech.github.io/Vanhmico/) bằng **Safari** → **Chia sẻ** → **Thêm vào Màn hình chính**. |
+| **Huawei / HarmonyOS** | Thêm ra màn hình chính từ trình duyệt, **hoặc** cài tệp **`.apk`** trên phiên bản HarmonyOS hỗ trợ ứng dụng Android. |
+| **Windows / macOS / Linux** | Cài từ Edge, Chrome hoặc Safari (macOS *Add to Dock*) để dùng toàn màn hình ngoại tuyến. |
 
 > [!IMPORTANT]
 > **Lưu ý chuyên môn:** VANHMICO là công cụ hỗ trợ luyện tập và giao tiếp tại nhà, không thay thế chẩn đoán, điều trị hoặc phác đồ cá nhân hóa từ bác sĩ và chuyên gia âm ngữ trị liệu.
